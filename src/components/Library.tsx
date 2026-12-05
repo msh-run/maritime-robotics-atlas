@@ -235,7 +235,7 @@ export function Library({ atlas, live, persp, setPersp, sub, onChange }: {
             </div>
           </section>
 
-          <div className="mt-8 grid lg:grid-cols-[260px_1fr] gap-8">
+          <div className="mt-8 grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[260px_minmax(0,1fr)] gap-8">
             <aside aria-label="Filters" className="hidden lg:block lg:sticky lg:top-4 self-start">{filters}</aside>
             <div className="min-w-0">
               {/* objective question */}
@@ -253,7 +253,7 @@ export function Library({ atlas, live, persp, setPersp, sub, onChange }: {
               {/* year strip */}
               {years.length > 1 && (
                 <div className="mt-4" aria-label="Documents by year">
-                  <div className="flex items-end gap-1 h-14">
+                  <div className="flex items-end gap-1 h-10 sm:h-14">
                     {years.map(({ y, n }) => {
                       const on = yr === y
                       return (
@@ -274,34 +274,35 @@ export function Library({ atlas, live, persp, setPersp, sub, onChange }: {
 
               {/* toolbar */}
               <div className="mt-4 flex flex-wrap items-center gap-2 justify-between">
-                <div className="flex items-center gap-2 flex-1 min-w-[220px]">
-                  <label className="relative flex-1 max-w-[360px]">
+                <div className="flex items-center gap-2 w-full sm:w-auto sm:flex-1 min-w-0">
+                  <label className="relative flex-1 min-w-0 sm:max-w-[360px]">
                     <span className="sr-only">Search the library</span>
                     <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-4 text-text-3" aria-hidden />
-                    <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search titles, issuers, summaries" className={cn(field, "pl-8")} />
+                    <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search documents" className={cn(field, "pl-8")} />
                   </label>
                   <button type="button" onClick={() => setFiltersOpen(!filtersOpen)} aria-expanded={filtersOpen}
-                    className="press lg:hidden inline-flex items-center gap-2 h-10 px-3 border border-border text-[13px]">
-                    <SlidersHorizontal className="size-4" aria-hidden /> Filters{active ? " ·" : ""}
+                    className="press lg:hidden flex-none inline-flex items-center gap-2 h-10 px-3 border border-border text-[13px]">
+                    <SlidersHorizontal className="size-4" aria-hidden /> Filters
+                    {types.size + (jur ? 1 : 0) + (persp !== "all" ? 1 : 0) > 0 && <span className="mono-xs tnum grid place-items-center min-w-5 h-5 px-1 bg-clay text-white">{types.size + (jur ? 1 : 0) + (persp !== "all" ? 1 : 0)}</span>}
                   </button>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className="mono-xs text-text-3 tnum">{shown.length} shown</span>
+                <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                  <span className="mono-xs text-text-3 tnum whitespace-nowrap max-[359px]:w-full mr-auto sm:mr-0">{shown.length} shown</span>
                   <label className="sr-only" htmlFor="lib-sort">Sort</label>
-                  <select id="lib-sort" value={sort} onChange={(e) => setSort(e.target.value as never)} className={cn(field, "w-auto h-9")}>
+                  <select id="lib-sort" value={sort} onChange={(e) => setSort(e.target.value as never)} className={cn(field, "w-auto h-10 sm:h-9")}>
                     <option value="new">Newest first</option>
                     <option value="old">Oldest first</option>
                     <option value="title">Title A–Z</option>
                   </select>
                   {!shared && (
                     <button type="button" aria-pressed={onlyList} onClick={() => setOnlyList(!onlyList)} title="Show only my reading list"
-                      className={cn("press grid place-items-center size-9 border", onlyList ? "border-clay text-clay bg-clay-bg" : "border-border text-text-3 hover:text-foreground")}>
+                      className={cn("press grid place-items-center size-10 sm:size-9 border", onlyList ? "border-clay text-clay bg-clay-bg" : "border-border text-text-3 hover:text-foreground")}>
                       <Bookmark className="size-4" /><span className="sr-only">Only my reading list</span>
                     </button>
                   )}
                   <div className="flex border border-border" role="group" aria-label="Layout">
-                    <button type="button" aria-pressed={view === "grid"} onClick={() => setView("grid")} className={cn("press grid place-items-center size-9", view === "grid" ? "bg-soft text-foreground" : "text-text-3")}><LayoutGrid className="size-4" /><span className="sr-only">Grid</span></button>
-                    <button type="button" aria-pressed={view === "stack"} onClick={() => setView("stack")} className={cn("press grid place-items-center size-9 border-l border-border", view === "stack" ? "bg-soft text-foreground" : "text-text-3")}><List className="size-4" /><span className="sr-only">Stack</span></button>
+                    <button type="button" aria-pressed={view === "grid"} onClick={() => setView("grid")} className={cn("press grid place-items-center size-10 sm:size-9", view === "grid" ? "bg-soft text-foreground" : "text-text-3")}><LayoutGrid className="size-4" /><span className="sr-only">Grid</span></button>
+                    <button type="button" aria-pressed={view === "stack"} onClick={() => setView("stack")} className={cn("press grid place-items-center size-10 sm:size-9 border-l border-border", view === "stack" ? "bg-soft text-foreground" : "text-text-3")}><List className="size-4" /><span className="sr-only">Stack</span></button>
                   </div>
                 </div>
               </div>
@@ -310,7 +311,7 @@ export function Library({ atlas, live, persp, setPersp, sub, onChange }: {
               {shown.length === 0 ? (
                 <p className="mt-10 text-text-2">No documents match. <button type="button" onClick={() => (clear(), setOnlyList(false))} className="press text-clay hover:underline">Clear filters</button></p>
               ) : (
-                <div className={cn("mt-5", view === "grid" ? "grid gap-3 md:grid-cols-2" : "flex flex-col border-t border-border")}>
+                <div className={cn("mt-5", view === "grid" ? "grid gap-3 grid-cols-[minmax(0,1fr)] md:grid-cols-2" : "flex flex-col border-t border-border")}>
                   {shown.map((d) => (
                     <Doc key={d.id} d={d} stack={view === "stack"} saved={mine.includes(d.id)} onSave={() => toggle(d.id)} goals={goals}
                       problem={problem} onObj={toggleGoal} onRemove={live && d.added_on_site ? () => remove(d) : undefined} />
@@ -342,10 +343,10 @@ function Doc({ d, stack, saved, onSave, goals, problem, onObj, onRemove }: {
         <span className="ml-auto flex-none flex items-center gap-1">
           <StatusPill s={d.status} />
           {onRemove && (
-            <button type="button" onClick={onRemove} aria-label={`Remove ${d.title}`} title="Remove this document" className="press grid place-items-center size-8 text-text-3 hover:text-bad"><Trash2 className="size-3.5" /></button>
+            <button type="button" onClick={onRemove} aria-label={`Remove ${d.title}`} title="Remove this document" className="press grid place-items-center size-10 sm:size-8 text-text-3 hover:text-bad"><Trash2 className="size-3.5" /></button>
           )}
           <button type="button" onClick={onSave} aria-pressed={saved} aria-label={saved ? "Remove from reading list" : "Save to reading list"} title={saved ? "Saved" : "Save to reading list"}
-            className={cn("press grid place-items-center size-8", saved ? "text-clay" : "text-text-3 hover:text-foreground")}>
+            className={cn("press grid place-items-center size-10 sm:size-8 -mr-2 sm:mr-0", saved ? "text-clay" : "text-text-3 hover:text-foreground")}>
             {saved ? <BookmarkCheck className="size-4" /> : <Bookmark className="size-4" />}
           </button>
         </span>
@@ -363,14 +364,14 @@ function Doc({ d, stack, saved, onSave, goals, problem, onObj, onRemove }: {
       </div>
       <div className="mt-auto pt-3 flex flex-wrap items-center gap-1.5">
         {d.objectives.map((o) => OBJECTIVE[o] && (
-          <button key={o} type="button" onClick={() => onObj(o)} className={cn("press mono-xs px-1.5 py-0.5 border", goals.includes(o) ? "border-clay text-clay" : "border-border text-text-2 hover:text-foreground")}>
+          <button key={o} type="button" onClick={() => onObj(o)} className={cn("press mono-xs px-2 py-1.5 sm:px-1.5 sm:py-0.5 border", goals.includes(o) ? "border-clay text-clay" : "border-border text-text-2 hover:text-foreground")}>
             {OBJECTIVE[o].label}
           </button>
         ))}
         {d.problems.slice(0, 3).map((x) => problem[x] && (
-          <a key={x} href={`#problems/${x}`} className="mono-xs px-1.5 py-0.5 bg-soft text-text-2 hover:text-foreground" title={`Problem: ${problem[x].title}`}>⚑ {problem[x].title}</a>
+          <a key={x} href={`#problems/${x}`} className="mono-xs px-2 py-1.5 sm:px-1.5 sm:py-0.5 bg-soft text-text-2 hover:text-foreground max-w-full truncate" title={`Problem: ${problem[x].title}`}>⚑ {problem[x].title}</a>
         ))}
-        <a href={d.url} target="_blank" rel="noopener noreferrer" className="ml-auto inline-flex items-center gap-1 text-[13px] text-clay hover:underline">Read <ArrowRight className="size-3.5" aria-hidden /></a>
+        <a href={d.url} target="_blank" rel="noopener noreferrer" className="ml-auto inline-flex items-center gap-1 min-h-10 sm:min-h-0 pl-2 text-[13px] text-clay hover:underline">Read <ArrowRight className="size-3.5" aria-hidden /></a>
       </div>
     </article>
   )
@@ -405,7 +406,7 @@ function ReadingList({ docs, ids, setIds, onClose }: { docs: Publication[]; ids:
                   <span className="mono-xs text-text-3 tnum w-5 pt-0.5">{i + 1}</span>
                   <div className="flex-1 min-w-0">
                     <a href={d.url} target="_blank" rel="noopener noreferrer" className="text-[13px] font-medium hover:text-clay">{d.title}</a>
-                    <div className="mono-xs text-text-3">{PUB_TYPE[d.type]?.label} · {pubDate(d.date)}</div>
+                    <div className="mono-xs text-text-3">{PUB_TYPE[d.type]?.label} · <span className="whitespace-nowrap">{pubDate(d.date)}</span></div>
                   </div>
                   <button type="button" onClick={() => setIds((m) => m.filter((x) => x !== d.id))} aria-label={`Remove ${d.title}`} className="press grid place-items-center size-8 text-text-3 hover:text-bad"><X className="size-4" /></button>
                 </li>
