@@ -2,7 +2,7 @@ import { useMemo } from "react"
 import { X, ArrowUpRight, ArrowRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import {
-  KIND, MECH, MECHS, ROLE, STANCES, chain, host, safeUrl, usd,
+  KIND, MECH, MECHS, ROLE, STANCES, chain, host, logoUrl, safeUrl, usd,
   type Atlas, type Index, type Link, type Org, type Perspective, type Role,
 } from "@/lib/atlas"
 
@@ -10,6 +10,17 @@ export function Swatch({ role, className }: { role: Role; className?: string }) 
   return (
     <span aria-hidden className={cn("sw om", role, className)} style={{ ["--c" as string]: `var(--r-${role})` }}>
       <i />
+    </span>
+  )
+}
+
+/** An organization's favicon in a ring of its role color, or the role shape when there is no favicon. */
+export function OrgIcon({ org, className }: { org: Pick<Org, "id" | "role">; className?: string }) {
+  const logo = logoUrl(org.id)
+  if (!logo) return <Swatch role={org.role} className={className} />
+  return (
+    <span aria-hidden className={cn("sw om logo", org.role, className)} style={{ ["--c" as string]: `var(--r-${org.role})` }}>
+      <img src={logo} alt="" loading="lazy" draggable={false} />
     </span>
   )
 }
@@ -103,7 +114,7 @@ function LinkRow({ l, me, ix, onSelect }: { l: Link; me: string; ix: Index; onSe
     <li className="py-3 border-t border-border first:border-t-0">
       <div className="flex items-start justify-between gap-3">
         <button type="button" onClick={() => onSelect(other.id)} className="press text-left flex items-center gap-2 min-w-0 hover:text-clay">
-          <Swatch role={other.role} />
+          <OrgIcon org={other} />
           <span className="font-medium truncate">{other.name}</span>
         </button>
         <span className="mono-xs text-text-3 flex-none">{out ? "to" : "from"}</span>
@@ -145,7 +156,10 @@ export function OrgDrawer({ atlas, ix, id, onSelect, onClose, onPath, pathOn }: 
       <div className="flex items-start justify-between gap-3 p-4 border-b border-border">
         <div className="min-w-0">
           <div className="mono-xs text-text-3 flex items-center gap-2"><Swatch role={o.role} />{ROLE[o.role].label}{o.segment ? ` · ${o.segment}` : ""}</div>
-          <h2 className="mt-1.5 text-[22px] leading-tight font-semibold text-balance">{o.name}</h2>
+          <h2 className="mt-1.5 flex items-center gap-2.5 text-[22px] leading-tight font-semibold text-balance">
+            {logoUrl(o.id) && <img src={logoUrl(o.id)!} alt="" className="size-8 flex-none rounded-full bg-white p-0.5 object-contain" style={{ border: `2px solid var(--r-${o.role})` }} />}
+            {o.name}
+          </h2>
           {o.city && <div className="text-[13px] text-text-3 mt-0.5">{o.city}{o.country && o.country !== "US" ? `, ${o.country}` : ""}</div>}
         </div>
         <button type="button" onClick={onClose} aria-label="Close details" className="press p-2 -m-1 text-text-3 hover:text-foreground"><X className="size-5" /></button>
@@ -173,14 +187,14 @@ export function OrgDrawer({ atlas, ix, id, onSelect, onClose, onPath, pathOn }: 
                 const b = ix.org[steps[i + 1]]
                 return (
                   <li key={l.id} className="grid grid-cols-[14px_1fr] gap-x-3">
-                    <Swatch role={a.role} className="mt-1" />
+                    <OrgIcon org={a} className="mt-0.5" />
                     <div className="pb-3 border-l border-border -ml-[20px] pl-[20px]">
                       <button type="button" onClick={() => onSelect(a.id)} className="press font-medium hover:text-clay text-left">{a.short || a.name}</button>
                       <div className="text-[13px] text-text-2 flex items-center gap-1.5 flex-wrap">
                         <ArrowRight className="size-3.5 text-text-3" aria-hidden /> {KIND[l.kind].label.toLowerCase()}: {l.label}{l.amount_usd ? ` · ${usd(l.amount_usd)}` : ""}
                       </div>
                       {i === navy.length - 1 && (
-                        <div className="mt-2 flex items-center gap-2"><Swatch role={b.role} /><button type="button" onClick={() => onSelect(b.id)} className="press font-medium hover:text-clay">{b.short || b.name}</button></div>
+                        <div className="mt-2 flex items-center gap-2"><OrgIcon org={b} /><button type="button" onClick={() => onSelect(b.id)} className="press font-medium hover:text-clay">{b.short || b.name}</button></div>
                       )}
                     </div>
                   </li>

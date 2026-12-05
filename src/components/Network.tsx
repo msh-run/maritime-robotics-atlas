@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import * as d3 from "d3"
 import { Segmented } from "./Segmented"
 import { LensCard, MechLine, OrgDrawer, Swatch } from "./Shared"
-import { KIND, MECH, MECHS, ROLES, type Atlas, type Index, type Perspective, type Role } from "@/lib/atlas"
+import { KIND, MECH, MECHS, ROLES, logoUrl, type Atlas, type Index, type Perspective, type Role } from "@/lib/atlas"
 
 type N = d3.SimulationNodeDatum & { id: string; role: Role; r: number }
 const COL: Record<Role, number> = { capital: 0, robotics: 1, autonomy: 1, enabler: 2, shipyard: 3, government: 4 }
@@ -10,7 +10,7 @@ const COLS = ["Capital", "Robotics & uncrewed builders", "Suppliers & enablers",
 const COLS_SHORT = ["Capital", "Robotics", "Suppliers", "Shipyards", "Navy"]
 
 function layout(ix: Index, mode: "flow" | "web", w: number, h: number) {
-  const nodes: N[] = Object.values(ix.org).map((o) => ({ id: o.id, role: o.role, r: 5 + Math.sqrt(ix.deg(o.id)) * 2.6 }))
+  const nodes: N[] = Object.values(ix.org).map((o) => ({ id: o.id, role: o.role, r: 9 + Math.sqrt(ix.deg(o.id)) * 2.4 }))
   const links = ix.links.map((l) => ({ source: l.source, target: l.target }))
   const sim = d3
     .forceSimulation(nodes)
@@ -87,6 +87,7 @@ export function Network({ atlas, ix, persp, focus, sel, setSel }: {
       <div ref={box} className="relative flex-1 min-h-[480px] overflow-hidden bg-background">
         <svg ref={svg} width={size.w} height={size.h} className="block touch-none cursor-grab active:cursor-grabbing" role="img" aria-label="Network of organizations and their connections" onClick={(e) => e.target === svg.current && setSel(null)}>
           <defs>
+            <clipPath id="nclip" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".46" /></clipPath>
             {MECHS.map((m) => (
               <marker key={m.k} id={`ar-${m.k}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
                 <path d="M0,0L10,5L0,10z" fill={m.color} />
@@ -143,7 +144,15 @@ export function Network({ atlas, ix, persp, focus, sel, setSel }: {
                   aria-label={o.name}
                   onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setSel(n.id)}
                 >
-                  <circle r={n.r} fill={`var(--r-${n.role})`} stroke={n.id === sel ? "var(--clay)" : "var(--card)"} strokeWidth={n.id === sel ? 3 : 1.5} />
+                  {logoUrl(n.id) ? (
+                    <>
+                      <circle r={n.r + 1} fill="#fff" stroke={`var(--r-${n.role})`} strokeWidth={2.5} />
+                      <image href={logoUrl(n.id)!} x={-n.r} y={-n.r} width={n.r * 2} height={n.r * 2} clipPath="url(#nclip)" preserveAspectRatio="xMidYMid meet" style={{ pointerEvents: "none" }} />
+                      {n.id === sel && <circle r={n.r + 4} fill="none" stroke="var(--clay)" strokeWidth={2.5} />}
+                    </>
+                  ) : (
+                    <circle r={n.r} fill={`var(--r-${n.role})`} stroke={n.id === sel ? "var(--clay)" : "var(--card)"} strokeWidth={n.id === sel ? 3 : 1.5} />
+                  )}
                   {label && (
                     <text y={n.r + 13} textAnchor="middle" fontSize={12} fill="var(--text)" stroke="var(--bg)" strokeWidth={3} paintOrder="stroke" style={{ pointerEvents: "none" }}>
                       {o.short || o.name}

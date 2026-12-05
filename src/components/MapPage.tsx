@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from "react"
 import { Search, SlidersHorizontal, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { MapView, REGIONS, type MapHandle } from "./MapView"
-import { LensCard, MechLine, OrgDrawer, Swatch } from "./Shared"
+import { LensCard, MechLine, OrgDrawer, OrgIcon, Swatch } from "./Shared"
 import { KIND, MECHS, ROLES, type Atlas, type Index, type Mech, type Perspective, type Role } from "@/lib/atlas"
 
 const allRoles = Object.fromEntries(ROLES.map((r) => [r.k, true])) as Record<Role, boolean>
@@ -66,6 +66,7 @@ export function MapPage({ atlas, ix, dark, persp, focus, sel, setSel }: {
       </label>
       <fieldset>
         <legend className="mono-xs text-text-3 mb-2">Who</legend>
+        <p className="text-[13px] text-text-3 mb-2">Logo rings use these colors. Shapes mark organizations without a usable favicon.</p>
         <div className="grid grid-cols-1 gap-1">
           {ROLES.map((r) => {
             const n = atlas.orgs.filter((o) => o.role === r.k).length
@@ -114,7 +115,7 @@ export function MapPage({ atlas, ix, dark, persp, focus, sel, setSel }: {
                   aria-current={sel === o.id}
                   className={cn("press w-full flex items-center gap-2.5 px-2 py-1.5 text-left text-[13px] hover:bg-soft aria-[current=true]:bg-clay-bg", off && "opacity-45")}
                 >
-                  <Swatch role={o.role} />
+                  <OrgIcon org={o} />
                   <span className="flex-1 truncate">{o.name}</span>
                   {o.lat == null && <span className="mono-xs text-text-3">no pin</span>}
                   <span className="tnum text-text-3">{ix.deg(o.id)}</span>

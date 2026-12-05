@@ -2,7 +2,7 @@ import { useMemo, useState } from "react"
 import { Plus, Search, Trash2 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Segmented } from "./Segmented"
-import { Evidence, Ext, OrgDrawer, Swatch } from "./Shared"
+import { Evidence, Ext, OrgDrawer, OrgIcon, Swatch } from "./Shared"
 import { KINDS, KIND, ROLES, ROLE, addLink, addOrg, delLink, delOrg, usd, type Atlas, type Index, type Link, type Org, type Role } from "@/lib/atlas"
 
 const field = "w-full h-10 px-3 bg-background border border-border text-[16px] md:text-[13px] placeholder:text-text-3 focus:outline-none focus:border-clay"
@@ -91,7 +91,7 @@ export function Directory({ atlas, ix, live, sel, setSel, onChange }: {
                 <tbody>
                   {orgs.map((o) => (
                     <tr key={o.id} className="border-t border-border hover:bg-soft/60">
-                      <td className="px-3 py-2.5"><button type="button" onClick={() => setSel(o.id)} className="press font-medium hover:text-clay text-left">{o.name}</button>{o.added_on_site && <span className="ml-2 mono-xs text-info">added</span>}</td>
+                      <td className="px-3 py-2.5"><button type="button" onClick={() => setSel(o.id)} className="press font-medium hover:text-clay text-left inline-flex items-center gap-2"><OrgIcon org={o} />{o.name}</button>{o.added_on_site && <span className="ml-2 mono-xs text-info">added</span>}</td>
                       <td className="px-3 py-2.5"><span className="inline-flex items-center gap-2"><Swatch role={o.role} />{ROLE[o.role].label}</span></td>
                       <td className="px-3 py-2.5 text-text-2">{o.city ?? "—"}</td>
                       <td className="px-3 py-2.5 text-right tnum">{ix.deg(o.id)}</td>

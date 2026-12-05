@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react"
 import { cn } from "@/lib/utils"
-import { Ext, LensCard, OrgDrawer, Swatch } from "./Shared"
+import { Ext, LensCard, OrgDrawer, OrgIcon } from "./Shared"
 import { KIND, usd, type Atlas, type Index, type Perspective, type Problem, type Stance } from "@/lib/atlas"
 
 const GROUPS: { k: Stance[]; label: string }[] = [
@@ -94,7 +94,7 @@ function ProblemRow({ n, p, atlas, ix, open, toggle, onOrg }: {
                       const o = ix.org[x.org_id]
                       return (
                         <button key={x.org_id} type="button" title={x.note ?? undefined} onClick={() => onOrg(o.id)} className={cn("press inline-flex items-center gap-1.5 px-2 py-1 border border-border text-[13px] hover:border-clay")}>
-                          <Swatch role={o.role} />{o.short || o.name}
+                          <OrgIcon org={o} />{o.short || o.name}
                         </button>
                       )
                     })}

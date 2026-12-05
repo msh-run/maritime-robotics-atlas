@@ -20,6 +20,7 @@ A systems view of robotics in North American maritime production: who builds shi
 ## Data
 
 - `scripts/seed.py` is the source of truth for the seed. Running it writes `src/data/seed.json`, the offline fallback, and `supabase/seed.sql`.
+- `scripts/fetch-logos.py` downloads each org's favicon into `public/logos/` and lists them in `src/data/logos.json`. Orgs without a usable favicon keep their role shape.
 - `supabase/001_schema.sql` holds the schema. RLS is on for every table.
 - Every org and connection carries a public source URL. Connections are labeled `reported`, `announced` or `assessment`. Assessment items are analysis, not reported fact.
 

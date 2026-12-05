@@ -1,7 +1,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef } from "react"
 import * as maplibregl from "maplibre-gl"
 import "maplibre-gl/dist/maplibre-gl.css"
-import { KIND, MECH, ROLE, type Index, type Mech, type Org, type Role } from "@/lib/atlas"
+import { KIND, MECH, ROLE, logoUrl, type Index, type Mech, type Org, type Role } from "@/lib/atlas"
 
 export const REGIONS: { k: string; b: [[number, number], [number, number]] }[] = [
   { k: "North America", b: [[-128, 22], [-58, 52]] },
@@ -196,11 +196,18 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(p, ref) {
       if (o.lat == null || o.lng == null) continue
       const el = document.createElement("button")
       el.type = "button"
-      el.className = `om ${o.role}`
+      const logo = logoUrl(o.id)
+      el.className = `om ${o.role}${logo ? " logo" : ""}`
       el.style.setProperty("--c", `var(--r-${o.role})`)
       el.setAttribute("aria-label", `${o.name}, ${ROLE[o.role].label}${o.city ? `, ${o.city}` : ""}`)
       el.title = `${o.name} · ${ROLE[o.role].label}`
-      el.appendChild(document.createElement("i"))
+      if (logo) {
+        const img = document.createElement("img")
+        img.src = logo
+        img.alt = ""
+        img.draggable = false
+        el.appendChild(img)
+      } else el.appendChild(document.createElement("i"))
       el.addEventListener("click", (e) => {
         e.stopPropagation()
         props.current.onSelect(o.id)

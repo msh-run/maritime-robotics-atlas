@@ -1,4 +1,5 @@
 import seed from "@/data/seed.json"
+import logos from "@/data/logos.json"
 
 export type Role = "government" | "shipyard" | "autonomy" | "robotics" | "enabler" | "capital"
 export type Kind = "contract" | "funding" | "investment" | "partnership" | "supply" | "deployment" | "workforce" | "oversight" | "bid"
@@ -69,6 +70,10 @@ export interface Atlas {
 }
 
 export const SEED = seed as unknown as Atlas
+
+/** Favicons downloaded by scripts/fetch-logos.py; orgs without one keep their role shape. */
+const LOGOS = logos as Record<string, string>
+export const logoUrl = (id: string) => (LOGOS[id] ? `/logos/${id}.png` : null)
 
 export const ROLES: { k: Role; label: string; plural: string; blurb: string }[] = [
   { k: "government", label: "Government", plural: "Navy & government", blurb: "Buyers, program offices and funders" },

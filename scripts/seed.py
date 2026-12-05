@@ -136,7 +136,7 @@ ORGS = [
     ("bollinger", "Bollinger Shipyards", "Bollinger", "shipyard", "crewed", "Lockport, LA", "US", 29.6466, -90.5390,
      "Gulf Coast builder of Navy towing, salvage and rescue ships and Coast Guard cutters.", "https://www.bollingershipyards.com", [S["bollinger"]]),
     ("hanwha_philly", "Hanwha Philly Shipyard", "Hanwha Philly", "shipyard", "crewed", "Philadelphia, PA", "US", 39.8900, -75.1760,
-     "Korean-owned commercial yard with a $5B expansion plan; bid its first Navy work (Landing Ship Medium) in 2026.", "https://www.phillyshipyard.com", [S["hanwhaLSM"]]),
+     "Korean-owned commercial yard with a $5B expansion plan; bid its first Navy work (Landing Ship Medium) in 2026.", "https://hanwhaphillyshipyard.com", [S["hanwhaLSM"]]),
     ("irving", "Irving Shipbuilding", "Irving", "shipyard", "crewed", "Halifax, NS", "CA", 44.6650, -63.6040,
      "Canada's combat-ship partner: Arctic and Offshore Patrol Ships and the River-class destroyers.", "https://shipbuilding.irving.com", [S["canada"]]),
     ("seaspan", "Seaspan Shipyards", "Seaspan", "shipyard", "crewed", "North Vancouver, BC", "CA", 49.3100, -123.0820,
