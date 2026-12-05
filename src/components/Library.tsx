@@ -46,7 +46,10 @@ export function Library({ atlas, live, persp, setPersp, sub, onChange }: {
   onChange: (fn: (a: Atlas) => Atlas) => void
 }) {
   const docs = atlas.publications ?? []
-  const [obj, setObj] = useState<string | null>(null)
+  const [goals, setGoals] = useState<string[]>(() => (sub?.startsWith("obj=") ? sub.slice(4).split(",").filter((k) => OBJECTIVE[k]) : []))
+  const [all, setAll] = useState(false) // false = match any selected objective, true = match all
+  const obj = goals.length === 1 ? goals[0] : null
+  const toggleGoal = (k: string) => setGoals((g) => (g.includes(k) ? g.filter((x) => x !== k) : [...g, k]))
   const [types, setTypes] = useState<Set<PubType>>(new Set())
   const [jur, setJur] = useState<string | null>(null)
   const [yr, setYr] = useState<number | null>(null)
@@ -68,7 +71,14 @@ export function Library({ atlas, live, persp, setPersp, sub, onChange }: {
 
   const p = atlas.perspectives.find((x) => x.id === persp) ?? null
   const objs = p ? OBJECTIVES.filter((o) => o.persp.includes(p.id)) : OBJECTIVES
-  useEffect(() => { if (obj && !objs.some((o) => o.k === obj)) setObj(null) }, [persp]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => setGoals((g) => g.filter((k) => objs.some((o) => o.k === k))), [persp]) // eslint-disable-line react-hooks/exhaustive-deps
+  // keep the selected objectives in the address bar so a filtered view can be linked
+  useEffect(() => {
+    if (shared) return
+    const h = goals.length ? `#library/obj=${goals.join(",")}` : "#library"
+    if (window.location.hash !== h) history.replaceState(null, "", h)
+  }, [goals, shared])
+  useEffect(() => { if (sub?.startsWith("obj=")) setGoals(sub.slice(4).split(",").filter((k) => OBJECTIVE[k])) }, [sub])
 
   const problem = useMemo(() => Object.fromEntries(atlas.problems.map((x) => [x.id, x])), [atlas.problems])
   const inLens = useMemo(() => (p ? docs.filter((d) => d.objectives.some((o) => objs.some((x) => x.k === o))) : docs), [docs, p, objs])
@@ -79,7 +89,7 @@ export function Library({ atlas, live, persp, setPersp, sub, onChange }: {
   }, [shared, onlyList, docs, mine, inLens])
 
   const match = (d: Publication, skip?: "type" | "obj" | "year") => {
-    if (skip !== "obj" && obj && !d.objectives.includes(obj)) return false
+    if (skip !== "obj" && goals.length && !(all ? goals.every((g) => d.objectives.includes(g)) : goals.some((g) => d.objectives.includes(g)))) return false
     if (skip !== "type" && types.size && !types.has(d.type)) return false
     if (jur && d.jurisdiction !== jur) return false
     if (skip !== "year" && yr && year(d.date) !== yr) return false
@@ -91,7 +101,7 @@ export function Library({ atlas, live, persp, setPersp, sub, onChange }: {
     const out = base.filter((d) => match(d))
     if (sort === "title") return out.sort((a, b) => a.title.localeCompare(b.title))
     return out.sort((a, b) => (sort === "new" ? sortKey(b.date).localeCompare(sortKey(a.date)) : sortKey(a.date).localeCompare(sortKey(b.date))))
-  }, [base, obj, types, jur, yr, q, sort]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [base, goals, all, types, jur, yr, q, sort]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const years = useMemo(() => {
     const n: Record<number, number> = {}
@@ -101,12 +111,12 @@ export function Library({ atlas, live, persp, setPersp, sub, onChange }: {
     const out = []
     for (let y = Math.min(...ys); y <= Math.max(...ys); y++) out.push({ y, n: n[y] ?? 0 })
     return out
-  }, [base, obj, types, jur, q]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [base, goals, all, types, jur, q]) // eslint-disable-line react-hooks/exhaustive-deps
   const maxY = Math.max(1, ...years.map((x) => x.n))
 
   const toggle = (id: string) => setMine((m) => (m.includes(id) ? m.filter((x) => x !== id) : [...m, id]))
-  const clear = () => (setObj(null), setTypes(new Set()), setJur(null), setYr(null), setQ(""))
-  const active = !!(obj || types.size || jur || yr || q)
+  const clear = () => (setGoals([]), setTypes(new Set()), setJur(null), setYr(null), setQ(""))
+  const active = !!(goals.length || types.size || jur || yr || q)
   const remove = async (d: Publication) => {
     if (!confirm(`Remove "${d.title}" from the library?`)) return
     try {
@@ -124,22 +134,6 @@ export function Library({ atlas, live, persp, setPersp, sub, onChange }: {
           <option value="all">Any stakeholder</option>
           {atlas.perspectives.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}
         </select>
-      </div>
-      <div>
-        <div className="mono-xs text-text-3">I want to</div>
-        <div className="mt-1.5 flex flex-col" role="radiogroup" aria-label="Objective">
-          {objs.map((o) => {
-            const on = obj === o.k
-            const n = base.filter((d) => d.objectives.includes(o.k) && match(d, "obj")).length
-            return (
-              <button key={o.k} type="button" role="radio" aria-checked={on} onClick={() => setObj(on ? null : o.k)}
-                className={cn("press text-left px-2.5 py-2 border-l-2 text-[13px] flex items-baseline justify-between gap-2",
-                  on ? "border-clay bg-clay-bg text-foreground" : "border-transparent text-text-2 hover:text-foreground hover:bg-soft")}>
-                <span>{o.label}</span><span className="mono-xs text-text-3 tnum">{n}</span>
-              </button>
-            )
-          })}
-        </div>
       </div>
       <div>
         <div className="mono-xs text-text-3">Document type</div>
@@ -206,6 +200,41 @@ export function Library({ atlas, live, persp, setPersp, sub, onChange }: {
             </div>
           )}
 
+          {/* stakeholder objectives: the primary way into the library */}
+          <section aria-labelledby="lib-goals" className="mt-8">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 id="lib-goals" className="mono-xs text-text-3">
+                I want to{p ? <span className="normal-case tracking-normal"> · goals for a {p.label.toLowerCase()}</span> : null}
+              </h2>
+              <div className="flex items-center gap-3">
+                {goals.length > 1 && (
+                  <div className="flex border border-border mono-xs" role="group" aria-label="How to combine objectives">
+                    <button type="button" aria-pressed={!all} onClick={() => setAll(false)} className={cn("press px-2 h-7", !all ? "bg-soft text-foreground" : "text-text-3")}>Any</button>
+                    <button type="button" aria-pressed={all} onClick={() => setAll(true)} className={cn("press px-2 h-7 border-l border-border", all ? "bg-soft text-foreground" : "text-text-3")}>All</button>
+                  </div>
+                )}
+                {goals.length > 0 && <button type="button" onClick={() => setGoals([])} className="press mono-xs text-clay hover:underline">Clear objectives</button>}
+              </div>
+            </div>
+            <div className="mt-2 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2" role="group" aria-label="Filter by objective">
+              {objs.map((o) => {
+                const on = goals.includes(o.k)
+                const n = base.filter((d) => d.objectives.includes(o.k) && match(d, "obj")).length
+                return (
+                  <button key={o.k} type="button" aria-pressed={on} onClick={() => toggleGoal(o.k)} title={o.q}
+                    className={cn("press text-left border px-3 py-2.5 flex flex-col gap-0.5 min-h-[64px]",
+                      on ? "border-clay bg-clay-bg" : "border-border bg-card hover:border-text-3")}>
+                    <span className="flex items-baseline justify-between gap-2">
+                      <span className={cn("text-[14px] font-medium", on ? "text-foreground" : "text-text-2")}>{o.label}</span>
+                      <span className="mono-xs text-text-3 tnum">{n}</span>
+                    </span>
+                    <span className="hidden sm:block text-[12px] leading-snug text-text-3 line-clamp-2">{o.q}</span>
+                  </button>
+                )
+              })}
+            </div>
+          </section>
+
           <div className="mt-8 grid lg:grid-cols-[260px_1fr] gap-8">
             <aside aria-label="Filters" className="hidden lg:block lg:sticky lg:top-4 self-start">{filters}</aside>
             <div className="min-w-0">
@@ -215,6 +244,8 @@ export function Library({ atlas, live, persp, setPersp, sub, onChange }: {
                   <div className="mono-xs text-text-3">I want to {OBJECTIVE[obj].label[0].toLowerCase() + OBJECTIVE[obj].label.slice(1)}</div>
                   <p className="text-[18px] font-semibold text-balance">{OBJECTIVE[obj].q}</p>
                 </div>
+              ) : goals.length > 1 ? (
+                <p className="text-[13px] text-text-2">Documents that help {all ? "with all of" : "with any of"}: <span className="text-foreground">{goals.map((g) => OBJECTIVE[g].label).join(", ")}</span>.</p>
               ) : p ? (
                 <p className="text-[13px] text-text-2">Showing documents that serve a <span className="text-foreground font-medium">{p.label.toLowerCase()}</span>: {objs.map((o) => o.label[0].toLowerCase() + o.label.slice(1)).join(", ")}.</p>
               ) : null}
@@ -281,8 +312,8 @@ export function Library({ atlas, live, persp, setPersp, sub, onChange }: {
               ) : (
                 <div className={cn("mt-5", view === "grid" ? "grid gap-3 md:grid-cols-2" : "flex flex-col border-t border-border")}>
                   {shown.map((d) => (
-                    <Doc key={d.id} d={d} stack={view === "stack"} saved={mine.includes(d.id)} onSave={() => toggle(d.id)} obj={obj}
-                      problem={problem} onObj={(k) => setObj(k)} onRemove={live && d.added_on_site ? () => remove(d) : undefined} />
+                    <Doc key={d.id} d={d} stack={view === "stack"} saved={mine.includes(d.id)} onSave={() => toggle(d.id)} goals={goals}
+                      problem={problem} onObj={toggleGoal} onRemove={live && d.added_on_site ? () => remove(d) : undefined} />
                   ))}
                 </div>
               )}
@@ -300,8 +331,8 @@ export function Library({ atlas, live, persp, setPersp, sub, onChange }: {
   )
 }
 
-function Doc({ d, stack, saved, onSave, obj, problem, onObj, onRemove }: {
-  d: Publication; stack: boolean; saved: boolean; onSave: () => void; obj: string | null
+function Doc({ d, stack, saved, onSave, goals, problem, onObj, onRemove }: {
+  d: Publication; stack: boolean; saved: boolean; onSave: () => void; goals: string[]
   problem: Record<string, Atlas["problems"][number]>; onObj: (k: string) => void; onRemove?: () => void
 }) {
   return (
@@ -332,7 +363,7 @@ function Doc({ d, stack, saved, onSave, obj, problem, onObj, onRemove }: {
       </div>
       <div className="mt-auto pt-3 flex flex-wrap items-center gap-1.5">
         {d.objectives.map((o) => OBJECTIVE[o] && (
-          <button key={o} type="button" onClick={() => onObj(o)} className={cn("press mono-xs px-1.5 py-0.5 border", obj === o ? "border-clay text-clay" : "border-border text-text-2 hover:text-foreground")}>
+          <button key={o} type="button" onClick={() => onObj(o)} className={cn("press mono-xs px-1.5 py-0.5 border", goals.includes(o) ? "border-clay text-clay" : "border-border text-text-2 hover:text-foreground")}>
             {OBJECTIVE[o].label}
           </button>
         ))}
