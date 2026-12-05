@@ -1,0 +1,188 @@
+import { useMemo, useState } from "react"
+import { ArrowRight, Search, Store, X } from "lucide-react"
+import { cn } from "@/lib/utils"
+import { Ext, OrgDrawer, OrgIcon, StatusTag, Swatch } from "./Shared"
+import { OFFER_KINDS, OFFER_KIND, ROLES, ROLE, type Atlas, type Index, type Offering, type OfferingKind, type Role } from "@/lib/atlas"
+
+const field = "w-full h-10 px-3 bg-background border border-border text-[16px] md:text-[13px] placeholder:text-text-3 focus:outline-none focus:border-clay"
+const chip = "press inline-flex items-center gap-2 h-9 px-3 border text-[13px] whitespace-nowrap"
+
+/**
+ * A browsable catalog of what each organization offers, funds, sets or buys.
+ * Grouped by role and listing type; every listing links to its public source. Prices are never shown.
+ */
+export function Marketplace({ atlas, ix, sel, setSel }: { atlas: Atlas; ix: Index; sel: string | null; setSel: (id: string | null) => void }) {
+  const [role, setRole] = useState<Role | "all">("all")
+  const [kind, setKind] = useState<OfferingKind | "all">("all")
+  const [store, setStore] = useState<string | null>(null)
+  const [q, setQ] = useState("")
+
+  const all = useMemo(() => (atlas.offerings ?? []).filter((x) => ix.org[x.org_id]), [atlas.offerings, ix])
+  const inRole = useMemo(() => all.filter((x) => role === "all" || ix.org[x.org_id].role === role), [all, role, ix])
+  const shown = useMemo(() => {
+    const s = q.trim().toLowerCase()
+    return inRole
+      .filter((x) => !store || x.org_id === store)
+      .filter((x) => kind === "all" || x.kind === kind)
+      .filter((x) => {
+        if (!s) return true
+        const o = ix.org[x.org_id]
+        return `${x.title} ${x.summary ?? ""} ${x.for_whom ?? ""} ${o.name} ${o.short ?? ""}`.toLowerCase().includes(s)
+      })
+  }, [inRole, store, kind, q, ix])
+
+  const roleCount = (r: Role | "all") => (r === "all" ? all.length : all.filter((x) => ix.org[x.org_id].role === r).length)
+  const kindCount = (k: OfferingKind) => inRole.filter((x) => (!store || x.org_id === store) && x.kind === k).length
+  const sellers = useMemo(() => {
+    const n: Record<string, number> = {}
+    for (const x of inRole) n[x.org_id] = (n[x.org_id] ?? 0) + 1
+    return Object.entries(n).sort((a, b) => b[1] - a[1] || ix.org[a[0]].name.localeCompare(ix.org[b[0]].name)).map(([id, c]) => ({ o: ix.org[id], c }))
+  }, [inRole, ix])
+  const sections = OFFER_KINDS.map((k) => ({ k, items: shown.filter((x) => x.kind === k.k) })).filter((s) => s.items.length)
+  const storeOrg = store ? ix.org[store] : null
+  const pickRole = (r: Role | "all") => (setRole(r), setStore(null), setKind("all"))
+
+  return (
+    <div className="relative flex-1 min-h-0">
+      <div className="h-full overflow-y-auto">
+        <div className="max-w-[1200px] mx-auto px-4 md:px-6 py-8">
+          <div className="mono-xs text-clay">Marketplace</div>
+          <h1 className="mt-2 text-[32px] leading-tight font-semibold tracking-tight text-balance">What's in play across the maritime industrial base</h1>
+          <p className="mt-2 max-w-[72ch] text-text-2 text-[16px] text-pretty">
+            {all.length} listings from {new Set(all.map((x) => x.org_id)).size} organizations: products, software, services, shipyard capacity, programs, policy and capital.
+            Each listing links to its public source. No prices are listed.
+          </p>
+
+          {/* role storefront tabs */}
+          <div role="tablist" aria-label="Filter by role" className="mt-6 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
+            {([{ k: "all" as const, plural: "All roles" }, ...ROLES]).map((r) => {
+              const on = role === r.k
+              return (
+                <button key={r.k} type="button" role="tab" aria-selected={on} onClick={() => pickRole(r.k)}
+                  className={cn(chip, on ? "border-foreground bg-foreground text-background" : "border-border text-text-2 hover:text-foreground hover:border-text-3")}>
+                  {r.k !== "all" && <Swatch role={r.k} />}
+                  {r.plural}
+                  <span className={cn("tnum mono-xs", on ? "opacity-70" : "text-text-3")}>{roleCount(r.k)}</span>
+                </button>
+              )
+            })}
+          </div>
+          {role !== "all" && <p className="mt-2 text-[13px] text-text-3">{ROLE[role].blurb}</p>}
+
+          {/* featured storefronts */}
+          <section aria-label="Organizations" className="mt-6">
+            <div className="flex items-baseline justify-between">
+              <h2 className="mono-xs text-text-3">{role === "all" ? "Organizations" : ROLE[role].plural} · pick one to see its storefront</h2>
+              {store && <button type="button" onClick={() => setStore(null)} className="press mono-xs text-clay hover:underline">Show all</button>}
+            </div>
+            <div className="mt-2 flex gap-2 overflow-x-auto pb-2 [scrollbar-width:thin]">
+              {sellers.map(({ o, c }) => {
+                const on = store === o.id
+                return (
+                  <button key={o.id} type="button" aria-pressed={on} onClick={() => setStore(on ? null : o.id)} title={o.name}
+                    className={cn("press flex-none w-[104px] h-[92px] flex flex-col items-center justify-center gap-1.5 border px-2 text-center",
+                      on ? "border-clay bg-clay-bg" : "border-border bg-card hover:border-text-3")}>
+                    <OrgIcon org={o} className="scale-[1.6] origin-center my-1" />
+                    <span className="text-[12px] leading-tight font-medium line-clamp-2">{o.short || o.name}</span>
+                    <span className="mono-xs text-text-3 tnum">{c} {c === 1 ? "listing" : "listings"}</span>
+                  </button>
+                )
+              })}
+            </div>
+          </section>
+
+          {storeOrg && (
+            <div className="mt-4 border border-border bg-card p-4 flex flex-wrap items-start gap-4 justify-between">
+              <div className="min-w-0 max-w-[80ch]">
+                <div className="mono-xs text-text-3 flex items-center gap-2"><Store className="size-3.5" aria-hidden /> Storefront · {ROLE[storeOrg.role].label}</div>
+                <h2 className="mt-1 text-[22px] font-semibold flex items-center gap-2.5"><OrgIcon org={storeOrg} />{storeOrg.name}</h2>
+                <p className="mt-1 text-[13px] text-text-2">{all.filter((x) => x.org_id === storeOrg.id).length} listings{storeOrg.city ? ` · ${storeOrg.city}` : ""}. <Ext href={storeOrg.website}>Website</Ext></p>
+              </div>
+              <div className="flex items-center gap-2">
+                <button type="button" onClick={() => setSel(storeOrg.id)} className="press inline-flex items-center gap-2 h-9 px-3 bg-clay text-white text-[13px] font-medium">
+                  Connections <ArrowRight className="size-4" aria-hidden />
+                </button>
+                <button type="button" onClick={() => setStore(null)} aria-label="Close storefront" className="press grid place-items-center size-9 border border-border text-text-3 hover:text-foreground"><X className="size-4" /></button>
+              </div>
+            </div>
+          )}
+
+          {/* type filter + search */}
+          <div className="mt-6 flex flex-wrap items-center gap-3 justify-between">
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter by listing type">
+              <button type="button" aria-pressed={kind === "all"} onClick={() => setKind("all")}
+                className={cn(chip, "h-8", kind === "all" ? "border-clay text-clay bg-clay-bg" : "border-border text-text-2 hover:text-foreground")}>All types</button>
+              {OFFER_KINDS.map((k) => {
+                const n = kindCount(k.k)
+                if (!n) return null
+                return (
+                  <button key={k.k} type="button" aria-pressed={kind === k.k} onClick={() => setKind(kind === k.k ? "all" : k.k)}
+                    className={cn(chip, "h-8", kind === k.k ? "border-clay text-clay bg-clay-bg" : "border-border text-text-2 hover:text-foreground")}>
+                    {k.label}<span className="mono-xs text-text-3 tnum">{n}</span>
+                  </button>
+                )
+              })}
+            </div>
+            <label className="relative w-full md:w-[280px]">
+              <span className="sr-only">Search listings</span>
+              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-4 text-text-3" aria-hidden />
+              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search listings" className={cn(field, "pl-8")} />
+            </label>
+          </div>
+
+          {sections.length === 0 && (
+            <p className="mt-10 text-text-2">No listings match. <button type="button" onClick={() => (setQ(""), setKind("all"), setStore(null))} className="press text-clay hover:underline">Clear filters</button></p>
+          )}
+
+          {sections.map(({ k, items }) => (
+            <section key={k.k} className="mt-10" aria-labelledby={`mk-${k.k}`}>
+              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-2">
+                <div>
+                  <h2 id={`mk-${k.k}`} className="text-[22px] font-semibold tracking-tight">{k.label} <span className="text-text-3 font-normal tnum">{items.length}</span></h2>
+                  <p className="text-[13px] text-text-2">{k.blurb}</p>
+                </div>
+                {kind === "all" && items.length > 3 && sections.length > 1 && (
+                  <button type="button" onClick={() => setKind(k.k)} className="press mono-xs text-clay hover:underline inline-flex items-center gap-1">View only these <ArrowRight className="size-3.5" aria-hidden /></button>
+                )}
+              </div>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {items.map((x) => <Card key={x.id} x={x} ix={ix} onOrg={setSel} onStore={(id) => (setStore(id), window.scrollTo?.(0, 0))} />)}
+              </div>
+            </section>
+          ))}
+
+          <p className="mt-12 text-[13px] text-text-3 max-w-[80ch]">
+            Listings describe what each organization publicly offers, funds, sets or buys, drawn from the cited sources. Statuses reflect those sources and may lag.
+            The catalog deliberately leaves out prices and contract values; see each source for terms.
+          </p>
+        </div>
+      </div>
+      {sel && <OrgDrawer atlas={atlas} ix={ix} id={sel} onSelect={setSel} onClose={() => setSel(null)} />}
+    </div>
+  )
+}
+
+function Card({ x, ix, onOrg, onStore }: { x: Offering; ix: Index; onOrg: (id: string) => void; onStore: (id: string) => void }) {
+  const o = ix.org[x.org_id]
+  return (
+    <article className="flex flex-col border border-border bg-card p-4 hover:border-text-3 transition-colors">
+      <div className="flex items-center justify-between gap-2">
+        <button type="button" onClick={() => onStore(o.id)} className="press min-w-0 inline-flex items-center gap-2 text-[13px] text-text-2 hover:text-foreground" title={`${o.name} storefront`}>
+          <OrgIcon org={o} /><span className="truncate">{o.short || o.name}</span>
+        </button>
+        <StatusTag s={x.status} />
+      </div>
+      <div className="mt-3 mono-xs text-text-3">{OFFER_KIND[x.kind].label}</div>
+      <h3 className="mt-1 text-[16px] leading-snug font-semibold text-balance">{x.title}</h3>
+      {x.summary && <p className="mt-1.5 text-[13px] text-text-2 text-pretty">{x.summary}</p>}
+      {x.for_whom && <p className="mt-2 text-[13px]"><span className="text-text-3">For </span>{x.for_whom}</p>}
+      <div className="mt-auto pt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-[13px]">
+        <span className="inline-flex items-center gap-3 min-w-0">
+          <Ext href={x.source_url} className="truncate max-w-[180px]" />
+          {x.page_url && <Ext href={x.page_url}>Official page</Ext>}
+        </span>
+        <button type="button" onClick={() => onOrg(o.id)} className="press inline-flex items-center gap-1 text-clay hover:underline">Connections <ArrowRight className="size-3.5" aria-hidden /></button>
+      </div>
+    </article>
+  )
+}

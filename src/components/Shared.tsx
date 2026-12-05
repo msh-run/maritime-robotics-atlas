@@ -2,7 +2,7 @@ import { useMemo } from "react"
 import { X, ArrowUpRight, ArrowRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import {
-  KIND, MECH, MECHS, ROLE, STANCES, chain, host, logoUrl, safeUrl, usd,
+  KIND, MECH, MECHS, OFFER_KIND, ROLE, statusTone, STANCES, chain, host, logoUrl, safeUrl, usd,
   type Atlas, type Index, type Link, type Org, type Perspective, type Role,
 } from "@/lib/atlas"
 
@@ -43,6 +43,11 @@ export function Ext({ href, children, className }: { href: string | null | undef
       <ArrowUpRight className="size-3.5 flex-none" aria-hidden />
     </a>
   )
+}
+
+export function StatusTag({ s }: { s: string }) {
+  const tone = statusTone(s)
+  return <span className={cn("mono-xs px-1.5 py-0.5 whitespace-nowrap", tone === "watch" ? "bg-watch-bg text-watch" : tone === "info" ? "bg-info-bg text-info" : "bg-good-bg text-good")}>{s}</span>
 }
 
 export function Evidence({ e }: { e: Link["evidence"] }) {
@@ -142,6 +147,7 @@ export function OrgDrawer({ atlas, ix, id, onSelect, onClose, onPath, pathOn }: 
   const links = useMemo(() => ix.byOrg[id] ?? [], [ix, id])
   const navy = useMemo(() => (o && ix.org.navy && id !== "navy" ? chain(ix, id, "navy", (l) => l.kind === "oversight") ?? chain(ix, id, "navy") : null), [ix, id, o])
   const probs = atlas.problem_orgs.filter((p) => p.org_id === id)
+  const offers = (atlas.offerings ?? []).filter((x) => x.org_id === id)
   if (!o) return null
   const grouped = MECHS.map((m) => ({ m, ls: links.filter((l) => KIND[l.kind].group === m.k) })).filter((g) => g.ls.length)
 
@@ -170,6 +176,21 @@ export function OrgDrawer({ atlas, ix, id, onSelect, onClose, onPath, pathOn }: 
           <Ext href={o.website}>Website</Ext>
           {o.sources.slice(0, 3).map((s) => <Ext key={s} href={s} />)}
         </div>
+
+        {offers.length > 0 && (
+          <section>
+            <h3 className="mono-xs text-text-3">In the marketplace · {offers.length}</h3>
+            <ul className="mt-2 space-y-2">
+              {offers.map((x) => (
+                <li key={x.id} className="border border-border p-2.5">
+                  <div className="mono-xs text-text-3">{OFFER_KIND[x.kind].label}</div>
+                  <div className="font-medium text-[13px] mt-0.5">{x.title}</div>
+                  <div className="mt-1 flex items-center gap-3 text-[13px]"><StatusTag s={x.status} /><Ext href={x.source_url} /></div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {navy && navy.length > 0 && (
           <section>

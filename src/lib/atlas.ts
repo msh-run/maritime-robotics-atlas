@@ -61,7 +61,20 @@ export interface Perspective {
   kinds: Kind[]
   moves: string
 }
+export type OfferingKind = "product" | "software" | "service" | "capacity" | "program" | "policy" | "training" | "capital"
+export interface Offering {
+  id: string
+  org_id: string
+  title: string
+  kind: OfferingKind
+  status: string
+  summary: string | null
+  for_whom: string | null
+  source_url: string
+  page_url: string | null
+}
 export interface Atlas {
+  offerings: Offering[]
   orgs: Org[]
   links: Link[]
   problems: Problem[]
@@ -85,6 +98,22 @@ export const ROLES: { k: Role; label: string; plural: string; blurb: string }[] 
 ]
 export const ROLE: Record<Role, (typeof ROLES)[number]> = Object.fromEntries(ROLES.map((r) => [r.k, r])) as never
 export const roleColor = (r: Role) => `var(--r-${r})`
+
+/** Marketplace listing types, in the order sections appear. No prices anywhere. */
+export const OFFER_KINDS: { k: OfferingKind; label: string; blurb: string }[] = [
+  { k: "product", label: "Products & platforms", blurb: "Robots, vessels and hardware that can be bought or deployed." },
+  { k: "software", label: "Software", blurb: "Autonomy, inspection data and production-planning software." },
+  { k: "service", label: "Services & contract vehicles", blurb: "Work delivered for others, including performance-based deals and IDIQs." },
+  { k: "capacity", label: "Shipyard & factory capacity", blurb: "Places that build, repair or fabricate ships and parts." },
+  { k: "program", label: "Programs & funding", blurb: "Government and industry programs that pay for ships, pilots or suppliers." },
+  { k: "policy", label: "Policy & rules", blurb: "Orders, strategies, acceptance rules and labor terms that shape what can be sold." },
+  { k: "training", label: "Workforce & training", blurb: "Pipelines that produce welders, fitters and technicians." },
+  { k: "capital", label: "Capital", blurb: "Investors and lenders, and what they back." },
+]
+export const OFFER_KIND: Record<OfferingKind, (typeof OFFER_KINDS)[number]> = Object.fromEntries(OFFER_KINDS.map((k) => [k.k, k])) as never
+/** good = available now, watch = coming, info = open to applicants */
+export const statusTone = (s: string) =>
+  s === "Open program" ? "info" : ["Pilot", "In development", "Announced", "Under construction"].includes(s) ? "watch" : "good"
 
 /** Connection kinds, grouped into the four mechanisms a systems view needs. */
 export const KINDS: { k: Kind; label: string; group: Mech }[] = [
@@ -138,6 +167,7 @@ export async function loadAtlas(): Promise<{ data: Atlas; live: boolean }> {
     if (!r.ok) throw new Error(String(r.status))
     const data = (await r.json()) as Atlas
     if (!Array.isArray(data.orgs)) throw new Error("bad shape")
+    if (!Array.isArray(data.offerings)) data.offerings = SEED.offerings.filter((o) => data.orgs.some((x) => x.id === o.org_id))
     return { data, live: true }
   } catch {
     return { data: SEED, live: false }

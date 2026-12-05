@@ -62,14 +62,15 @@ const slug = (name) =>
 
 async function all() {
   const s = db()
-  const [orgs, links, problems, problem_orgs, perspectives] = await seq([
+  const [orgs, links, problems, problem_orgs, perspectives, offerings] = await seq([
     () => s`select id, name, short, role, segment, city, country, lat, lng, summary, website, sources, added_on_site from orgs order by name`,
     () => s`select id, source, target, kind, label, detail, amount_usd::float8 as amount_usd, date_label, evidence, source_url, added_on_site from links order by created_at`,
     () => s`select id, title, short, summary, metric, metric_label, source_url, sort from problems order by sort`,
     () => s`select problem_id, org_id, stance, note, source_url from problem_orgs`,
     () => s`select id, label, roles, question, goals, watch, problems, kinds, moves from perspectives order by sort`,
+    () => s`select id, org_id, title, kind, status, summary, for_whom, source_url, page_url from offerings order by sort`,
   ])
-  return { orgs, links, problems, problem_orgs, perspectives }
+  return { orgs, links, problems, problem_orgs, perspectives, offerings }
 }
 
 export async function GET() {

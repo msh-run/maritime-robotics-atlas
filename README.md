@@ -9,6 +9,7 @@ A systems view of robotics in North American maritime production: who builds shi
 - **Network**: a force graph with a Flow layout (capital → robotics → suppliers → shipyards → government) and a Web layout.
 - **Problems**: 10 sourced problems. Each one lists who owns it, who feels it, who is working on it and who pays for fixes, plus the money flowing into the fix.
 - **Directory**: org and connection tables with add and delete. A new org needs a source URL.
+- **Marketplace**: 88 sourced listings (products, software, services, shipyard capacity, programs, policy, training, capital) grouped by role, with per-organization storefronts. No prices or dollar figures; `scripts/seed.py` rejects any listing containing `$`.
 - **View as**: six perspectives (Navy buyer, prime shipyard, uncrewed builder, robotics company, supplier or integrator, investor). Picking one highlights that role and its neighbors and reorders the problems.
 
 ## Stack
@@ -19,9 +20,10 @@ A systems view of robotics in North American maritime production: who builds shi
 
 ## Data
 
+- `scripts/offerings.py` holds the marketplace listings.
 - `scripts/seed.py` is the source of truth for the seed. Running it writes `src/data/seed.json`, the offline fallback, and `supabase/seed.sql`.
 - `scripts/fetch-logos.py` downloads each org's favicon into `public/logos/` and lists them in `src/data/logos.json`. Orgs without a usable favicon keep their role shape.
-- `supabase/001_schema.sql` holds the schema. RLS is on for every table.
+- `supabase/001_schema.sql` and `supabase/002_offerings.sql` hold the schema. RLS is on for every table.
 - Every org and connection carries a public source URL. Connections are labeled `reported`, `announced` or `assessment`. Assessment items are analysis, not reported fact.
 
 ## Local development

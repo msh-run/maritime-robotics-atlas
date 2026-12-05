@@ -1,7 +1,10 @@
 # Seed data for the Maritime Robotics Atlas.
 # Every organization and connection carries a public source. Assessments are labeled as such.
 # Run: python3 scripts/seed.py  -> writes src/data/seed.json and supabase/seed.sql
-import json, os, uuid
+import json, os, sys, uuid
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from offerings import OFFERINGS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -492,7 +495,15 @@ def main():
         po.append(dict(problem_id=p[0], org_id=p[1], stance=p[2], note=p[3], source_url=p[4]))
     for p in PERSPECTIVES:
         assert set(p["problems"]) == pids, p["id"]
-    data = dict(orgs=orgs, links=links, problems=problems, problem_orgs=po, perspectives=PERSPECTIVES)
+    offerings, seen = [], {}
+    for i, o in enumerate(OFFERINGS):
+        assert o[0] in ids, o
+        src = o[6] if o[6].startswith("http") else S[o[6]]
+        assert "$" not in o[1] + o[4] + o[5], o  # no prices or dollar figures in listings
+        seen[o[0]] = seen.get(o[0], 0) + 1
+        offerings.append(dict(id=f"{o[0]}_{seen[o[0]]}", org_id=o[0], title=o[1], kind=o[2], status=o[3], summary=o[4],
+                              for_whom=o[5], source_url=src, page_url=o[7], sort=i))
+    data = dict(orgs=orgs, links=links, problems=problems, problem_orgs=po, perspectives=PERSPECTIVES, offerings=offerings)
     os.makedirs(f"{ROOT}/src/data", exist_ok=True)
     json.dump(data, open(f"{ROOT}/src/data/seed.json", "w"), indent=1, ensure_ascii=False)
 
@@ -504,7 +515,7 @@ def main():
         if isinstance(v, list):
             return "array[" + ",".join(q(x) for x in v) + "]::text[]" if v else "'{}'::text[]"
         return "'" + str(v).replace("'", "''") + "'"
-    out = ["begin;", "delete from problem_orgs; delete from links; delete from problems; delete from perspectives; delete from orgs;"]
+    out = ["begin;", "delete from offerings; delete from problem_orgs; delete from links; delete from problems; delete from perspectives; delete from orgs;"]
     for o in orgs:
         out.append(f"insert into orgs (id,name,short,role,segment,city,country,lat,lng,summary,website,sources) values ({q(o['id'])},{q(o['name'])},{q(o['short'])},{q(o['role'])},{q(o['segment'])},{q(o['city'])},{q(o['country'])},{q(o['lat'])},{q(o['lng'])},{q(o['summary'])},{q(o['website'])},{q(o['sources'])});")
     for l in links:
@@ -515,10 +526,12 @@ def main():
         out.append(f"insert into problem_orgs (problem_id,org_id,stance,note,source_url) values ({q(p['problem_id'])},{q(p['org_id'])},{q(p['stance'])},{q(p['note'])},{q(p['source_url'])});")
     for i, p in enumerate(PERSPECTIVES):
         out.append(f"insert into perspectives (id,label,roles,question,goals,watch,problems,kinds,moves,sort) values ({q(p['id'])},{q(p['label'])},{q(p['roles'])},{q(p['question'])},{q(p['goals'])},{q(p['watch'])},{q(p['problems'])},{q(p['kinds'])},{q(p['moves'])},{i});")
+    for o in offerings:
+        out.append(f"insert into offerings (id,org_id,title,kind,status,summary,for_whom,source_url,page_url,sort) values ({q(o['id'])},{q(o['org_id'])},{q(o['title'])},{q(o['kind'])},{q(o['status'])},{q(o['summary'])},{q(o['for_whom'])},{q(o['source_url'])},{q(o['page_url'])},{o['sort']});")
     out.append("commit;")
     os.makedirs(f"{ROOT}/supabase", exist_ok=True)
     open(f"{ROOT}/supabase/seed.sql", "w").write("\n".join(out) + "\n")
-    print(len(orgs), "orgs", len(links), "links", len(problems), "problems", len(po), "problem links")
+    print(len(orgs), "orgs", len(links), "links", len(problems), "problems", len(po), "problem links", len(offerings), "offerings")
 
 
 main()

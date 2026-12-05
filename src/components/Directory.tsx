@@ -36,7 +36,7 @@ export function Directory({ atlas, ix, live, sel, setSel, onChange }: {
     if (!confirm(`Delete ${o.name} and its ${ix.deg(o.id)} connections? This can't be undone.`)) return
     try {
       await delOrg(o.id)
-      onChange((a) => ({ ...a, orgs: a.orgs.filter((x) => x.id !== o.id), links: a.links.filter((l) => l.source !== o.id && l.target !== o.id), problem_orgs: a.problem_orgs.filter((p) => p.org_id !== o.id) }))
+      onChange((a) => ({ ...a, orgs: a.orgs.filter((x) => x.id !== o.id), links: a.links.filter((l) => l.source !== o.id && l.target !== o.id), problem_orgs: a.problem_orgs.filter((p) => p.org_id !== o.id), offerings: a.offerings.filter((x) => x.org_id !== o.id) }))
       if (sel === o.id) setSel(null)
     } catch (e) { setErr((e as Error).message) }
   }
