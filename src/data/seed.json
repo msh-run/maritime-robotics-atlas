@@ -1,0 +1,2828 @@
+{
+ "orgs": [
+  {
+   "id": "navy",
+   "name": "U.S. Department of the Navy",
+   "short": "Navy",
+   "role": "government",
+   "segment": "both",
+   "city": "Washington, DC",
+   "country": "US",
+   "lat": 38.8719,
+   "lng": -77.0563,
+   "summary": "The buyer. Funds new construction, sustainment and industrial-base investment, and sets the shipbuilding plan.",
+   "website": "https://www.navy.mil",
+   "sources": [
+    "https://www.gao.gov/assets/gao-26-109068.pdf",
+    "https://www.navy.mil/Press-Office/Press-Releases/display-pressreleases/Article/4355823/navy-invests-448-million-in-ai-and-autonomy-to-accelerate-shipbuilding/"
+   ]
+  },
+  {
+   "id": "navsea",
+   "name": "Naval Sea Systems Command (NAVSEA)",
+   "short": "NAVSEA",
+   "role": "government",
+   "segment": "both",
+   "city": "Washington Navy Yard, DC",
+   "country": "US",
+   "lat": 38.8745,
+   "lng": -76.995,
+   "summary": "Technical authority and contracting command for ships and shipyards; buys inspection equipment and runs industrial-base solicitations.",
+   "website": "https://www.navsea.navy.mil",
+   "sources": [
+    "https://govtribe.com/award/federal-contract-award/purchase-order-n6449825p0006",
+    "https://sam.gov/opp/bd450ca28a9e4a43a5be9a6882bb86f4/view"
+   ]
+  },
+  {
+   "id": "mib",
+   "name": "Maritime Industrial Base (MIB) Program",
+   "short": "MIB Program",
+   "role": "government",
+   "segment": "crewed",
+   "city": "Washington, DC",
+   "country": "US",
+   "lat": 38.879,
+   "lng": -77.02,
+   "summary": "Navy program (grew out of the Submarine Industrial Base office) that funds supplier development, workforce and new technology for shipbuilders.",
+   "website": "https://www.secnav.navy.mil/rda/sib",
+   "sources": [
+    "https://www.secnav.navy.mil/rda/sib/Documents/2025%20Year%20in%20Review%20Report.pdf",
+    "https://www.secnav.navy.mil/rda/sib/Pages/resources.aspx"
+   ]
+  },
+  {
+   "id": "pae_ras",
+   "name": "Navy PAE Robotic & Autonomous Systems",
+   "short": "PAE RAS",
+   "role": "government",
+   "segment": "uncrewed",
+   "city": "Washington Navy Yard, DC",
+   "country": "US",
+   "lat": 38.8735,
+   "lng": -76.9975,
+   "summary": "Portfolio acquisition executive buying medium unmanned surface vessels (MUSV) and other autonomous systems.",
+   "website": "https://www.navsea.navy.mil",
+   "sources": [
+    "https://ecf.cofc.uscourts.gov/cgi-bin/show_public_doc?2026cv0936-111-0"
+   ]
+  },
+  {
+   "id": "diu",
+   "name": "Defense Innovation Unit (DIU)",
+   "short": "DIU",
+   "role": "government",
+   "segment": "uncrewed",
+   "city": "Mountain View, CA",
+   "country": "US",
+   "lat": 37.411,
+   "lng": -122.0598,
+   "summary": "DoD unit that prototypes commercial technology fast; partnered with the Navy on small USVs under Replicator.",
+   "website": "https://www.diu.mil",
+   "sources": [
+    "https://www.diu.mil/latest/autonomous-maritime-domain-capabilities-awarded-in-support-of-replicator",
+    "https://insidedefense.com/insider/hii-drone-boat-completes-diu-prime-initiative-opening-door-potential-ota-award"
+   ]
+  },
+  {
+   "id": "onr_mantech",
+   "name": "Navy ManTech (Office of Naval Research)",
+   "short": "Navy ManTech",
+   "role": "government",
+   "segment": "both",
+   "city": "Arlington, VA",
+   "country": "US",
+   "lat": 38.8816,
+   "lng": -77.1166,
+   "summary": "Funds manufacturing technology for shipbuilders and sustainment, including plate automation and robotics.",
+   "website": "https://www.onr.navy.mil",
+   "sources": [
+    "https://www.onr.navy.mil/media/document/navy-mantech-sbaa-opportunity-guide"
+   ]
+  },
+  {
+   "id": "siop",
+   "name": "Shipyard Infrastructure Optimization Program (SIOP)",
+   "short": "SIOP",
+   "role": "government",
+   "segment": "sustainment",
+   "city": "Washington Navy Yard, DC",
+   "country": "US",
+   "lat": 38.8752,
+   "lng": -76.993,
+   "summary": "NAVFAC/NAVSEA program recapitalizing drydocks, facilities and equipment at the four public naval shipyards.",
+   "website": "https://www.navfac.navy.mil",
+   "sources": [
+    "https://www.navfac.navy.mil/PEO-Infrastructure-and-Expeditionary/PMO-555-SIOP/"
+   ]
+  },
+  {
+   "id": "osc",
+   "name": "DoD Office of Strategic Capital",
+   "short": "OSC",
+   "role": "government",
+   "segment": "cross",
+   "city": "Arlington, VA",
+   "country": "US",
+   "lat": 38.871,
+   "lng": -77.056,
+   "summary": "DoD lender for critical-technology and industrial-base companies; Executive Order 14269 directs it toward shipbuilding.",
+   "website": "https://www.cto.mil/osc/",
+   "sources": [
+    "https://www.whitehouse.gov/presidential-actions/2025/04/restoring-americas-maritime-dominance/"
+   ]
+  },
+  {
+   "id": "uscg",
+   "name": "U.S. Coast Guard",
+   "short": "Coast Guard",
+   "role": "government",
+   "segment": "crewed",
+   "city": "Washington, DC",
+   "country": "US",
+   "lat": 38.856,
+   "lng": -77.001,
+   "summary": "Second federal buyer of U.S.-built ships; faces the same workforce and schedule problems GAO reports for the Navy.",
+   "website": "https://www.uscg.mil",
+   "sources": [
+    "https://www.gao.gov/assets/gao-26-109068.pdf"
+   ]
+  },
+  {
+   "id": "canada_nss",
+   "name": "Canada National Shipbuilding Strategy",
+   "short": "Canada NSS",
+   "role": "government",
+   "segment": "crewed",
+   "city": "Ottawa, ON",
+   "country": "CA",
+   "lat": 45.4215,
+   "lng": -75.6972,
+   "summary": "Canada's long-term program renewing Royal Canadian Navy and Coast Guard fleets through three strategic-partner shipyards.",
+   "website": "https://www.canada.ca",
+   "sources": [
+    "https://www.canada.ca/en/department-national-defence/corporate/reports-publications/proactive-disclosure/2026/nddn-defence-industrial-strategy.html"
+   ]
+  },
+  {
+   "id": "nnsy",
+   "name": "Norfolk Naval Shipyard",
+   "short": "Norfolk NSY",
+   "role": "shipyard",
+   "segment": "sustainment",
+   "city": "Portsmouth, VA",
+   "country": "US",
+   "lat": 36.8195,
+   "lng": -76.2966,
+   "summary": "Public yard for carrier and submarine maintenance; covered by the SIOP recapitalization plan.",
+   "website": "https://www.navsea.navy.mil/Home/Shipyards/Norfolk/",
+   "sources": [
+    "https://www.navfac.navy.mil/PEO-Infrastructure-and-Expeditionary/PMO-555-SIOP/"
+   ]
+  },
+  {
+   "id": "psnsy",
+   "name": "Puget Sound Naval Shipyard & IMF",
+   "short": "Puget Sound NSY",
+   "role": "shipyard",
+   "segment": "sustainment",
+   "city": "Bremerton, WA",
+   "country": "US",
+   "lat": 47.5615,
+   "lng": -122.6326,
+   "summary": "Public yard for carrier and submarine maintenance and inactivation; a SIOP yard.",
+   "website": "https://www.navsea.navy.mil/Home/Shipyards/PSNS-IMF/",
+   "sources": [
+    "https://www.navfac.navy.mil/PEO-Infrastructure-and-Expeditionary/PMO-555-SIOP/",
+    "https://govtribe.com/award/federal-contract-award/purchase-order-n6449825p0006"
+   ]
+  },
+  {
+   "id": "pnsy",
+   "name": "Portsmouth Naval Shipyard",
+   "short": "Portsmouth NSY",
+   "role": "shipyard",
+   "segment": "sustainment",
+   "city": "Kittery, ME",
+   "country": "US",
+   "lat": 43.0806,
+   "lng": -70.738,
+   "summary": "Public yard for attack-submarine maintenance; a SIOP yard.",
+   "website": "https://www.navsea.navy.mil/Home/Shipyards/Portsmouth/",
+   "sources": [
+    "https://www.navfac.navy.mil/PEO-Infrastructure-and-Expeditionary/PMO-555-SIOP/"
+   ]
+  },
+  {
+   "id": "phnsy",
+   "name": "Pearl Harbor Naval Shipyard & IMF",
+   "short": "Pearl Harbor NSY",
+   "role": "shipyard",
+   "segment": "sustainment",
+   "city": "Pearl Harbor, HI",
+   "country": "US",
+   "lat": 21.353,
+   "lng": -157.958,
+   "summary": "Public yard for submarine and surface maintenance in the Pacific; a SIOP yard.",
+   "website": "https://www.navsea.navy.mil/Home/Shipyards/PHNSY-IMF/",
+   "sources": [
+    "https://www.navfac.navy.mil/PEO-Infrastructure-and-Expeditionary/PMO-555-SIOP/"
+   ]
+  },
+  {
+   "id": "eb",
+   "name": "General Dynamics Electric Boat",
+   "short": "Electric Boat",
+   "role": "shipyard",
+   "segment": "crewed",
+   "city": "Groton, CT",
+   "country": "US",
+   "lat": 41.3443,
+   "lng": -72.0832,
+   "summary": "Prime for Columbia-class and co-builder of Virginia-class submarines; investing in automation, robotics and training.",
+   "website": "https://www.gdeb.com",
+   "sources": [
+    "https://www.gao.gov/assets/gao-26-109068.pdf",
+    "https://insidedefense.com/share/225524"
+   ]
+  },
+  {
+   "id": "hii_nns",
+   "name": "HII Newport News Shipbuilding",
+   "short": "HII Newport News",
+   "role": "shipyard",
+   "segment": "crewed",
+   "city": "Newport News, VA",
+   "country": "US",
+   "lat": 36.9871,
+   "lng": -76.4352,
+   "summary": "Builds carriers and co-builds Virginia-class subs; launched the HYPR robotics program with Path and GrayMatter.",
+   "website": "https://www.hii.com",
+   "sources": [
+    "https://www.globenewswire.com/news-release/2026/04/20/3277388/14858/en/HII-Launches-HYPR-Program-with-Path-Robotics-and-GrayMatter-Robotics-to-Accelerate-Production-at-Scale.html",
+    "https://www.hii.com/news/hii-signs-performance-based-production-agreements-with-path-robotics-and-graymatter-robotics"
+   ]
+  },
+  {
+   "id": "hii_ingalls",
+   "name": "HII Ingalls Shipbuilding",
+   "short": "HII Ingalls",
+   "role": "shipyard",
+   "segment": "crewed",
+   "city": "Pascagoula, MS",
+   "country": "US",
+   "lat": 30.3524,
+   "lng": -88.559,
+   "summary": "Builds destroyers and amphibious ships for the Navy; part of HII.",
+   "website": "https://www.hii.com/divisions/ingalls-shipbuilding/",
+   "sources": [
+    "https://www.hii.com/divisions/ingalls-shipbuilding/"
+   ]
+  },
+  {
+   "id": "bath",
+   "name": "General Dynamics Bath Iron Works",
+   "short": "Bath Iron Works",
+   "role": "shipyard",
+   "segment": "crewed",
+   "city": "Bath, ME",
+   "country": "US",
+   "lat": 43.9081,
+   "lng": -69.8137,
+   "summary": "Destroyer builder; its 2026 union contract requires telling the union about new AI and robots at the idea stage.",
+   "website": "https://www.gdbiw.com",
+   "sources": [
+    "https://postlaboreconomics.com/posts/bath-iron-works-union-say-before-robots",
+    "https://www.seattletimes.com/business/unions-rally-around-the-threat-of-ai/"
+   ]
+  },
+  {
+   "id": "nassco",
+   "name": "General Dynamics NASSCO",
+   "short": "NASSCO",
+   "role": "shipyard",
+   "segment": "crewed",
+   "city": "San Diego, CA",
+   "country": "US",
+   "lat": 32.69,
+   "lng": -117.14,
+   "summary": "West Coast builder of Navy auxiliary and support ships; runs a robotic thin-plate panel line.",
+   "website": "https://nassco.com",
+   "sources": [
+    "https://nassco.com/about-us/"
+   ]
+  },
+  {
+   "id": "austal",
+   "name": "Austal USA",
+   "short": "Austal USA",
+   "role": "shipyard",
+   "segment": "both",
+   "city": "Mobile, AL",
+   "country": "US",
+   "lat": 30.681,
+   "lng": -88.039,
+   "summary": "Builds small surface ships, submarine modules for Electric Boat and autonomous vessels with L3Harris and Saildrone.",
+   "website": "https://www.austal.com",
+   "sources": [
+    "https://thebusinessview.com/austal-usa-awarded-us450-million-contract-to-expand-submarine-module-production-capacity/",
+    "https://www.austal.com/autonomy"
+   ]
+  },
+  {
+   "id": "fmm",
+   "name": "Fincantieri Marinette Marine",
+   "short": "Fincantieri Marinette",
+   "role": "shipyard",
+   "segment": "crewed",
+   "city": "Marinette, WI",
+   "country": "US",
+   "lat": 45.0989,
+   "lng": -87.6201,
+   "summary": "Frigate builder; the Navy cut the Constellation class to two ships in Nov 2025 after delays of 3+ years driven largely by workforce.",
+   "website": "https://fincantierimarinegroup.com",
+   "sources": [
+    "https://www.navalnews.com/naval-news/2025/11/constellation-class-frigate-program-cancelled-u-s-navy-looking-for-faster-procurement-of-alternatives/"
+   ]
+  },
+  {
+   "id": "bollinger",
+   "name": "Bollinger Shipyards",
+   "short": "Bollinger",
+   "role": "shipyard",
+   "segment": "crewed",
+   "city": "Lockport, LA",
+   "country": "US",
+   "lat": 29.6466,
+   "lng": -90.539,
+   "summary": "Gulf Coast builder of Navy towing, salvage and rescue ships and Coast Guard cutters.",
+   "website": "https://www.bollingershipyards.com",
+   "sources": [
+    "https://www.war.gov/News/Contracts/Contract/Article/4496900/contracts-for-may-20-2026/"
+   ]
+  },
+  {
+   "id": "hanwha_philly",
+   "name": "Hanwha Philly Shipyard",
+   "short": "Hanwha Philly",
+   "role": "shipyard",
+   "segment": "crewed",
+   "city": "Philadelphia, PA",
+   "country": "US",
+   "lat": 39.89,
+   "lng": -75.176,
+   "summary": "Korean-owned commercial yard with a $5B expansion plan; bid its first Navy work (Landing Ship Medium) in 2026.",
+   "website": "https://www.phillyshipyard.com",
+   "sources": [
+    "https://insidedefense.com/share/229176"
+   ]
+  },
+  {
+   "id": "irving",
+   "name": "Irving Shipbuilding",
+   "short": "Irving",
+   "role": "shipyard",
+   "segment": "crewed",
+   "city": "Halifax, NS",
+   "country": "CA",
+   "lat": 44.665,
+   "lng": -63.604,
+   "summary": "Canada's combat-ship partner: Arctic and Offshore Patrol Ships and the River-class destroyers.",
+   "website": "https://shipbuilding.irving.com",
+   "sources": [
+    "https://www.canada.ca/en/department-national-defence/corporate/reports-publications/proactive-disclosure/2026/nddn-defence-industrial-strategy.html"
+   ]
+  },
+  {
+   "id": "seaspan",
+   "name": "Seaspan Shipyards",
+   "short": "Seaspan",
+   "role": "shipyard",
+   "segment": "crewed",
+   "city": "North Vancouver, BC",
+   "country": "CA",
+   "lat": 49.31,
+   "lng": -123.082,
+   "summary": "Canada's non-combat partner (Joint Support Ships); installed Novarc's spool welding robot at Victoria.",
+   "website": "https://www.seaspan.com",
+   "sources": [
+    "https://www.canada.ca/en/department-national-defence/corporate/reports-publications/proactive-disclosure/2026/nddn-defence-industrial-strategy.html",
+    "https://www.ship-technology.com/contractors/ps-ai/novarc-technologies/"
+   ]
+  },
+  {
+   "id": "davie",
+   "name": "Chantier Davie Canada",
+   "short": "Davie",
+   "role": "shipyard",
+   "segment": "crewed",
+   "city": "Lévis, QC",
+   "country": "CA",
+   "lat": 46.803,
+   "lng": -71.17,
+   "summary": "Third strategic partner under Canada's National Shipbuilding Strategy.",
+   "website": "https://davie.ca",
+   "sources": [
+    "https://www.canada.ca/en/department-national-defence/corporate/reports-publications/proactive-disclosure/2026/nddn-defence-industrial-strategy.html"
+   ]
+  },
+  {
+   "id": "saronic",
+   "name": "Saronic Technologies",
+   "short": "Saronic",
+   "role": "autonomy",
+   "segment": "uncrewed",
+   "city": "Austin, TX",
+   "country": "US",
+   "lat": 30.2672,
+   "lng": -97.7431,
+   "summary": "Autonomous surface vessels (Corsair, Marauder); yards in Franklin, LA and planned $3B Port Alpha in Brownsville, TX.",
+   "website": "https://www.saronic.com",
+   "sources": [
+    "https://maritime-executive.com/article/saronic-secures-392m-unmanned-vessel-contract-from-the-u-s-navy",
+    "https://www.militarytimes.com/industry/techwatch/2026/07/17/saronic-picks-brownsville-texas-for-3-billion-port-alpha-shipyard/",
+    "https://insidedefense.com/insider/saronic-raises-175b-expand-production-latest-financing-round"
+   ]
+  },
+  {
+   "id": "anduril",
+   "name": "Anduril Industries",
+   "short": "Anduril",
+   "role": "autonomy",
+   "segment": "both",
+   "city": "Costa Mesa, CA",
+   "country": "US",
+   "lat": 33.6411,
+   "lng": -117.9187,
+   "summary": "Defense tech company building Arsenal-2 in Baltimore County to make Virginia-class components; also builds undersea vehicles.",
+   "website": "https://www.anduril.com",
+   "sources": [
+    "https://breakingdefense.com/2026/10/anduril-establishes-new-shipyard-to-manufacture-components-for-virginia-class-subs/",
+    "https://insidedefense.com/share/229043"
+   ]
+  },
+  {
+   "id": "bwa",
+   "name": "Blue Water Autonomy",
+   "short": "Blue Water Autonomy",
+   "role": "autonomy",
+   "segment": "uncrewed",
+   "city": "Boston, MA",
+   "country": "US",
+   "lat": 42.3601,
+   "lng": -71.0589,
+   "summary": "Building long-range uncrewed ships for the Navy; raised a $50M Series A led by GV.",
+   "website": "https://www.bluewaterautonomy.com",
+   "sources": [
+    "https://fortune.com/2025/08/26/exclusive-blue-water-autonomy-raises-gv-led-50-million-series-a-to-build-unmanned-ships/"
+   ]
+  },
+  {
+   "id": "havoc",
+   "name": "HavocAI",
+   "short": "HavocAI",
+   "role": "autonomy",
+   "segment": "uncrewed",
+   "city": "Providence, RI",
+   "country": "US",
+   "lat": 41.824,
+   "lng": -71.4128,
+   "summary": "Autonomous small boats and autonomy software; raised an $85M Series A led by Lockheed Martin Ventures.",
+   "website": "https://www.havocai.com",
+   "sources": [
+    "https://finance.yahoo.com/news/havocai-raises-85m-sell-autonomous-160000899.html",
+    "https://quantlogix.ai/private-company/havocai"
+   ]
+  },
+  {
+   "id": "saildrone",
+   "name": "Saildrone",
+   "short": "Saildrone",
+   "role": "autonomy",
+   "segment": "uncrewed",
+   "city": "Alameda, CA",
+   "country": "US",
+   "lat": 37.7652,
+   "lng": -122.2416,
+   "summary": "Long-endurance USVs for ocean mapping and surveillance; won a court ruling to re-enter the Navy MUSV competition.",
+   "website": "https://www.saildrone.com",
+   "sources": [
+    "https://www.saildrone.com/media-room/press-releases/navy-awards-10m-contract-seafloor-mapping-atlantic",
+    "https://insidedefense.com/share/229250"
+   ]
+  },
+  {
+   "id": "l3harris",
+   "name": "L3Harris Technologies",
+   "short": "L3Harris",
+   "role": "autonomy",
+   "segment": "uncrewed",
+   "city": "Melbourne, FL",
+   "country": "US",
+   "lat": 28.0836,
+   "lng": -80.6081,
+   "summary": "Prime contractor and autonomy integrator; teamed with Austal on the Navy's Vanguard USV.",
+   "website": "https://www.l3harris.com",
+   "sources": [
+    "https://www.navsea.navy.mil/Media/News/Article-View/Article/3642890/us-navy-announces-launch-of-vanguard-unmanned-surface-vessel/"
+   ]
+  },
+  {
+   "id": "gecko",
+   "name": "Gecko Robotics",
+   "short": "Gecko",
+   "role": "robotics",
+   "segment": "both",
+   "city": "Pittsburgh, PA",
+   "country": "US",
+   "lat": 40.4406,
+   "lng": -79.9959,
+   "summary": "Robotic inspection and data (Cantilever) for ships, suppliers and shipyards; Navy IDIQ for fleet assessment.",
+   "website": "https://www.geckorobotics.com",
+   "sources": [
+    "https://www.geckorobotics.com/news/navy-idiq",
+    "https://www.geckorobotics.com/news/gecko-reaches-unicorn-status"
+   ]
+  },
+  {
+   "id": "path",
+   "name": "Path Robotics",
+   "short": "Path",
+   "role": "robotics",
+   "segment": "both",
+   "city": "Columbus, OH",
+   "country": "US",
+   "lat": 39.9612,
+   "lng": -82.9988,
+   "summary": "AI robotic welding; Rove mobile welder on Boston Dynamics Spot; up to $600M share of HII's HYPR deal.",
+   "website": "https://www.path-robotics.com",
+   "sources": [
+    "https://www.ohiotechnews.com/path-robotics-lands-up-to-600m-share-of-massive-navy-deal/",
+    "https://www.workboat.com/short-staffed-shipyards-are-bringing-in-high-tech-helpers"
+   ]
+  },
+  {
+   "id": "graymatter",
+   "name": "GrayMatter Robotics",
+   "short": "GrayMatter",
+   "role": "robotics",
+   "segment": "both",
+   "city": "Carson, CA",
+   "country": "US",
+   "lat": 33.8317,
+   "lng": -118.2817,
+   "summary": "Physical-AI robots for grinding, blasting, coating and inspection; HYPR partner with HII.",
+   "website": "https://graymatter-robotics.com",
+   "sources": [
+    "https://www.defenseandmunitions.com/article/ai-powered-robotics-in-naval-manufacturing-gray-matter-robotics-hii/",
+    "https://www.hii.com/news/hii-signs-performance-based-production-agreements-with-path-robotics-and-graymatter-robotics"
+   ]
+  },
+  {
+   "id": "hadrian",
+   "name": "Hadrian",
+   "short": "Hadrian",
+   "role": "robotics",
+   "segment": "crewed",
+   "city": "Torrance, CA",
+   "country": "US",
+   "lat": 33.8358,
+   "lng": -118.3406,
+   "summary": "Automated precision factories; opened a Navy-backed 2.2M sq ft plant in Cherokee, AL for submarine components.",
+   "website": "https://www.hadrian.co",
+   "sources": [
+    "https://www.navy.mil/Press-Office/Press-Releases/display-pressreleases/Article/4439992/advanced-shipbuilding-factory-of-the-future-opens-in-alabama/",
+    "https://www.hadrian.co/blog/series-c"
+   ]
+  },
+  {
+   "id": "machina",
+   "name": "Machina Labs",
+   "short": "Machina Labs",
+   "role": "robotics",
+   "segment": "cross",
+   "city": "Los Angeles, CA",
+   "country": "US",
+   "lat": 34.0522,
+   "lng": -118.2437,
+   "summary": "Robotic sheet-metal forming; defense work runs through its Machina Bellator subsidiary (drone airframes, missile parts).",
+   "website": "https://machinalabs.ai",
+   "sources": [
+    "https://www.laurenceo.com/intelligence/story/2026-11-08/pentagon-gives-machina-labs-9m-trial-to-mass-produce-airfram"
+   ]
+  },
+  {
+   "id": "novarc",
+   "name": "Novarc Technologies",
+   "short": "Novarc",
+   "role": "robotics",
+   "segment": "crewed",
+   "city": "North Vancouver, BC",
+   "country": "CA",
+   "lat": 49.32,
+   "lng": -123.07,
+   "summary": "Spool welding robots and NovAI adaptive welding for shipyards; partnered with Valstad in 2026.",
+   "website": "https://www.novarctech.com",
+   "sources": [
+    "https://www.ship-technology.com/contractors/ps-ai/novarc-technologies/",
+    "https://thedefensepost.com/2026/12/03/novarc-valstad-ai-welding-shipbuilding/"
+   ]
+  },
+  {
+   "id": "bostondyn",
+   "name": "Boston Dynamics",
+   "short": "Boston Dynamics",
+   "role": "robotics",
+   "segment": "cross",
+   "city": "Waltham, MA",
+   "country": "US",
+   "lat": 42.3765,
+   "lng": -71.2356,
+   "summary": "Mobile robots; Spot carries Path's Rove welder and has been tested aboard Navy ships.",
+   "website": "https://bostondynamics.com",
+   "sources": [
+    "https://www.workboat.com/short-staffed-shipyards-are-bringing-in-high-tech-helpers",
+    "https://www.navsea.navy.mil/Media/News/Article-View/Article/3196085/robot-dogs-and-drones-3d-mapping-ghost-ships-with-laser-based-sensors/"
+   ]
+  },
+  {
+   "id": "eddyfi",
+   "name": "Eddyfi Technologies",
+   "short": "Eddyfi",
+   "role": "robotics",
+   "segment": "sustainment",
+   "city": "Québec City, QC",
+   "country": "CA",
+   "lat": 46.8139,
+   "lng": -71.208,
+   "summary": "Robotic NDT crawlers and eddy-current tools; NAVSEA purchase orders delivered to Puget Sound.",
+   "website": "https://www.eddyfi.com",
+   "sources": [
+    "https://govtribe.com/award/federal-contract-award/purchase-order-n6449825p0006"
+   ]
+  },
+  {
+   "id": "palantir",
+   "name": "Palantir Technologies",
+   "short": "Palantir",
+   "role": "robotics",
+   "segment": "both",
+   "city": "Denver, CO",
+   "country": "US",
+   "lat": 39.7392,
+   "lng": -104.9903,
+   "summary": "Software behind the Navy's ShipOS and BlueForge's Warp Speed for Warships program.",
+   "website": "https://www.palantir.com",
+   "sources": [
+    "https://www.navy.mil/Press-Office/Press-Releases/display-pressreleases/Article/4355823/navy-invests-448-million-in-ai-and-autonomy-to-accelerate-shipbuilding/",
+    "https://maritime-executive.com/article/blueforge-and-palantir-to-create-warp-speed-for-warships-with-ai"
+   ]
+  },
+  {
+   "id": "blueforge",
+   "name": "BlueForge Alliance",
+   "short": "BlueForge",
+   "role": "enabler",
+   "segment": "crewed",
+   "city": "Texas",
+   "country": "US",
+   "lat": 30.628,
+   "lng": -96.3344,
+   "summary": "Navy-funded nonprofit coordinating the submarine industrial base: suppliers, workforce and technology pilots.",
+   "website": "https://www.blueforgealliance.us",
+   "sources": [
+    "https://insidedefense.com/insider/blueforge-awarded-951-million-continued-submarine-industrial-base-work",
+    "https://www.blueforgealliance.us/who-we-are"
+   ]
+  },
+  {
+   "id": "bpmi",
+   "name": "Bechtel Plant Machinery, Inc. (BPMI)",
+   "short": "BPMI",
+   "role": "enabler",
+   "segment": "crewed",
+   "city": "Monroeville, PA",
+   "country": "US",
+   "lat": 40.4212,
+   "lng": -79.7881,
+   "summary": "Supplies naval nuclear propulsion components; uses robotic inspection on forged parts.",
+   "website": "https://www.bechtel.com",
+   "sources": [
+    "https://www.geckorobotics.com/news/gecko-robotics-bpmi"
+   ]
+  },
+  {
+   "id": "trident",
+   "name": "Trident Maritime Systems",
+   "short": "Trident",
+   "role": "enabler",
+   "segment": "crewed",
+   "city": "Chesapeake, VA",
+   "country": "US",
+   "lat": 36.7682,
+   "lng": -76.2875,
+   "summary": "Supplier of shipboard systems with about 20 fabrication facilities; deploying robots and Cantilever with Gecko.",
+   "website": "https://www.tridentms.com",
+   "sources": [
+    "https://www.geckorobotics.com/news/gecko-robotics-and-trident-to-accelerate-u-s-navy-production-with-ai-and-robotics"
+   ]
+  },
+  {
+   "id": "nsrp",
+   "name": "National Shipbuilding Research Program (NSRP)",
+   "short": "NSRP",
+   "role": "enabler",
+   "segment": "crewed",
+   "city": "Charleston, SC",
+   "country": "US",
+   "lat": 32.7765,
+   "lng": -79.9311,
+   "summary": "Industry-Navy research collaboration; hosts the Shipbuilding CoBot Alliance on collaborative welding robots.",
+   "website": "https://www.nsrp.org",
+   "sources": [
+    "https://www.nsrp.org/wp-content/uploads/2026/07/1-07_Shipbuilding-Cobot-Alliance.pdf",
+    "https://www.nsrp.org/nassco/"
+   ]
+  },
+  {
+   "id": "neit",
+   "name": "New England Institute of Technology",
+   "short": "NEIT",
+   "role": "enabler",
+   "segment": "crewed",
+   "city": "East Greenwich, RI",
+   "country": "US",
+   "lat": 41.662,
+   "lng": -71.457,
+   "summary": "Training partner tripling Electric Boat's shipbuilding training capacity to 3,000 people a year.",
+   "website": "https://www.neit.edu",
+   "sources": [
+    "https://portal.ct.gov/oma/in-the-news/2026-news/electric-boat-new-england-institute-of-technology-announce-expansion-of-shipbuilding-training"
+   ]
+  },
+  {
+   "id": "tote",
+   "name": "TOTE Services",
+   "short": "TOTE Services",
+   "role": "enabler",
+   "segment": "crewed",
+   "city": "Jacksonville, FL",
+   "country": "US",
+   "lat": 30.3322,
+   "lng": -81.6557,
+   "summary": "Vessel construction manager for the Navy's Landing Ship Medium program ($2.2B).",
+   "website": "https://www.toteservices.com",
+   "sources": [
+    "https://paemaritime.navy.mil/press-release/u-s-navy-announces-award-of-vessel-construction-manager-contract-to-accelerate-medium-landing-ship-acquisition"
+   ]
+  },
+  {
+   "id": "a16z",
+   "name": "Andreessen Horowitz (a16z)",
+   "short": "a16z",
+   "role": "capital",
+   "segment": "cross",
+   "city": "Menlo Park, CA",
+   "country": "US",
+   "lat": 37.453,
+   "lng": -122.1817,
+   "summary": "American Dynamism investor in Saronic and Anduril (co-led Anduril's 2026 Series H).",
+   "website": "https://a16z.com",
+   "sources": [
+    "https://techcrunch.com/2025/02/19/saronic-raises-600m-to-mass-produce-autonomous-warships/",
+    "https://fnex.com/anduril-stock/"
+   ]
+  },
+  {
+   "id": "founders",
+   "name": "Founders Fund",
+   "short": "Founders Fund",
+   "role": "capital",
+   "segment": "cross",
+   "city": "San Francisco, CA",
+   "country": "US",
+   "lat": 37.7749,
+   "lng": -122.4194,
+   "summary": "Anduril's largest investor; co-led Hadrian's Series C; continuing investor in Gecko.",
+   "website": "https://foundersfund.com",
+   "sources": [
+    "https://techcrunch.com/2025/06/05/anduril-raises-2-5b-at-30-5b-valuation-led-by-founders-fund/",
+    "https://www.hadrian.co/blog/series-c",
+    "https://www.geckorobotics.com/news/gecko-reaches-unicorn-status"
+   ]
+  },
+  {
+   "id": "lux",
+   "name": "Lux Capital",
+   "short": "Lux",
+   "role": "capital",
+   "segment": "cross",
+   "city": "New York, NY",
+   "country": "US",
+   "lat": 40.7505,
+   "lng": -73.9934,
+   "summary": "Co-led Hadrian's Series C; reported investor in HavocAI.",
+   "website": "https://www.luxcapital.com",
+   "sources": [
+    "https://www.hadrian.co/blog/series-c",
+    "https://quantlogix.ai/private-company/havocai"
+   ]
+  },
+  {
+   "id": "8vc",
+   "name": "8VC",
+   "short": "8VC",
+   "role": "capital",
+   "segment": "cross",
+   "city": "Austin, TX",
+   "country": "US",
+   "lat": 30.27,
+   "lng": -97.75,
+   "summary": "Repeat Saronic investor across Series C and D.",
+   "website": "https://www.8vc.com",
+   "sources": [
+    "https://techcrunch.com/2025/02/19/saronic-raises-600m-to-mass-produce-autonomous-warships/",
+    "https://insidedefense.com/insider/saronic-raises-175b-expand-production-latest-financing-round"
+   ]
+  },
+  {
+   "id": "gc",
+   "name": "General Catalyst",
+   "short": "General Catalyst",
+   "role": "capital",
+   "segment": "cross",
+   "city": "Cambridge, MA",
+   "country": "US",
+   "lat": 42.3736,
+   "lng": -71.1097,
+   "summary": "Joined Saronic's Series C.",
+   "website": "https://www.generalcatalyst.com",
+   "sources": [
+    "https://techcrunch.com/2025/02/19/saronic-raises-600m-to-mass-produce-autonomous-warships/"
+   ]
+  },
+  {
+   "id": "kleiner",
+   "name": "Kleiner Perkins",
+   "short": "Kleiner",
+   "role": "capital",
+   "segment": "cross",
+   "city": "Menlo Park, CA",
+   "country": "US",
+   "lat": 37.4249,
+   "lng": -122.2077,
+   "summary": "Led Saronic's $1.75B Series D.",
+   "website": "https://www.kleinerperkins.com",
+   "sources": [
+    "https://insidedefense.com/insider/saronic-raises-175b-expand-production-latest-financing-round"
+   ]
+  },
+  {
+   "id": "eladgil",
+   "name": "Elad Gil",
+   "short": "Elad Gil",
+   "role": "capital",
+   "segment": "cross",
+   "city": "San Francisco, CA",
+   "country": "US",
+   "lat": 37.785,
+   "lng": -122.4,
+   "summary": "Individual investor who led Saronic's $600M Series C.",
+   "website": "https://eladgil.com",
+   "sources": [
+    "https://techcrunch.com/2025/02/19/saronic-raises-600m-to-mass-produce-autonomous-warships/"
+   ]
+  },
+  {
+   "id": "lmv",
+   "name": "Lockheed Martin Ventures",
+   "short": "LM Ventures",
+   "role": "capital",
+   "segment": "cross",
+   "city": "Bethesda, MD",
+   "country": "US",
+   "lat": 38.9847,
+   "lng": -77.0947,
+   "summary": "Corporate venture arm; led HavocAI's Series A and invested in Path Robotics.",
+   "website": "https://www.lockheedmartin.com/ventures",
+   "sources": [
+    "https://finance.yahoo.com/news/havocai-raises-85m-sell-autonomous-160000899.html",
+    "https://www.path-robotics.com/news/path-robotics-announces-300-million-series-e-led-by-georgian"
+   ]
+  },
+  {
+   "id": "gv",
+   "name": "GV",
+   "short": "GV",
+   "role": "capital",
+   "segment": "cross",
+   "city": "Mountain View, CA",
+   "country": "US",
+   "lat": 37.422,
+   "lng": -122.0841,
+   "summary": "Led Blue Water Autonomy's $50M Series A.",
+   "website": "https://www.gv.com",
+   "sources": [
+    "https://fortune.com/2025/08/26/exclusive-blue-water-autonomy-raises-gv-led-50-million-series-a-to-build-unmanned-ships/"
+   ]
+  },
+  {
+   "id": "eclipse",
+   "name": "Eclipse",
+   "short": "Eclipse",
+   "role": "capital",
+   "segment": "cross",
+   "city": "Palo Alto, CA",
+   "country": "US",
+   "lat": 37.4419,
+   "lng": -122.143,
+   "summary": "Existing Blue Water Autonomy investor.",
+   "website": "https://eclipse.vc",
+   "sources": [
+    "https://fortune.com/2025/08/26/exclusive-blue-water-autonomy-raises-gv-led-50-million-series-a-to-build-unmanned-ships/"
+   ]
+  },
+  {
+   "id": "usit",
+   "name": "U.S. Innovative Technology Fund (USIT)",
+   "short": "USIT",
+   "role": "capital",
+   "segment": "cross",
+   "city": "United States",
+   "country": "US",
+   "lat": null,
+   "lng": null,
+   "summary": "Continuing Gecko investor.",
+   "website": "https://www.usitfund.com",
+   "sources": [
+    "https://www.geckorobotics.com/news/gecko-reaches-unicorn-status"
+   ]
+  },
+  {
+   "id": "drive",
+   "name": "Drive Capital",
+   "short": "Drive Capital",
+   "role": "capital",
+   "segment": "cross",
+   "city": "Columbus, OH",
+   "country": "US",
+   "lat": 39.965,
+   "lng": -83.005,
+   "summary": "Early Path Robotics backer; co-led its $100M Series D.",
+   "website": "https://www.drivecapital.com",
+   "sources": [
+    "https://www.therobotreport.com/path-robotics-raises-100m-to-automate-welding"
+   ]
+  },
+  {
+   "id": "georgian",
+   "name": "Georgian",
+   "short": "Georgian",
+   "role": "capital",
+   "segment": "cross",
+   "city": "Toronto, ON",
+   "country": "CA",
+   "lat": 43.6532,
+   "lng": -79.3832,
+   "summary": "Led Path Robotics' $300M Series E.",
+   "website": "https://georgian.io",
+   "sources": [
+    "https://www.path-robotics.com/news/path-robotics-announces-300-million-series-e-led-by-georgian"
+   ]
+  },
+  {
+   "id": "wellington",
+   "name": "Wellington Management",
+   "short": "Wellington",
+   "role": "capital",
+   "segment": "cross",
+   "city": "Boston, MA",
+   "country": "US",
+   "lat": 42.355,
+   "lng": -71.05,
+   "summary": "Led GrayMatter Robotics' $45M Series B.",
+   "website": "https://www.wellington.com",
+   "sources": [
+    "https://www.prnewswire.com/news-releases/graymatter-raises-45m-series-b-to-accelerate-its-unique-ai-powered-robotics-solutions-for-manufacturings-hardest-problems-and-unique-challenges-302177566.html"
+   ]
+  }
+ ],
+ "links": [
+  {
+   "id": "88c4d365-baf8-579f-bb8e-e37e4631074c",
+   "source": "navy",
+   "target": "navsea",
+   "kind": "oversight",
+   "label": "Systems command",
+   "detail": "NAVSEA buys and certifies ships, parts and inspection methods for the Navy.",
+   "amount_usd": null,
+   "date_label": "",
+   "evidence": "reported",
+   "source_url": "https://govtribe.com/award/federal-contract-award/purchase-order-n6449825p0006"
+  },
+  {
+   "id": "f62234fd-4076-56db-9a9f-879fe4f7b458",
+   "source": "navy",
+   "target": "mib",
+   "kind": "oversight",
+   "label": "Industrial-base program",
+   "detail": "The MIB Program manages supplier, workforce and technology investments; 169 active supply-chain projects worth $648M.",
+   "amount_usd": 648000000.0,
+   "date_label": "2025",
+   "evidence": "reported",
+   "source_url": "https://www.secnav.navy.mil/rda/sib/Documents/2025%20Year%20in%20Review%20Report.pdf"
+  },
+  {
+   "id": "789310fb-b8b0-5897-a3f5-5b8b0ef36665",
+   "source": "navy",
+   "target": "pae_ras",
+   "kind": "oversight",
+   "label": "Unmanned acquisition",
+   "detail": "PAE RAS ran the 2026 MUSV solicitation N00024-26-R-6326.",
+   "amount_usd": null,
+   "date_label": "2026",
+   "evidence": "reported",
+   "source_url": "https://ecf.cofc.uscourts.gov/cgi-bin/show_public_doc?2026cv0936-111-0"
+  },
+  {
+   "id": "3251b9f1-6107-5496-af5b-916c4c124be0",
+   "source": "navy",
+   "target": "onr_mantech",
+   "kind": "oversight",
+   "label": "Manufacturing tech",
+   "detail": "ManTech special BAA: innovation in naval manufacturing, sustainment and industrial base.",
+   "amount_usd": null,
+   "date_label": "2026-08",
+   "evidence": "reported",
+   "source_url": "https://www.onr.navy.mil/media/document/navy-mantech-sbaa-opportunity-guide"
+  },
+  {
+   "id": "e7b419e1-1127-5773-a3ec-94ce923913fe",
+   "source": "navy",
+   "target": "siop",
+   "kind": "oversight",
+   "label": "Public-yard recapitalization",
+   "detail": "SIOP modernizes drydocks and equipment at the four public shipyards.",
+   "amount_usd": null,
+   "date_label": "since 2018",
+   "evidence": "reported",
+   "source_url": "https://www.navfac.navy.mil/PEO-Infrastructure-and-Expeditionary/PMO-555-SIOP/"
+  },
+  {
+   "id": "82753e9d-d62f-57e2-bef6-6dadcf06b60d",
+   "source": "siop",
+   "target": "nnsy",
+   "kind": "funding",
+   "label": "Area development plan",
+   "detail": "Norfolk's ADP is the SIOP master plan for carrier and submarine maintenance.",
+   "amount_usd": null,
+   "date_label": "2026-08",
+   "evidence": "reported",
+   "source_url": "https://www.navfac.navy.mil/PEO-Infrastructure-and-Expeditionary/PMO-555-SIOP/"
+  },
+  {
+   "id": "1a67d20e-f269-5734-b3b9-ce5fca9c29bf",
+   "source": "siop",
+   "target": "psnsy",
+   "kind": "funding",
+   "label": "Recapitalization",
+   "detail": "SIOP yard.",
+   "amount_usd": null,
+   "date_label": "",
+   "evidence": "reported",
+   "source_url": "https://www.navfac.navy.mil/PEO-Infrastructure-and-Expeditionary/PMO-555-SIOP/"
+  },
+  {
+   "id": "804528c9-b91c-5f5f-9c83-5eeb4471e7ab",
+   "source": "siop",
+   "target": "pnsy",
+   "kind": "funding",
+   "label": "Recapitalization",
+   "detail": "SIOP yard.",
+   "amount_usd": null,
+   "date_label": "",
+   "evidence": "reported",
+   "source_url": "https://www.navfac.navy.mil/PEO-Infrastructure-and-Expeditionary/PMO-555-SIOP/"
+  },
+  {
+   "id": "fb64e500-ff09-57b6-a1eb-60e831c4739c",
+   "source": "siop",
+   "target": "phnsy",
+   "kind": "funding",
+   "label": "Recapitalization",
+   "detail": "SIOP yard.",
+   "amount_usd": null,
+   "date_label": "",
+   "evidence": "reported",
+   "source_url": "https://www.navfac.navy.mil/PEO-Infrastructure-and-Expeditionary/PMO-555-SIOP/"
+  },
+  {
+   "id": "e84f2ef5-4f73-59f4-9d9c-9ea94bca9300",
+   "source": "osc",
+   "target": "mib",
+   "kind": "funding",
+   "label": "Loan authority (directed)",
+   "detail": "EO 14269 directs the Secretary of Defense to use the OSC loan program for the shipbuilding industrial base. No specific loans are mapped here.",
+   "amount_usd": null,
+   "date_label": "2025-04",
+   "evidence": "announced",
+   "source_url": "https://www.whitehouse.gov/presidential-actions/2025/04/restoring-americas-maritime-dominance/"
+  },
+  {
+   "id": "216a8fca-5471-5d13-98be-149e430ebf93",
+   "source": "diu",
+   "target": "navy",
+   "kind": "partnership",
+   "label": "Replicator small USVs",
+   "detail": "Navy and DIU partnered to prototype small unmanned surface vehicles.",
+   "amount_usd": null,
+   "date_label": "2024-08",
+   "evidence": "reported",
+   "source_url": "https://www.diu.mil/latest/autonomous-maritime-domain-capabilities-awarded-in-support-of-replicator"
+  },
+  {
+   "id": "80eee1d1-3271-57c3-a452-f7cb9b5efbb0",
+   "source": "navy",
+   "target": "eb",
+   "kind": "contract",
+   "label": "Columbia & Virginia",
+   "detail": "Lead Columbia boat at least 18 months late; Virginia class at about one per year vs. two.",
+   "amount_usd": null,
+   "date_label": "2026",
+   "evidence": "reported",
+   "source_url": "https://www.gao.gov/assets/gao-26-109068.pdf"
+  },
+  {
+   "id": "aff925ab-9d07-5878-95ca-99e9b0175c85",
+   "source": "navy",
+   "target": "hii_nns",
+   "kind": "contract",
+   "label": "Virginia co-builder & carriers",
+   "detail": "EB and Newport News jointly build Virginia-class submarines.",
+   "amount_usd": null,
+   "date_label": "",
+   "evidence": "reported",
+   "source_url": "https://breakingdefense.com/2026/10/anduril-establishes-new-shipyard-to-manufacture-components-for-virginia-class-subs/"
+  },
+  {
+   "id": "5018ccc2-d588-5fb2-b382-902d739728e6",
+   "source": "navy",
+   "target": "fmm",
+   "kind": "contract",
+   "label": "Constellation (cut to 2 ships)",
+   "detail": "Last four ships canceled Nov 2025; lead-ship delivery slipped from Sep 2026 to late 2029.",
+   "amount_usd": null,
+   "date_label": "2025-11",
+   "evidence": "reported",
+   "source_url": "https://www.navalnews.com/naval-news/2025/11/constellation-class-frigate-program-cancelled-u-s-navy-looking-for-faster-procurement-of-alternatives/"
+  },
+  {
+   "id": "6dcaffd8-dabf-59fe-8054-dc28d967090d",
+   "source": "navy",
+   "target": "bollinger",
+   "kind": "contract",
+   "label": "Navajo-class T-ATS",
+   "detail": "$95M modification for pre- and post-delivery work.",
+   "amount_usd": 95000000.0,
+   "date_label": "2026-05",
+   "evidence": "reported",
+   "source_url": "https://www.war.gov/News/Contracts/Contract/Article/4496900/contracts-for-may-20-2026/"
+  },
+  {
+   "id": "3cb4617e-4a65-5935-be69-f8e29fe4176f",
+   "source": "navy",
+   "target": "bath",
+   "kind": "contract",
+   "label": "Destroyers",
+   "detail": "BIW builds ships for the Navy; 4,400+ union workers.",
+   "amount_usd": null,
+   "date_label": "2026",
+   "evidence": "reported",
+   "source_url": "https://www.seattletimes.com/business/unions-rally-around-the-threat-of-ai/"
+  },
+  {
+   "id": "b5aec284-9be5-5e56-b856-0527598efb7c",
+   "source": "navy",
+   "target": "nassco",
+   "kind": "contract",
+   "label": "Auxiliary & support ships",
+   "detail": "NASSCO designs and builds Navy auxiliary and support ships.",
+   "amount_usd": null,
+   "date_label": "",
+   "evidence": "reported",
+   "source_url": "https://nassco.com/about-us/"
+  },
+  {
+   "id": "b7532a4b-d92e-5334-97e0-085b13fab91a",
+   "source": "navy",
+   "target": "tote",
+   "kind": "contract",
+   "label": "LSM construction manager",
+   "detail": "$2.2B vessel construction management contract for the Landing Ship Medium.",
+   "amount_usd": 2200000000.0,
+   "date_label": "2026-07",
+   "evidence": "reported",
+   "source_url": "https://paemaritime.navy.mil/press-release/u-s-navy-announces-award-of-vessel-construction-manager-contract-to-accelerate-medium-landing-ship-acquisition"
+  },
+  {
+   "id": "02857d6f-1cbb-5031-aea1-ca62e003a6f4",
+   "source": "hanwha_philly",
+   "target": "navy",
+   "kind": "bid",
+   "label": "LSM proposal",
+   "detail": "First official Navy proposal since Hanwha bought the yard; $5B infrastructure plan.",
+   "amount_usd": null,
+   "date_label": "2026-10",
+   "evidence": "reported",
+   "source_url": "https://insidedefense.com/share/229176"
+  },
+  {
+   "id": "e9a5b850-ba09-5873-b0db-345deedaec87",
+   "source": "eb",
+   "target": "austal",
+   "kind": "contract",
+   "label": "Submarine module facility",
+   "detail": "$450M for a new module fabrication and outfitting building in Mobile.",
+   "amount_usd": 450000000.0,
+   "date_label": "",
+   "evidence": "reported",
+   "source_url": "https://thebusinessview.com/austal-usa-awarded-us450-million-contract-to-expand-submarine-module-production-capacity/"
+  },
+  {
+   "id": "2ad8fe89-04bb-55ce-9f44-87db6f5911e3",
+   "source": "eb",
+   "target": "neit",
+   "kind": "workforce",
+   "label": "Training expansion",
+   "detail": "New facility to triple training capacity to 3,000 new employees a year.",
+   "amount_usd": null,
+   "date_label": "2026",
+   "evidence": "reported",
+   "source_url": "https://portal.ct.gov/oma/in-the-news/2026-news/electric-boat-new-england-institute-of-technology-announce-expansion-of-shipbuilding-training"
+  },
+  {
+   "id": "4bdf54e9-510e-5392-b64e-ad49935807cf",
+   "source": "hii_nns",
+   "target": "hii_ingalls",
+   "kind": "oversight",
+   "label": "Same parent (HII)",
+   "detail": "Both are divisions of HII.",
+   "amount_usd": null,
+   "date_label": "",
+   "evidence": "reported",
+   "source_url": "https://www.hii.com/divisions/ingalls-shipbuilding/"
+  },
+  {
+   "id": "6c980bb9-e3a5-55cc-bad0-842b2f050f83",
+   "source": "canada_nss",
+   "target": "irving",
+   "kind": "contract",
+   "label": "AOPS & River-class",
+   "detail": "Six AOPS delivered; first River-class destroyer under way.",
+   "amount_usd": null,
+   "date_label": "2026-05",
+   "evidence": "reported",
+   "source_url": "https://www.canada.ca/en/department-national-defence/corporate/reports-publications/proactive-disclosure/2026/nddn-defence-industrial-strategy.html"
+  },
+  {
+   "id": "64254c23-a6c4-52a7-91d5-167e9d29d86d",
+   "source": "canada_nss",
+   "target": "seaspan",
+   "kind": "contract",
+   "label": "Joint Support Ships",
+   "detail": "Sustains 1,000+ jobs at Vancouver Shipyard.",
+   "amount_usd": null,
+   "date_label": "2026-05",
+   "evidence": "reported",
+   "source_url": "https://www.canada.ca/en/department-national-defence/corporate/reports-publications/proactive-disclosure/2026/nddn-defence-industrial-strategy.html"
+  },
+  {
+   "id": "719dd55d-578a-5ea1-ac16-c30e93304471",
+   "source": "canada_nss",
+   "target": "davie",
+   "kind": "contract",
+   "label": "Umbrella agreement",
+   "detail": "Third strategic-partner yard.",
+   "amount_usd": null,
+   "date_label": "2026-05",
+   "evidence": "reported",
+   "source_url": "https://www.canada.ca/en/department-national-defence/corporate/reports-publications/proactive-disclosure/2026/nddn-defence-industrial-strategy.html"
+  },
+  {
+   "id": "b5237b0a-f621-5e06-b6d4-3ad41373724e",
+   "source": "navy",
+   "target": "saronic",
+   "kind": "contract",
+   "label": "Corsair production",
+   "detail": "$392M production contract for the 24-ft Corsair ASV.",
+   "amount_usd": 392000000.0,
+   "date_label": "2025-12",
+   "evidence": "reported",
+   "source_url": "https://maritime-executive.com/article/saronic-secures-392m-unmanned-vessel-contract-from-the-u-s-navy"
+  },
+  {
+   "id": "0813fdfb-fb90-55c5-a654-6f41c6e76c56",
+   "source": "navy",
+   "target": "saronic",
+   "kind": "contract",
+   "label": "Landing Craft Utility",
+   "detail": "LCU vessels to be built at the Port of Brownsville yard.",
+   "amount_usd": null,
+   "date_label": "2026",
+   "evidence": "reported",
+   "source_url": "https://www.krgv.com/news/u-s-navy-awards-saronic-contract-to-build-landing-craft-at-port-of-brownsville-shipyard"
+  },
+  {
+   "id": "b301fa12-e332-56ff-947a-07be8a258889",
+   "source": "navy",
+   "target": "anduril",
+   "kind": "funding",
+   "label": "Arsenal-2 (up to $2.9B)",
+   "detail": "$6.6B shipyard for Virginia-class components: $3.7B private, up to $2.9B Navy; government takes 40% equity.",
+   "amount_usd": 2900000000.0,
+   "date_label": "2026-10",
+   "evidence": "reported",
+   "source_url": "https://breakingdefense.com/2026/10/anduril-establishes-new-shipyard-to-manufacture-components-for-virginia-class-subs/"
+  },
+  {
+   "id": "38ca00e3-a561-5273-bc41-c2d1d8d11617",
+   "source": "navy",
+   "target": "austal",
+   "kind": "contract",
+   "label": "Vanguard USV",
+   "detail": "Overlord USV Vanguard launched from Austal's Mobile yard with L3Harris.",
+   "amount_usd": null,
+   "date_label": "2024-01",
+   "evidence": "reported",
+   "source_url": "https://www.navsea.navy.mil/Media/News/Article-View/Article/3642890/us-navy-announces-launch-of-vanguard-unmanned-surface-vessel/"
+  },
+  {
+   "id": "4b28ed9e-78df-5ddc-9239-759c50136d8a",
+   "source": "navy",
+   "target": "saildrone",
+   "kind": "contract",
+   "label": "NAVOCEANO mapping",
+   "detail": "$10M task order for Saildrone Surveyor bathymetric surveys.",
+   "amount_usd": 10000000.0,
+   "date_label": "2026-09",
+   "evidence": "reported",
+   "source_url": "https://www.saildrone.com/media-room/press-releases/navy-awards-10m-contract-seafloor-mapping-atlantic"
+  },
+  {
+   "id": "33f0bc14-1754-5802-805f-c7492323f92f",
+   "source": "pae_ras",
+   "target": "saildrone",
+   "kind": "bid",
+   "label": "MUSV re-evaluation",
+   "detail": "Court of Federal Claims ordered the Navy to re-evaluate Saildrone's MUSV proposal.",
+   "amount_usd": null,
+   "date_label": "2026-11",
+   "evidence": "reported",
+   "source_url": "https://ecf.cofc.uscourts.gov/cgi-bin/show_public_doc?2026cv0936-111-0"
+  },
+  {
+   "id": "adc0f7ec-ff6e-5d11-a168-8e42fae9e90a",
+   "source": "navy",
+   "target": "bwa",
+   "kind": "contract",
+   "label": "R&D contracts",
+   "detail": "Blue Water reported Navy R&D contracts ahead of its first full-scale ship.",
+   "amount_usd": null,
+   "date_label": "2025-08",
+   "evidence": "reported",
+   "source_url": "https://fortune.com/2025/08/26/exclusive-blue-water-autonomy-raises-gv-led-50-million-series-a-to-build-unmanned-ships/"
+  },
+  {
+   "id": "dbcb74bf-f270-5f0b-b5ca-fdf109e219cd",
+   "source": "diu",
+   "target": "hii_nns",
+   "kind": "contract",
+   "label": "PRIME small USV",
+   "detail": "HII's ROMULUS-based small USV completed DIU's PRIME prototyping project.",
+   "amount_usd": null,
+   "date_label": "",
+   "evidence": "reported",
+   "source_url": "https://insidedefense.com/insider/hii-drone-boat-completes-diu-prime-initiative-opening-door-potential-ota-award"
+  },
+  {
+   "id": "fe0d7c4d-3466-5c6c-bc70-f1c43989f57f",
+   "source": "austal",
+   "target": "l3harris",
+   "kind": "partnership",
+   "label": "Vanguard team",
+   "detail": "Austal and L3Harris delivered the Vanguard USV.",
+   "amount_usd": null,
+   "date_label": "2024-05",
+   "evidence": "reported",
+   "source_url": "https://www.austal.com/autonomy"
+  },
+  {
+   "id": "b3eca80f-6aee-5d29-a44e-0003fa4b5490",
+   "source": "austal",
+   "target": "saildrone",
+   "kind": "supply",
+   "label": "Builds Voyager USV",
+   "detail": "Austal USA builds Saildrone's Voyager.",
+   "amount_usd": null,
+   "date_label": "",
+   "evidence": "reported",
+   "source_url": "https://www.marinetechnologynews.com/news/c/austal"
+  },
+  {
+   "id": "4a7adf9d-cd36-551b-ae7d-94284d8bb696",
+   "source": "anduril",
+   "target": "eb",
+   "kind": "supply",
+   "label": "Virginia components",
+   "detail": "Arsenal-2 to make torpedo tubes, modules and eventually full sections for the co-builders.",
+   "amount_usd": null,
+   "date_label": "2026-10",
+   "evidence": "announced",
+   "source_url": "https://breakingdefense.com/2026/10/anduril-establishes-new-shipyard-to-manufacture-components-for-virginia-class-subs/"
+  },
+  {
+   "id": "b38c4241-95e3-52ff-9f39-d0c804dd555e",
+   "source": "anduril",
+   "target": "hii_nns",
+   "kind": "supply",
+   "label": "Virginia components",
+   "detail": "Same Arsenal-2 output supports Newport News.",
+   "amount_usd": null,
+   "date_label": "2026-10",
+   "evidence": "announced",
+   "source_url": "https://breakingdefense.com/2026/10/anduril-establishes-new-shipyard-to-manufacture-components-for-virginia-class-subs/"
+  },
+  {
+   "id": "f4ada132-78c9-5709-80b5-2022d0909976",
+   "source": "hii_nns",
+   "target": "path",
+   "kind": "contract",
+   "label": "HYPR welding (up to $600M)",
+   "detail": "Performance-based production agreements; Path's share up to $600M of up to $900M over 7 years.",
+   "amount_usd": 600000000.0,
+   "date_label": "2026-08",
+   "evidence": "reported",
+   "source_url": "https://www.ohiotechnews.com/path-robotics-lands-up-to-600m-share-of-massive-navy-deal/"
+  },
+  {
+   "id": "6a0e3997-6956-5aff-be51-fabaaccd8ba8",
+   "source": "hii_nns",
+   "target": "graymatter",
+   "kind": "contract",
+   "label": "HYPR surface prep",
+   "detail": "GrayMatter handles grinding, blasting, coating and inspection in HYPR.",
+   "amount_usd": null,
+   "date_label": "2026-08",
+   "evidence": "reported",
+   "source_url": "https://www.hii.com/news/hii-signs-performance-based-production-agreements-with-path-robotics-and-graymatter-robotics"
+  },
+  {
+   "id": "bb14a81a-ecea-553f-94d1-d926b9e39cea",
+   "source": "path",
+   "target": "graymatter",
+   "kind": "partnership",
+   "label": "HYPR teammates",
+   "detail": "Joint HII proof-of-concept demonstrations.",
+   "amount_usd": null,
+   "date_label": "2026-09",
+   "evidence": "reported",
+   "source_url": "https://www.defenseandmunitions.com/article/ai-powered-robotics-in-naval-manufacturing-gray-matter-robotics-hii/"
+  },
+  {
+   "id": "dee19c49-aa60-5f64-8686-083812aca461",
+   "source": "path",
+   "target": "saronic",
+   "kind": "deployment",
+   "label": "Rove at Franklin, LA",
+   "detail": "Saronic is a Rove launch partner at its Franklin shipyard.",
+   "amount_usd": null,
+   "date_label": "2026-09",
+   "evidence": "reported",
+   "source_url": "https://www.workboat.com/short-staffed-shipyards-are-bringing-in-high-tech-helpers"
+  },
+  {
+   "id": "b23a4421-5ef5-5822-aa8d-0f0cd98a775b",
+   "source": "bostondyn",
+   "target": "path",
+   "kind": "supply",
+   "label": "Spot carries Rove",
+   "detail": "Rove is built around Boston Dynamics' Spot.",
+   "amount_usd": null,
+   "date_label": "2026-09",
+   "evidence": "reported",
+   "source_url": "https://www.workboat.com/short-staffed-shipyards-are-bringing-in-high-tech-helpers"
+  },
+  {
+   "id": "75a965f5-00fa-52a0-b861-6786f6f8b13f",
+   "source": "navy",
+   "target": "graymatter",
+   "kind": "deployment",
+   "label": "Live systems; challenge win",
+   "detail": "Reported live Navy systems and a Maritime Readiness Challenge win.",
+   "amount_usd": null,
+   "date_label": "2026",
+   "evidence": "reported",
+   "source_url": "https://www.defenseandmunitions.com/article/ai-powered-robotics-in-naval-manufacturing-gray-matter-robotics-hii/"
+  },
+  {
+   "id": "0c3909d8-31ee-5746-8e5a-502f03f7ff71",
+   "source": "navy",
+   "target": "gecko",
+   "kind": "contract",
+   "label": "Fleet assessment IDIQ",
+   "detail": "Hull, deck and weld assessment on Pacific Fleet ships.",
+   "amount_usd": null,
+   "date_label": "",
+   "evidence": "reported",
+   "source_url": "https://www.geckorobotics.com/news/navy-idiq"
+  },
+  {
+   "id": "a0488ae9-320a-58d8-95d1-c8a694ee8e60",
+   "source": "hii_nns",
+   "target": "gecko",
+   "kind": "partnership",
+   "label": "Maintenance centers",
+   "detail": "$5M Navy expansion with HII for ship inspection and digital models.",
+   "amount_usd": 5000000.0,
+   "date_label": "",
+   "evidence": "reported",
+   "source_url": "https://www.robotics247.com/article/gecko_robotics_announces_5_million_u.s_navy_expansion_to_speed_maintenance_cycles"
+  },
+  {
+   "id": "9b7f31b8-b74b-5dd0-8c07-d4150b713393",
+   "source": "gecko",
+   "target": "anduril",
+   "kind": "deployment",
+   "label": "Arsenal-2 quality",
+   "detail": "Robotic NDT in Anduril's protofactory, carried to Arsenal-2.",
+   "amount_usd": null,
+   "date_label": "2026-10",
+   "evidence": "reported",
+   "source_url": "https://breakingdefense.com/2026/10/gecko-robotics-anduril-team-up-for-new-baltimore-county-shipyard/"
+  },
+  {
+   "id": "0305de7e-9bba-505f-9d03-d848674dd266",
+   "source": "gecko",
+   "target": "bpmi",
+   "kind": "deployment",
+   "label": "Nuclear component inspection",
+   "detail": "Robotic inspection of forged propulsion components.",
+   "amount_usd": null,
+   "date_label": "",
+   "evidence": "reported",
+   "source_url": "https://www.geckorobotics.com/news/gecko-robotics-bpmi"
+  },
+  {
+   "id": "1e6638c3-a50c-55b4-bdcc-b21af6a42428",
+   "source": "gecko",
+   "target": "trident",
+   "kind": "deployment",
+   "label": "20 fabrication sites",
+   "detail": "Robots, sensors and Cantilever to find bottlenecks.",
+   "amount_usd": null,
+   "date_label": "",
+   "evidence": "reported",
+   "source_url": "https://www.geckorobotics.com/news/gecko-robotics-and-trident-to-accelerate-u-s-navy-production-with-ai-and-robotics"
+  },
+  {
+   "id": "5711be55-fa83-5722-944a-66aac8b40123",
+   "source": "gecko",
+   "target": "blueforge",
+   "kind": "deployment",
+   "label": "Columbia supply chain",
+   "detail": "Digital weld inspection across supplier tiers.",
+   "amount_usd": null,
+   "date_label": "",
+   "evidence": "reported",
+   "source_url": "https://www.geckorobotics.com/news/gecko-robotics-to-help-increase-speed-of-the-columbia-class-nuclear"
+  },
+  {
+   "id": "034b8b64-b1f5-5a0c-8072-d82cae520b5b",
+   "source": "navy",
+   "target": "hadrian",
+   "kind": "funding",
+   "label": "Factory 4, Cherokee AL",
+   "detail": "Navy (OBBBA) funds part of a $2.4B public-private plant for submarine components.",
+   "amount_usd": null,
+   "date_label": "2026-03",
+   "evidence": "reported",
+   "source_url": "https://www.navy.mil/Press-Office/Press-Releases/display-pressreleases/Article/4439992/advanced-shipbuilding-factory-of-the-future-opens-in-alabama/"
+  },
+  {
+   "id": "67a70f1b-a478-5bcb-b1e1-7fe31aa20841",
+   "source": "hadrian",
+   "target": "eb",
+   "kind": "supply",
+   "label": "Submarine components",
+   "detail": "Frees EB yards to focus on modules.",
+   "amount_usd": null,
+   "date_label": "2026-03",
+   "evidence": "reported",
+   "source_url": "https://www.navy.mil/Press-Office/Press-Releases/display-pressreleases/Article/4439992/advanced-shipbuilding-factory-of-the-future-opens-in-alabama/"
+  },
+  {
+   "id": "7a34cca9-15f8-500d-845b-4bd2ef47d7de",
+   "source": "hadrian",
+   "target": "hii_nns",
+   "kind": "supply",
+   "label": "Submarine components",
+   "detail": "Frees Newport News to focus on modules.",
+   "amount_usd": null,
+   "date_label": "2026-03",
+   "evidence": "reported",
+   "source_url": "https://www.navy.mil/Press-Office/Press-Releases/display-pressreleases/Article/4439992/advanced-shipbuilding-factory-of-the-future-opens-in-alabama/"
+  },
+  {
+   "id": "398dc13f-5bff-5e91-8979-8f40c5091b89",
+   "source": "seaspan",
+   "target": "novarc",
+   "kind": "deployment",
+   "label": "Spool welding robot",
+   "detail": "Installed at Seaspan's Victoria Shipyard.",
+   "amount_usd": null,
+   "date_label": "",
+   "evidence": "reported",
+   "source_url": "https://www.ship-technology.com/contractors/ps-ai/novarc-technologies/"
+  },
+  {
+   "id": "a20bf855-2931-5079-8a8b-15f9df7321fc",
+   "source": "navsea",
+   "target": "eddyfi",
+   "kind": "contract",
+   "label": "Pulsed eddy current",
+   "detail": "Purchase order for a PEC unit; delivery to Puget Sound.",
+   "amount_usd": null,
+   "date_label": "2025-05",
+   "evidence": "reported",
+   "source_url": "https://govtribe.com/award/federal-contract-award/purchase-order-n6449825p0006"
+  },
+  {
+   "id": "2cd61f5c-d698-56f9-98a9-345c442d170c",
+   "source": "eddyfi",
+   "target": "psnsy",
+   "kind": "deployment",
+   "label": "PEC delivery",
+   "detail": "Delivery destination for the NAVSEA order.",
+   "amount_usd": null,
+   "date_label": "2025",
+   "evidence": "reported",
+   "source_url": "https://govtribe.com/award/federal-contract-award/purchase-order-n6449825p0006"
+  },
+  {
+   "id": "fd0ba74f-c9b5-5a6e-b443-2702350aabd5",
+   "source": "navy",
+   "target": "bostondyn",
+   "kind": "partnership",
+   "label": "Spot shipboard test",
+   "detail": "LiDAR-mapping test aboard a ship (NISE-funded).",
+   "amount_usd": null,
+   "date_label": "2022-08",
+   "evidence": "reported",
+   "source_url": "https://www.navsea.navy.mil/Media/News/Article-View/Article/3196085/robot-dogs-and-drones-3d-mapping-ghost-ships-with-laser-based-sensors/"
+  },
+  {
+   "id": "5bcfe7e1-58af-5c31-a9df-98ea4d278acc",
+   "source": "navy",
+   "target": "palantir",
+   "kind": "contract",
+   "label": "ShipOS ($448M)",
+   "detail": "Shipbuilding Operating System to speed AI and autonomy adoption.",
+   "amount_usd": 448000000.0,
+   "date_label": "",
+   "evidence": "reported",
+   "source_url": "https://www.navy.mil/Press-Office/Press-Releases/display-pressreleases/Article/4355823/navy-invests-448-million-in-ai-and-autonomy-to-accelerate-shipbuilding/"
+  },
+  {
+   "id": "483f7c9d-100e-5c66-9776-92030fa0a8bd",
+   "source": "palantir",
+   "target": "eb",
+   "kind": "deployment",
+   "label": "ShipOS",
+   "detail": "Parts ordering and delivery visibility for the sub primes.",
+   "amount_usd": null,
+   "date_label": "",
+   "evidence": "reported",
+   "source_url": "https://maritime-executive.com/article/u-s-navy-hires-palantir-to-reorganize-shipbuilding-supply-chain-with-ai"
+  },
+  {
+   "id": "1fa7ea34-787a-5ad9-90d0-e2eef8b56548",
+   "source": "palantir",
+   "target": "hii_nns",
+   "kind": "deployment",
+   "label": "ShipOS",
+   "detail": "Parts ordering and delivery visibility for the sub primes.",
+   "amount_usd": null,
+   "date_label": "",
+   "evidence": "reported",
+   "source_url": "https://maritime-executive.com/article/u-s-navy-hires-palantir-to-reorganize-shipbuilding-supply-chain-with-ai"
+  },
+  {
+   "id": "a28146b0-f1b8-52e4-88b5-028e8532e9b6",
+   "source": "mib",
+   "target": "blueforge",
+   "kind": "contract",
+   "label": "SIB support ($951M + $400M)",
+   "detail": "Sole-source award to plan, resource and coordinate the SIB; $400M more in 2026.",
+   "amount_usd": 1351000000.0,
+   "date_label": "2024-09",
+   "evidence": "reported",
+   "source_url": "https://insidedefense.com/insider/blueforge-awarded-951-million-continued-submarine-industrial-base-work"
+  },
+  {
+   "id": "27106b29-d58a-5ecd-8f2e-e095199ee90b",
+   "source": "blueforge",
+   "target": "palantir",
+   "kind": "partnership",
+   "label": "Warp Speed for Warships",
+   "detail": "MIB-funded program to accelerate warship production.",
+   "amount_usd": null,
+   "date_label": "",
+   "evidence": "reported",
+   "source_url": "https://maritime-executive.com/article/blueforge-and-palantir-to-create-warp-speed-for-warships-with-ai"
+  },
+  {
+   "id": "c39466b7-5864-5bdb-a033-87d219708ea7",
+   "source": "nsrp",
+   "target": "nassco",
+   "kind": "partnership",
+   "label": "NSRP member",
+   "detail": "NASSCO is an NSRP member yard.",
+   "amount_usd": null,
+   "date_label": "",
+   "evidence": "reported",
+   "source_url": "https://www.nsrp.org/nassco/"
+  },
+  {
+   "id": "d40b80ca-0cf6-50f1-bd53-f5e819bfbc92",
+   "source": "eladgil",
+   "target": "saronic",
+   "kind": "investment",
+   "label": "Led Series C ($600M)",
+   "detail": "$4B valuation.",
+   "amount_usd": 600000000.0,
+   "date_label": "2025-02",
+   "evidence": "reported",
+   "source_url": "https://techcrunch.com/2025/02/19/saronic-raises-600m-to-mass-produce-autonomous-warships/"
+  },
+  {
+   "id": "b47c702f-ad63-508e-840a-b67dfac73dcd",
+   "source": "a16z",
+   "target": "saronic",
+   "kind": "investment",
+   "label": "Series C participant",
+   "detail": "",
+   "amount_usd": null,
+   "date_label": "2025-02",
+   "evidence": "reported",
+   "source_url": "https://techcrunch.com/2025/02/19/saronic-raises-600m-to-mass-produce-autonomous-warships/"
+  },
+  {
+   "id": "04029c65-eca2-51e7-b0e0-0370557a9755",
+   "source": "gc",
+   "target": "saronic",
+   "kind": "investment",
+   "label": "Series C participant",
+   "detail": "",
+   "amount_usd": null,
+   "date_label": "2025-02",
+   "evidence": "reported",
+   "source_url": "https://techcrunch.com/2025/02/19/saronic-raises-600m-to-mass-produce-autonomous-warships/"
+  },
+  {
+   "id": "438aa80a-12f6-5829-b532-83f35e62a0b5",
+   "source": "8vc",
+   "target": "saronic",
+   "kind": "investment",
+   "label": "Series C & D",
+   "detail": "",
+   "amount_usd": null,
+   "date_label": "2026-03",
+   "evidence": "reported",
+   "source_url": "https://insidedefense.com/insider/saronic-raises-175b-expand-production-latest-financing-round"
+  },
+  {
+   "id": "2a9f3ef5-238a-59d8-9014-13305bb86e11",
+   "source": "kleiner",
+   "target": "saronic",
+   "kind": "investment",
+   "label": "Led Series D ($1.75B)",
+   "detail": "About $9.25B valuation.",
+   "amount_usd": 1750000000.0,
+   "date_label": "2026-03",
+   "evidence": "reported",
+   "source_url": "https://insidedefense.com/insider/saronic-raises-175b-expand-production-latest-financing-round"
+  },
+  {
+   "id": "90a64088-ad3c-5382-b4b6-4c830e18c625",
+   "source": "founders",
+   "target": "anduril",
+   "kind": "investment",
+   "label": "Led Series G ($2.5B)",
+   "detail": "$1B check, $30.5B valuation.",
+   "amount_usd": 2500000000.0,
+   "date_label": "2025-06",
+   "evidence": "reported",
+   "source_url": "https://techcrunch.com/2025/06/05/anduril-raises-2-5b-at-30-5b-valuation-led-by-founders-fund/"
+  },
+  {
+   "id": "c2b41434-28c2-536d-ba68-688df796227b",
+   "source": "a16z",
+   "target": "anduril",
+   "kind": "investment",
+   "label": "Co-led Series H ($5B)",
+   "detail": "About $61B valuation.",
+   "amount_usd": 5000000000.0,
+   "date_label": "2026-05",
+   "evidence": "reported",
+   "source_url": "https://fnex.com/anduril-stock/"
+  },
+  {
+   "id": "7c58397d-b052-5bf6-b542-6e35cb484ab8",
+   "source": "founders",
+   "target": "hadrian",
+   "kind": "investment",
+   "label": "Co-led Series C ($260M)",
+   "detail": "",
+   "amount_usd": 260000000.0,
+   "date_label": "2025-07",
+   "evidence": "reported",
+   "source_url": "https://www.hadrian.co/blog/series-c"
+  },
+  {
+   "id": "26462f19-ee19-5fe3-952a-557320351be8",
+   "source": "lux",
+   "target": "hadrian",
+   "kind": "investment",
+   "label": "Co-led Series C ($260M)",
+   "detail": "",
+   "amount_usd": 260000000.0,
+   "date_label": "2025-07",
+   "evidence": "reported",
+   "source_url": "https://www.hadrian.co/blog/series-c"
+  },
+  {
+   "id": "c7f74540-990a-5a38-87ff-640ed6f90f5a",
+   "source": "founders",
+   "target": "gecko",
+   "kind": "investment",
+   "label": "Continuing investor",
+   "detail": "Series D, $1.25B valuation.",
+   "amount_usd": null,
+   "date_label": "2025-06",
+   "evidence": "reported",
+   "source_url": "https://www.geckorobotics.com/news/gecko-reaches-unicorn-status"
+  },
+  {
+   "id": "9bfb0646-e2a3-526e-9386-00bdd64583de",
+   "source": "usit",
+   "target": "gecko",
+   "kind": "investment",
+   "label": "Continuing investor",
+   "detail": "Series D.",
+   "amount_usd": null,
+   "date_label": "2025-06",
+   "evidence": "reported",
+   "source_url": "https://www.geckorobotics.com/news/gecko-reaches-unicorn-status"
+  },
+  {
+   "id": "c2bc8a8c-8ae5-527a-9c26-1f00d5af8f21",
+   "source": "georgian",
+   "target": "path",
+   "kind": "investment",
+   "label": "Led Series E ($300M)",
+   "detail": "",
+   "amount_usd": 300000000.0,
+   "date_label": "2026-11",
+   "evidence": "reported",
+   "source_url": "https://www.path-robotics.com/news/path-robotics-announces-300-million-series-e-led-by-georgian"
+  },
+  {
+   "id": "c7043d24-d36a-5a25-972e-519b54ef2e5d",
+   "source": "drive",
+   "target": "path",
+   "kind": "investment",
+   "label": "Co-led Series D ($100M)",
+   "detail": "",
+   "amount_usd": 100000000.0,
+   "date_label": "2024-10",
+   "evidence": "reported",
+   "source_url": "https://www.therobotreport.com/path-robotics-raises-100m-to-automate-welding"
+  },
+  {
+   "id": "25abb147-e908-5d81-8a60-d6ea8f411d09",
+   "source": "lmv",
+   "target": "path",
+   "kind": "investment",
+   "label": "Strategic investment",
+   "detail": "Amount not stated.",
+   "amount_usd": null,
+   "date_label": "2026-11",
+   "evidence": "reported",
+   "source_url": "https://www.path-robotics.com/news/path-robotics-announces-300-million-series-e-led-by-georgian"
+  },
+  {
+   "id": "ceee1b62-ec35-508f-9617-971106014500",
+   "source": "lmv",
+   "target": "havoc",
+   "kind": "investment",
+   "label": "Led Series A ($85M)",
+   "detail": "",
+   "amount_usd": 85000000.0,
+   "date_label": "2025-10",
+   "evidence": "reported",
+   "source_url": "https://finance.yahoo.com/news/havocai-raises-85m-sell-autonomous-160000899.html"
+  },
+  {
+   "id": "ad1debfb-c010-5190-9a16-84ed306396c1",
+   "source": "lux",
+   "target": "havoc",
+   "kind": "investment",
+   "label": "Investor",
+   "detail": "Per a private-market data profile.",
+   "amount_usd": null,
+   "date_label": "",
+   "evidence": "reported",
+   "source_url": "https://quantlogix.ai/private-company/havocai"
+  },
+  {
+   "id": "82902932-5848-526e-b524-3fdb3ea1d4be",
+   "source": "gv",
+   "target": "bwa",
+   "kind": "investment",
+   "label": "Led Series A ($50M)",
+   "detail": "Total raised $64M.",
+   "amount_usd": 50000000.0,
+   "date_label": "2025-08",
+   "evidence": "reported",
+   "source_url": "https://fortune.com/2025/08/26/exclusive-blue-water-autonomy-raises-gv-led-50-million-series-a-to-build-unmanned-ships/"
+  },
+  {
+   "id": "2cb62078-3568-5cfb-a1eb-f682c6db719d",
+   "source": "eclipse",
+   "target": "bwa",
+   "kind": "investment",
+   "label": "Existing investor",
+   "detail": "",
+   "amount_usd": null,
+   "date_label": "2025-08",
+   "evidence": "reported",
+   "source_url": "https://fortune.com/2025/08/26/exclusive-blue-water-autonomy-raises-gv-led-50-million-series-a-to-build-unmanned-ships/"
+  },
+  {
+   "id": "0776aa00-d4da-5318-bbcc-cb671da77ce3",
+   "source": "wellington",
+   "target": "graymatter",
+   "kind": "investment",
+   "label": "Led Series B ($45M)",
+   "detail": "",
+   "amount_usd": 45000000.0,
+   "date_label": "2024-06",
+   "evidence": "reported",
+   "source_url": "https://www.prnewswire.com/news-releases/graymatter-raises-45m-series-b-to-accelerate-its-unique-ai-powered-robotics-solutions-for-manufacturings-hardest-problems-and-unique-challenges-302177566.html"
+  }
+ ],
+ "problems": [
+  {
+   "id": "workforce",
+   "title": "Skilled trades shortage",
+   "short": "Not enough welders, fitters and trades to hit build rates.",
+   "summary": "GAO reports Navy and Coast Guard shipbuilders still struggle to train, recruit and retain trades workers. Workforce shortfalls drove the 3-year frigate slip that preceded the Constellation cut.",
+   "metric": "3+ yrs",
+   "metric_label": "Frigate lead-ship slip",
+   "source_url": "https://www.gao.gov/assets/gao-26-109068.pdf",
+   "sort": 1
+  },
+  {
+   "id": "sub_rate",
+   "title": "Submarine build rate",
+   "short": "Virginia class at about one boat a year against a goal of two.",
+   "summary": "The Navy wants one Columbia and two Virginia boats a year. GAO says the yards were at a one-per-year pace in June 2025.",
+   "metric": "1 of 2",
+   "metric_label": "Virginia boats per year",
+   "source_url": "https://www.gao.gov/assets/gao-26-109068.pdf",
+   "sort": 2
+  },
+  {
+   "id": "supplier",
+   "title": "Supplier capacity",
+   "short": "Castings, forgings, heavy machining and mission systems arrive late.",
+   "summary": "The MIB Program aimed 169 projects ($648M) at the exact constraints shipbuilders named: castings, heavy machining, mission systems.",
+   "metric": "$648M",
+   "metric_label": "169 supplier projects",
+   "source_url": "https://www.secnav.navy.mil/rda/sib/Documents/2025%20Year%20in%20Review%20Report.pdf",
+   "sort": 3
+  },
+  {
+   "id": "quality",
+   "title": "Inspection and rework",
+   "short": "Defects found late cause months of rework; NDT is slow and manual.",
+   "summary": "Robotic inspection is being pushed into production: nuclear forgings at BPMI, 20 Trident sites, and Arsenal-2 from day one.",
+   "metric": "",
+   "metric_label": "",
+   "source_url": "https://www.geckorobotics.com/news/gecko-robotics-bpmi",
+   "sort": 4
+  },
+  {
+   "id": "weld",
+   "title": "Welding and surface-prep throughput",
+   "short": "Manual welding, grinding and coating gate every hull block.",
+   "summary": "HII signed up to $900M over seven years with Path and GrayMatter to source welding and surface prep as a service.",
+   "metric": "$900M",
+   "metric_label": "HYPR ceiling, 7 years",
+   "source_url": "https://www.therobotreport.com/hii-signs-up-to-900m-agreement-with-path-robotics-graymatter-robotics/",
+   "sort": 5
+  },
+  {
+   "id": "visibility",
+   "title": "Supply-chain visibility",
+   "short": "Primes and the Navy can't see parts status across tiers.",
+   "summary": "ShipOS ($448M) and Warp Speed for Warships put Palantir software across the sub primes and suppliers.",
+   "metric": "$448M",
+   "metric_label": "ShipOS",
+   "source_url": "https://www.navy.mil/Press-Office/Press-Releases/display-pressreleases/Article/4355823/navy-invests-448-million-in-ai-and-autonomy-to-accelerate-shipbuilding/",
+   "sort": 6
+  },
+  {
+   "id": "infra",
+   "title": "Shipyard infrastructure",
+   "short": "Century-old drydocks and equipment at public yards limit maintenance.",
+   "summary": "SIOP is recapitalizing the four public shipyards; new private yards (Arsenal-2, Port Alpha, Hadrian F4) add capacity.",
+   "metric": "4",
+   "metric_label": "Public yards in SIOP",
+   "source_url": "https://www.navfac.navy.mil/PEO-Infrastructure-and-Expeditionary/PMO-555-SIOP/",
+   "sort": 7
+  },
+  {
+   "id": "usv_scale",
+   "title": "Scaling uncrewed production",
+   "short": "Building hundreds of autonomous vessels a year at low cost.",
+   "summary": "Saronic has built 400+ Corsairs and is planning a $3B yard; the Navy is buying MUSVs through PAE RAS.",
+   "metric": "400+",
+   "metric_label": "Corsairs built",
+   "source_url": "https://www.krgv.com/news/u-s-navy-awards-saronic-contract-to-build-landing-craft-at-port-of-brownsville-shipyard",
+   "sort": 8
+  },
+  {
+   "id": "adoption",
+   "title": "Workforce acceptance of automation",
+   "short": "Unions and yards must agree how robots enter the work.",
+   "summary": "Bath Iron Works' 2026 contract requires notice to the union about new AI and robots at the idea stage.",
+   "metric": "",
+   "metric_label": "",
+   "source_url": "https://postlaboreconomics.com/posts/bath-iron-works-union-say-before-robots",
+   "sort": 9
+  },
+  {
+   "id": "capital",
+   "title": "Patient capital for yards",
+   "short": "Shipyards and plants need large, long-dated money.",
+   "summary": "Arsenal-2 mixes $3.7B private with up to $2.9B Navy (40% government equity); EO 14269 points OSC loans at shipbuilding.",
+   "metric": "$6.6B",
+   "metric_label": "Arsenal-2 total",
+   "source_url": "https://insidedefense.com/share/229043",
+   "sort": 10
+  }
+ ],
+ "problem_orgs": [
+  {
+   "problem_id": "workforce",
+   "org_id": "eb",
+   "stance": "affected",
+   "note": "Investing in workforce, automation and robotics to lift productivity.",
+   "source_url": "https://insidedefense.com/share/225524"
+  },
+  {
+   "problem_id": "workforce",
+   "org_id": "fmm",
+   "stance": "affected",
+   "note": "Failed to reach engineering and skilled workforce levels.",
+   "source_url": "https://www.congress.gov/crs_external_products/R/PDF/R44972/R44972.135.pdf"
+  },
+  {
+   "problem_id": "workforce",
+   "org_id": "bath",
+   "stance": "affected",
+   "note": "4,400+ union workers; new contract covers AI and robots.",
+   "source_url": "https://www.seattletimes.com/business/unions-rally-around-the-threat-of-ai/"
+  },
+  {
+   "problem_id": "workforce",
+   "org_id": "uscg",
+   "stance": "affected",
+   "note": "Coast Guard builders face the same trades challenges.",
+   "source_url": "https://www.gao.gov/assets/gao-26-109068.pdf"
+  },
+  {
+   "problem_id": "workforce",
+   "org_id": "navy",
+   "stance": "owner",
+   "note": "Schedule and cost shortfalls trace to the trades workforce.",
+   "source_url": "https://www.gao.gov/assets/gao-26-109068.pdf"
+  },
+  {
+   "problem_id": "workforce",
+   "org_id": "neit",
+   "stance": "addressing",
+   "note": "Tripling EB training capacity.",
+   "source_url": "https://portal.ct.gov/oma/in-the-news/2026-news/electric-boat-new-england-institute-of-technology-announce-expansion-of-shipbuilding-training"
+  },
+  {
+   "problem_id": "workforce",
+   "org_id": "path",
+   "stance": "addressing",
+   "note": "Robotic welding to extend scarce welders.",
+   "source_url": "https://www.ohiotechnews.com/path-robotics-lands-up-to-600m-share-of-massive-navy-deal/"
+  },
+  {
+   "problem_id": "workforce",
+   "org_id": "novarc",
+   "stance": "addressing",
+   "note": "Cobot pipe welding for shipyards.",
+   "source_url": "https://thedefensepost.com/2026/12/03/novarc-valstad-ai-welding-shipbuilding/"
+  },
+  {
+   "problem_id": "workforce",
+   "org_id": "nsrp",
+   "stance": "addressing",
+   "note": "Shipbuilding CoBot Alliance pairs welders with robots.",
+   "source_url": "https://www.nsrp.org/wp-content/uploads/2026/07/1-07_Shipbuilding-Cobot-Alliance.pdf"
+  },
+  {
+   "problem_id": "workforce",
+   "org_id": "mib",
+   "stance": "funding",
+   "note": "Workforce is a core MIB line of effort.",
+   "source_url": "https://www.secnav.navy.mil/rda/sib/Documents/2025%20Year%20in%20Review%20Report.pdf"
+  },
+  {
+   "problem_id": "sub_rate",
+   "org_id": "navy",
+   "stance": "owner",
+   "note": "Goal: one Columbia and two Virginia per year.",
+   "source_url": "https://thebusinessview.com/austal-usa-awarded-us450-million-contract-to-expand-submarine-module-production-capacity/"
+  },
+  {
+   "problem_id": "sub_rate",
+   "org_id": "eb",
+   "stance": "affected",
+   "note": "Columbia lead boat at least 18 months late.",
+   "source_url": "https://www.gao.gov/assets/gao-26-109068.pdf"
+  },
+  {
+   "problem_id": "sub_rate",
+   "org_id": "hii_nns",
+   "stance": "affected",
+   "note": "Co-builder of Virginia class.",
+   "source_url": "https://www.gao.gov/assets/gao-26-109068.pdf"
+  },
+  {
+   "problem_id": "sub_rate",
+   "org_id": "austal",
+   "stance": "addressing",
+   "note": "New submarine module building in Mobile.",
+   "source_url": "https://thebusinessview.com/austal-usa-awarded-us450-million-contract-to-expand-submarine-module-production-capacity/"
+  },
+  {
+   "problem_id": "sub_rate",
+   "org_id": "anduril",
+   "stance": "addressing",
+   "note": "Arsenal-2 components for Virginia class.",
+   "source_url": "https://breakingdefense.com/2026/10/anduril-establishes-new-shipyard-to-manufacture-components-for-virginia-class-subs/"
+  },
+  {
+   "problem_id": "sub_rate",
+   "org_id": "hadrian",
+   "stance": "addressing",
+   "note": "Factory 4 mass-produces submarine components.",
+   "source_url": "https://www.navy.mil/Press-Office/Press-Releases/display-pressreleases/Article/4439992/advanced-shipbuilding-factory-of-the-future-opens-in-alabama/"
+  },
+  {
+   "problem_id": "sub_rate",
+   "org_id": "blueforge",
+   "stance": "addressing",
+   "note": "Coordinates the SIB supplier base.",
+   "source_url": "https://insidedefense.com/insider/blueforge-awarded-951-million-continued-submarine-industrial-base-work"
+  },
+  {
+   "problem_id": "sub_rate",
+   "org_id": "mib",
+   "stance": "funding",
+   "note": "Funds the SIB investments.",
+   "source_url": "https://insidedefense.com/insider/blueforge-awarded-951-million-continued-submarine-industrial-base-work"
+  },
+  {
+   "problem_id": "supplier",
+   "org_id": "mib",
+   "stance": "funding",
+   "note": "Supplier Development Funding: 70 contracts, $210M.",
+   "source_url": "https://www.secnav.navy.mil/rda/sib/Documents/2025%20Year%20in%20Review%20Report.pdf"
+  },
+  {
+   "problem_id": "supplier",
+   "org_id": "bpmi",
+   "stance": "affected",
+   "note": "Nuclear component supplier.",
+   "source_url": "https://www.geckorobotics.com/news/gecko-robotics-bpmi"
+  },
+  {
+   "problem_id": "supplier",
+   "org_id": "trident",
+   "stance": "affected",
+   "note": "High-mix fabrication across 20 sites.",
+   "source_url": "https://www.geckorobotics.com/news/gecko-robotics-and-trident-to-accelerate-u-s-navy-production-with-ai-and-robotics"
+  },
+  {
+   "problem_id": "supplier",
+   "org_id": "eb",
+   "stance": "affected",
+   "note": "Late supplier material delays boats.",
+   "source_url": "https://breakingdefense.com/2026/10/anduril-establishes-new-shipyard-to-manufacture-components-for-virginia-class-subs/"
+  },
+  {
+   "problem_id": "supplier",
+   "org_id": "hadrian",
+   "stance": "addressing",
+   "note": "New automated component capacity.",
+   "source_url": "https://www.navy.mil/Press-Office/Press-Releases/display-pressreleases/Article/4439992/advanced-shipbuilding-factory-of-the-future-opens-in-alabama/"
+  },
+  {
+   "problem_id": "supplier",
+   "org_id": "blueforge",
+   "stance": "addressing",
+   "note": "Plans and resources the supplier base.",
+   "source_url": "https://insidedefense.com/insider/blueforge-awarded-951-million-continued-submarine-industrial-base-work"
+  },
+  {
+   "problem_id": "supplier",
+   "org_id": "anduril",
+   "stance": "addressing",
+   "note": "New component yard.",
+   "source_url": "https://breakingdefense.com/2026/10/anduril-establishes-new-shipyard-to-manufacture-components-for-virginia-class-subs/"
+  },
+  {
+   "problem_id": "supplier",
+   "org_id": "gecko",
+   "stance": "addressing",
+   "note": "Finds hidden bottlenecks at supplier sites.",
+   "source_url": "https://www.geckorobotics.com/news/gecko-robotics-and-trident-to-accelerate-u-s-navy-production-with-ai-and-robotics"
+  },
+  {
+   "problem_id": "quality",
+   "org_id": "bpmi",
+   "stance": "affected",
+   "note": "Forged propulsion components need inspection.",
+   "source_url": "https://www.geckorobotics.com/news/gecko-robotics-bpmi"
+  },
+  {
+   "problem_id": "quality",
+   "org_id": "trident",
+   "stance": "affected",
+   "note": "",
+   "source_url": "https://www.geckorobotics.com/news/gecko-robotics-and-trident-to-accelerate-u-s-navy-production-with-ai-and-robotics"
+  },
+  {
+   "problem_id": "quality",
+   "org_id": "navsea",
+   "stance": "owner",
+   "note": "Technical authority accepts inspection methods.",
+   "source_url": "https://www.navy.mil/Press-Office/News-Stories/display-news/Article/4661966/us-navy-gecko-robotics-test-emat-technology-aboard-uss-mesa-verde"
+  },
+  {
+   "problem_id": "quality",
+   "org_id": "gecko",
+   "stance": "addressing",
+   "note": "Robotic NDT and as-built data.",
+   "source_url": "https://breakingdefense.com/2026/10/gecko-robotics-anduril-team-up-for-new-baltimore-county-shipyard/"
+  },
+  {
+   "problem_id": "quality",
+   "org_id": "eddyfi",
+   "stance": "addressing",
+   "note": "Robotic and eddy-current NDT.",
+   "source_url": "https://govtribe.com/award/federal-contract-award/purchase-order-n6449825p0006"
+  },
+  {
+   "problem_id": "quality",
+   "org_id": "graymatter",
+   "stance": "addressing",
+   "note": "Inspection within surface-prep cells.",
+   "source_url": "https://www.defenseandmunitions.com/article/ai-powered-robotics-in-naval-manufacturing-gray-matter-robotics-hii/"
+  },
+  {
+   "problem_id": "weld",
+   "org_id": "hii_nns",
+   "stance": "affected",
+   "note": "Sourcing welding work through HYPR.",
+   "source_url": "https://www.hii.com/news/hii-signs-performance-based-production-agreements-with-path-robotics-and-graymatter-robotics"
+  },
+  {
+   "problem_id": "weld",
+   "org_id": "saronic",
+   "stance": "affected",
+   "note": "Adopting Rove at Franklin.",
+   "source_url": "https://www.workboat.com/short-staffed-shipyards-are-bringing-in-high-tech-helpers"
+  },
+  {
+   "problem_id": "weld",
+   "org_id": "seaspan",
+   "stance": "affected",
+   "note": "Installed a spool welding robot.",
+   "source_url": "https://www.ship-technology.com/contractors/ps-ai/novarc-technologies/"
+  },
+  {
+   "problem_id": "weld",
+   "org_id": "path",
+   "stance": "addressing",
+   "note": "AI welding, Rove mobile welder.",
+   "source_url": "https://www.workboat.com/short-staffed-shipyards-are-bringing-in-high-tech-helpers"
+  },
+  {
+   "problem_id": "weld",
+   "org_id": "graymatter",
+   "stance": "addressing",
+   "note": "Grinding, blasting, coating.",
+   "source_url": "https://www.defenseandmunitions.com/article/ai-powered-robotics-in-naval-manufacturing-gray-matter-robotics-hii/"
+  },
+  {
+   "problem_id": "weld",
+   "org_id": "novarc",
+   "stance": "addressing",
+   "note": "Spool welding robots.",
+   "source_url": "https://www.ship-technology.com/contractors/ps-ai/novarc-technologies/"
+  },
+  {
+   "problem_id": "weld",
+   "org_id": "bostondyn",
+   "stance": "addressing",
+   "note": "Mobile base for Rove.",
+   "source_url": "https://www.workboat.com/short-staffed-shipyards-are-bringing-in-high-tech-helpers"
+  },
+  {
+   "problem_id": "weld",
+   "org_id": "onr_mantech",
+   "stance": "funding",
+   "note": "Shaped-plate automation and other ManTech projects.",
+   "source_url": "https://www.onr.navy.mil/media/document/navy-mantech-sbaa-opportunity-guide"
+  },
+  {
+   "problem_id": "visibility",
+   "org_id": "navy",
+   "stance": "owner",
+   "note": "Funds ShipOS.",
+   "source_url": "https://www.navy.mil/Press-Office/Press-Releases/display-pressreleases/Article/4355823/navy-invests-448-million-in-ai-and-autonomy-to-accelerate-shipbuilding/"
+  },
+  {
+   "problem_id": "visibility",
+   "org_id": "eb",
+   "stance": "affected",
+   "note": "",
+   "source_url": "https://maritime-executive.com/article/u-s-navy-hires-palantir-to-reorganize-shipbuilding-supply-chain-with-ai"
+  },
+  {
+   "problem_id": "visibility",
+   "org_id": "hii_nns",
+   "stance": "affected",
+   "note": "",
+   "source_url": "https://maritime-executive.com/article/u-s-navy-hires-palantir-to-reorganize-shipbuilding-supply-chain-with-ai"
+  },
+  {
+   "problem_id": "visibility",
+   "org_id": "palantir",
+   "stance": "addressing",
+   "note": "ShipOS and Warp Speed for Warships.",
+   "source_url": "https://maritime-executive.com/article/blueforge-and-palantir-to-create-warp-speed-for-warships-with-ai"
+  },
+  {
+   "problem_id": "visibility",
+   "org_id": "blueforge",
+   "stance": "addressing",
+   "note": "Runs Warp Speed for Warships.",
+   "source_url": "https://maritime-executive.com/article/blueforge-and-palantir-to-create-warp-speed-for-warships-with-ai"
+  },
+  {
+   "problem_id": "visibility",
+   "org_id": "gecko",
+   "stance": "addressing",
+   "note": "Cantilever production data.",
+   "source_url": "https://www.geckorobotics.com/news/gecko-robotics-and-trident-to-accelerate-u-s-navy-production-with-ai-and-robotics"
+  },
+  {
+   "problem_id": "infra",
+   "org_id": "siop",
+   "stance": "owner",
+   "note": "Recapitalizes public yards.",
+   "source_url": "https://www.navfac.navy.mil/PEO-Infrastructure-and-Expeditionary/PMO-555-SIOP/"
+  },
+  {
+   "problem_id": "infra",
+   "org_id": "nnsy",
+   "stance": "affected",
+   "note": "",
+   "source_url": "https://www.navfac.navy.mil/PEO-Infrastructure-and-Expeditionary/PMO-555-SIOP/"
+  },
+  {
+   "problem_id": "infra",
+   "org_id": "psnsy",
+   "stance": "affected",
+   "note": "",
+   "source_url": "https://www.navfac.navy.mil/PEO-Infrastructure-and-Expeditionary/PMO-555-SIOP/"
+  },
+  {
+   "problem_id": "infra",
+   "org_id": "pnsy",
+   "stance": "affected",
+   "note": "",
+   "source_url": "https://www.navfac.navy.mil/PEO-Infrastructure-and-Expeditionary/PMO-555-SIOP/"
+  },
+  {
+   "problem_id": "infra",
+   "org_id": "phnsy",
+   "stance": "affected",
+   "note": "",
+   "source_url": "https://www.navfac.navy.mil/PEO-Infrastructure-and-Expeditionary/PMO-555-SIOP/"
+  },
+  {
+   "problem_id": "infra",
+   "org_id": "hanwha_philly",
+   "stance": "addressing",
+   "note": "$5B plan with two new drydocks.",
+   "source_url": "https://insidedefense.com/share/229176"
+  },
+  {
+   "problem_id": "infra",
+   "org_id": "saronic",
+   "stance": "addressing",
+   "note": "Port Alpha shipyard.",
+   "source_url": "https://www.militarytimes.com/industry/techwatch/2026/07/17/saronic-picks-brownsville-texas-for-3-billion-port-alpha-shipyard/"
+  },
+  {
+   "problem_id": "infra",
+   "org_id": "anduril",
+   "stance": "addressing",
+   "note": "Arsenal-2 shipyard.",
+   "source_url": "https://breakingdefense.com/2026/10/anduril-establishes-new-shipyard-to-manufacture-components-for-virginia-class-subs/"
+  },
+  {
+   "problem_id": "usv_scale",
+   "org_id": "pae_ras",
+   "stance": "owner",
+   "note": "Buys MUSVs.",
+   "source_url": "https://ecf.cofc.uscourts.gov/cgi-bin/show_public_doc?2026cv0936-111-0"
+  },
+  {
+   "problem_id": "usv_scale",
+   "org_id": "diu",
+   "stance": "owner",
+   "note": "Replicator small USVs.",
+   "source_url": "https://www.diu.mil/latest/autonomous-maritime-domain-capabilities-awarded-in-support-of-replicator"
+  },
+  {
+   "problem_id": "usv_scale",
+   "org_id": "saronic",
+   "stance": "addressing",
+   "note": "",
+   "source_url": "https://www.krgv.com/news/u-s-navy-awards-saronic-contract-to-build-landing-craft-at-port-of-brownsville-shipyard"
+  },
+  {
+   "problem_id": "usv_scale",
+   "org_id": "havoc",
+   "stance": "addressing",
+   "note": "",
+   "source_url": "https://finance.yahoo.com/news/havocai-raises-85m-sell-autonomous-160000899.html"
+  },
+  {
+   "problem_id": "usv_scale",
+   "org_id": "bwa",
+   "stance": "addressing",
+   "note": "",
+   "source_url": "https://fortune.com/2025/08/26/exclusive-blue-water-autonomy-raises-gv-led-50-million-series-a-to-build-unmanned-ships/"
+  },
+  {
+   "problem_id": "usv_scale",
+   "org_id": "saildrone",
+   "stance": "addressing",
+   "note": "",
+   "source_url": "https://www.saildrone.com/media-room/press-releases/navy-awards-10m-contract-seafloor-mapping-atlantic"
+  },
+  {
+   "problem_id": "usv_scale",
+   "org_id": "austal",
+   "stance": "addressing",
+   "note": "Built Vanguard and Voyager.",
+   "source_url": "https://www.austal.com/autonomy"
+  },
+  {
+   "problem_id": "usv_scale",
+   "org_id": "kleiner",
+   "stance": "funding",
+   "note": "Led Saronic's Series D.",
+   "source_url": "https://insidedefense.com/insider/saronic-raises-175b-expand-production-latest-financing-round"
+  },
+  {
+   "problem_id": "usv_scale",
+   "org_id": "lmv",
+   "stance": "funding",
+   "note": "Led HavocAI's Series A.",
+   "source_url": "https://finance.yahoo.com/news/havocai-raises-85m-sell-autonomous-160000899.html"
+  },
+  {
+   "problem_id": "usv_scale",
+   "org_id": "gv",
+   "stance": "funding",
+   "note": "Led Blue Water's Series A.",
+   "source_url": "https://fortune.com/2025/08/26/exclusive-blue-water-autonomy-raises-gv-led-50-million-series-a-to-build-unmanned-ships/"
+  },
+  {
+   "problem_id": "adoption",
+   "org_id": "bath",
+   "stance": "affected",
+   "note": "Union notice at idea stage.",
+   "source_url": "https://postlaboreconomics.com/posts/bath-iron-works-union-say-before-robots"
+  },
+  {
+   "problem_id": "adoption",
+   "org_id": "hii_nns",
+   "stance": "affected",
+   "note": "Robotics agreements could mean job changes.",
+   "source_url": "http://virginiabusiness.com/hii-partners-path-robotics-ai-welding-newport-news/"
+  },
+  {
+   "problem_id": "adoption",
+   "org_id": "nsrp",
+   "stance": "addressing",
+   "note": "CoBot model keeps welders in the loop.",
+   "source_url": "https://www.nsrp.org/wp-content/uploads/2026/07/1-07_Shipbuilding-Cobot-Alliance.pdf"
+  },
+  {
+   "problem_id": "capital",
+   "org_id": "navy",
+   "stance": "funding",
+   "note": "Up to $2.9B for Arsenal-2.",
+   "source_url": "https://breakingdefense.com/2026/10/anduril-establishes-new-shipyard-to-manufacture-components-for-virginia-class-subs/"
+  },
+  {
+   "problem_id": "capital",
+   "org_id": "osc",
+   "stance": "funding",
+   "note": "Directed to the shipbuilding base.",
+   "source_url": "https://www.whitehouse.gov/presidential-actions/2025/04/restoring-americas-maritime-dominance/"
+  },
+  {
+   "problem_id": "capital",
+   "org_id": "founders",
+   "stance": "funding",
+   "note": "Anduril and Hadrian rounds.",
+   "source_url": "https://techcrunch.com/2025/06/05/anduril-raises-2-5b-at-30-5b-valuation-led-by-founders-fund/"
+  },
+  {
+   "problem_id": "capital",
+   "org_id": "a16z",
+   "stance": "funding",
+   "note": "Saronic and Anduril.",
+   "source_url": "https://fnex.com/anduril-stock/"
+  },
+  {
+   "problem_id": "capital",
+   "org_id": "kleiner",
+   "stance": "funding",
+   "note": "Saronic Series D.",
+   "source_url": "https://insidedefense.com/insider/saronic-raises-175b-expand-production-latest-financing-round"
+  },
+  {
+   "problem_id": "capital",
+   "org_id": "anduril",
+   "stance": "affected",
+   "note": "$3.7B private capital into Arsenal-2.",
+   "source_url": "https://breakingdefense.com/2026/10/anduril-establishes-new-shipyard-to-manufacture-components-for-virginia-class-subs/"
+  },
+  {
+   "problem_id": "capital",
+   "org_id": "saronic",
+   "stance": "affected",
+   "note": "Raising to fund Port Alpha.",
+   "source_url": "https://insidedefense.com/insider/saronic-raises-175b-expand-production-latest-financing-round"
+  }
+ ],
+ "perspectives": [
+  {
+   "id": "buyer",
+   "label": "Navy buyer",
+   "roles": [
+    "government"
+   ],
+   "question": "How do I get more ships, sooner, for the money I'm already spending?",
+   "goals": [
+    "Hit build rates (1 Columbia + 2 Virginia a year)",
+    "Show a return on industrial-base money",
+    "Field uncrewed vessels at scale"
+   ],
+   "watch": [
+    "Delivery delay by program",
+    "Supplier on-time delivery",
+    "Cost per hull and per hour"
+   ],
+   "problems": [
+    "sub_rate",
+    "workforce",
+    "supplier",
+    "usv_scale",
+    "visibility",
+    "quality",
+    "infra",
+    "capital",
+    "weld",
+    "adoption"
+   ],
+   "kinds": [
+    "contract",
+    "funding",
+    "oversight"
+   ],
+   "moves": "Fund through programs that report measurable output (first-pass yield, accepted parts, labor hours) rather than activity. Assessment."
+  },
+  {
+   "id": "shipyard",
+   "label": "Prime shipyard",
+   "roles": [
+    "shipyard"
+   ],
+   "question": "Where do I add capacity without hiring people I can't find?",
+   "goals": [
+    "Lift throughput per worker",
+    "De-risk late supplier parts",
+    "Keep the workforce on board"
+   ],
+   "watch": [
+    "Labor hours per ton",
+    "Rework and NDE rejects",
+    "Attrition in the first year"
+   ],
+   "problems": [
+    "workforce",
+    "weld",
+    "supplier",
+    "quality",
+    "adoption",
+    "visibility",
+    "sub_rate",
+    "infra",
+    "capital",
+    "usv_scale"
+   ],
+   "kinds": [
+    "contract",
+    "supply",
+    "deployment",
+    "workforce"
+   ],
+   "moves": "Buy outcomes (welds, prepped surfaces, accepted parts) as a service, as HII did with HYPR, so risk sits with the vendor. Assessment."
+  },
+  {
+   "id": "newbuilder",
+   "label": "Uncrewed builder",
+   "roles": [
+    "autonomy"
+   ],
+   "question": "How do I go from prototypes to hundreds of hulls a year?",
+   "goals": [
+    "Win production contracts",
+    "Stand up yard capacity",
+    "Keep unit cost low"
+   ],
+   "watch": [
+    "Hulls per month",
+    "Contract backlog",
+    "Cost per vessel"
+   ],
+   "problems": [
+    "usv_scale",
+    "capital",
+    "infra",
+    "weld",
+    "workforce",
+    "supplier",
+    "quality",
+    "visibility",
+    "adoption",
+    "sub_rate"
+   ],
+   "kinds": [
+    "contract",
+    "investment",
+    "deployment",
+    "bid"
+   ],
+   "moves": "Design for automated production from day one. Saronic and Anduril bring robotics partners in before the yard is staffed. Assessment."
+  },
+  {
+   "id": "robotics",
+   "label": "Robotics company",
+   "roles": [
+    "robotics"
+   ],
+   "question": "Which constraint can I own, and who will pay for proof?",
+   "goals": [
+    "Land a first production deployment",
+    "Get the technical authority to accept the data",
+    "Make each deployment cheaper than the last"
+   ],
+   "watch": [
+    "Time to first production value",
+    "Engineering hours per deployment",
+    "Share of reusable work"
+   ],
+   "problems": [
+    "weld",
+    "quality",
+    "workforce",
+    "supplier",
+    "visibility",
+    "adoption",
+    "sub_rate",
+    "usv_scale",
+    "infra",
+    "capital"
+   ],
+   "kinds": [
+    "deployment",
+    "contract",
+    "partnership",
+    "investment"
+   ],
+   "moves": "Enter through a funded program (MIB, ManTech, a prime's HYPR-style deal) and a supplier or new yard where the baseline is easy to measure. Assessment."
+  },
+  {
+   "id": "enabler",
+   "label": "Supplier or integrator",
+   "roles": [
+    "enabler"
+   ],
+   "question": "How do I grow capacity and qualify faster for the primes?",
+   "goals": [
+    "Win supplier development funding",
+    "Cut rework",
+    "Qualify new methods"
+   ],
+   "watch": [
+    "On-time delivery",
+    "First-pass yield",
+    "Qualification lead time"
+   ],
+   "problems": [
+    "supplier",
+    "quality",
+    "workforce",
+    "visibility",
+    "weld",
+    "sub_rate",
+    "adoption",
+    "infra",
+    "capital",
+    "usv_scale"
+   ],
+   "kinds": [
+    "funding",
+    "contract",
+    "deployment",
+    "workforce"
+   ],
+   "moves": "Pair MIB or BlueForge funding with a robotics deployment that produces the quality data the prime needs. Assessment."
+  },
+  {
+   "id": "investor",
+   "label": "Investor",
+   "roles": [
+    "capital"
+   ],
+   "question": "Where does private money unlock Navy demand that's already funded?",
+   "goals": [
+    "Back companies with production contracts",
+    "Find the bottleneck with a budget line",
+    "Pair with public money"
+   ],
+   "watch": [
+    "Contract value vs. capital raised",
+    "Government co-investment",
+    "Revenue per site"
+   ],
+   "problems": [
+    "capital",
+    "usv_scale",
+    "sub_rate",
+    "infra",
+    "weld",
+    "supplier",
+    "workforce",
+    "quality",
+    "visibility",
+    "adoption"
+   ],
+   "kinds": [
+    "investment",
+    "funding",
+    "contract"
+   ],
+   "moves": "Follow appropriated money: Arsenal-2, Hadrian F4 and HYPR show public dollars and private rounds landing on the same bottleneck. Assessment."
+  }
+ ]
+}

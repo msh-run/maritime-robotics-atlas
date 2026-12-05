@@ -1,0 +1,204 @@
+import seed from "@/data/seed.json"
+
+export type Role = "government" | "shipyard" | "autonomy" | "robotics" | "enabler" | "capital"
+export type Kind = "contract" | "funding" | "investment" | "partnership" | "supply" | "deployment" | "workforce" | "oversight" | "bid"
+export type Stance = "affected" | "addressing" | "funding" | "owner"
+
+export interface Org {
+  id: string
+  name: string
+  short: string | null
+  role: Role
+  segment: string | null
+  city: string | null
+  country: string | null
+  lat: number | null
+  lng: number | null
+  summary: string | null
+  website: string | null
+  sources: string[]
+  added_on_site?: boolean
+}
+export interface Link {
+  id: string
+  source: string
+  target: string
+  kind: Kind
+  label: string
+  detail: string | null
+  amount_usd: number | null
+  date_label: string | null
+  evidence: "reported" | "announced" | "assessment"
+  source_url: string | null
+  added_on_site?: boolean
+}
+export interface Problem {
+  id: string
+  title: string
+  short: string
+  summary: string
+  metric: string
+  metric_label: string
+  source_url: string
+  sort: number
+}
+export interface ProblemOrg {
+  problem_id: string
+  org_id: string
+  stance: Stance
+  note: string | null
+  source_url: string | null
+}
+export interface Perspective {
+  id: string
+  label: string
+  roles: Role[]
+  question: string
+  goals: string[]
+  watch: string[]
+  problems: string[]
+  kinds: Kind[]
+  moves: string
+}
+export interface Atlas {
+  orgs: Org[]
+  links: Link[]
+  problems: Problem[]
+  problem_orgs: ProblemOrg[]
+  perspectives: Perspective[]
+}
+
+export const SEED = seed as unknown as Atlas
+
+export const ROLES: { k: Role; label: string; plural: string; blurb: string }[] = [
+  { k: "government", label: "Government", plural: "Navy & government", blurb: "Buyers, program offices and funders" },
+  { k: "shipyard", label: "Shipyard", plural: "Shipyards", blurb: "Crewed new construction and public maintenance yards" },
+  { k: "autonomy", label: "Uncrewed builder", plural: "Uncrewed builders", blurb: "Autonomous vessel makers and new-entrant yards" },
+  { k: "robotics", label: "Robotics & automation", plural: "Robotics & automation", blurb: "Welding, inspection, manufacturing and software" },
+  { k: "enabler", label: "Supplier & enabler", plural: "Suppliers & enablers", blurb: "Suppliers, nonprofits, research and workforce" },
+  { k: "capital", label: "Capital", plural: "Capital", blurb: "Venture, growth and corporate investors" },
+]
+export const ROLE: Record<Role, (typeof ROLES)[number]> = Object.fromEntries(ROLES.map((r) => [r.k, r])) as never
+export const roleColor = (r: Role) => `var(--r-${r})`
+
+/** Connection kinds, grouped into the four mechanisms a systems view needs. */
+export const KINDS: { k: Kind; label: string; group: Mech }[] = [
+  { k: "contract", label: "Contract", group: "contracts" },
+  { k: "bid", label: "Bid or competition", group: "contracts" },
+  { k: "funding", label: "Program funding", group: "money" },
+  { k: "investment", label: "Investment", group: "money" },
+  { k: "deployment", label: "Deployment", group: "work" },
+  { k: "supply", label: "Supply", group: "work" },
+  { k: "partnership", label: "Partnership", group: "work" },
+  { k: "workforce", label: "Workforce", group: "work" },
+  { k: "oversight", label: "Oversight", group: "oversight" },
+]
+export const KIND: Record<Kind, (typeof KINDS)[number]> = Object.fromEntries(KINDS.map((k) => [k.k, k])) as never
+export type Mech = "money" | "contracts" | "work" | "oversight"
+export const MECHS: { k: Mech; label: string; blurb: string; color: string; dash?: boolean }[] = [
+  { k: "money", label: "Money", blurb: "Investment and program funding", color: "var(--r-capital)" },
+  { k: "contracts", label: "Contracts", blurb: "Awards, bids and competitions", color: "var(--clay)" },
+  { k: "work", label: "Work", blurb: "Deployments, supply, partnerships, training", color: "var(--r-robotics)" },
+  { k: "oversight", label: "Oversight", blurb: "Who manages whom", color: "var(--text-3)", dash: true },
+]
+export const MECH: Record<Mech, (typeof MECHS)[number]> = Object.fromEntries(MECHS.map((m) => [m.k, m])) as never
+
+export const STANCES: { k: Stance; label: string }[] = [
+  { k: "owner", label: "Owns the problem" },
+  { k: "affected", label: "Feels it" },
+  { k: "addressing", label: "Working on it" },
+  { k: "funding", label: "Pays for fixes" },
+]
+
+export const usd = (n: number | null | undefined) => {
+  if (n == null) return ""
+  if (n >= 1e9) return `$${+(n / 1e9).toFixed(2)}B`
+  if (n >= 1e6) return `$${Math.round(n / 1e6)}M`
+  if (n >= 1e3) return `$${Math.round(n / 1e3)}K`
+  return `$${n}`
+}
+export const host = (u: string | null | undefined) => {
+  if (!u) return ""
+  try {
+    return new URL(u).hostname.replace(/^www\./, "")
+  } catch {
+    return u
+  }
+}
+export const safeUrl = (u: string | null | undefined) => (u && /^https?:\/\//i.test(u) ? u : undefined)
+
+export async function loadAtlas(): Promise<{ data: Atlas; live: boolean }> {
+  try {
+    const r = await fetch("/api/atlas", { headers: { accept: "application/json" } })
+    if (!r.ok) throw new Error(String(r.status))
+    const data = (await r.json()) as Atlas
+    if (!Array.isArray(data.orgs)) throw new Error("bad shape")
+    return { data, live: true }
+  } catch {
+    return { data: SEED, live: false }
+  }
+}
+
+async function send(method: string, path: string, body?: unknown) {
+  const r = await fetch(path, { method, headers: body ? { "content-type": "application/json" } : undefined, body: body ? JSON.stringify(body) : undefined })
+  const j = await r.json().catch(() => ({}))
+  if (!r.ok) throw new Error(j.error || `Request failed (${r.status})`)
+  return j
+}
+export const addOrg = (o: Record<string, unknown>) => send("POST", "/api/atlas", { type: "org", ...o }) as Promise<Org>
+export const addLink = (l: Record<string, unknown>) => send("POST", "/api/atlas", { type: "link", ...l }) as Promise<Link>
+export const delOrg = (id: string) => send("DELETE", `/api/atlas?type=org&id=${encodeURIComponent(id)}`)
+export const delLink = (id: string) => send("DELETE", `/api/atlas?type=link&id=${encodeURIComponent(id)}`)
+
+/** Graph helpers shared by the map, the network and the drawer. */
+export function index(a: Atlas) {
+  const org = Object.fromEntries(a.orgs.map((o) => [o.id, o])) as Record<string, Org>
+  const links = a.links.filter((l) => org[l.source] && org[l.target])
+  const byOrg: Record<string, Link[]> = {}
+  for (const l of links) {
+    ;(byOrg[l.source] ??= []).push(l)
+    ;(byOrg[l.target] ??= []).push(l)
+  }
+  const deg = (id: string) => byOrg[id]?.length ?? 0
+  return { org, links, byOrg, deg }
+}
+export type Index = ReturnType<typeof index>
+
+/** Shortest chain of connections from one org to another (undirected), as a list of links. */
+export function chain(ix: Index, from: string, to: string, skip: (l: Link) => boolean = () => false): Link[] | null {
+  if (from === to) return []
+  const prev: Record<string, Link> = {}
+  const seen = new Set([from])
+  const q = [from]
+  while (q.length) {
+    const cur = q.shift()!
+    for (const l of ix.byOrg[cur] ?? []) {
+      if (skip(l)) continue
+      const nxt = l.source === cur ? l.target : l.source
+      if (seen.has(nxt)) continue
+      seen.add(nxt)
+      prev[nxt] = l
+      if (nxt === to) {
+        const out: Link[] = []
+        let n = to
+        while (n !== from) {
+          const e = prev[n]
+          out.unshift(e)
+          n = e.source === n ? e.target : e.source
+        }
+        return out
+      }
+      q.push(nxt)
+    }
+  }
+  return null
+}
+
+/** Which orgs a perspective lights up: its own role plus everyone one connection away. */
+export function lens(ix: Index, p: Perspective | null) {
+  if (!p) return null
+  const core = new Set(Object.values(ix.org).filter((o) => p.roles.includes(o.role)).map((o) => o.id))
+  const near = new Set<string>()
+  for (const id of core) for (const l of ix.byOrg[id] ?? []) near.add(l.source === id ? l.target : l.source)
+  return { core, near }
+}

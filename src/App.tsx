@@ -1,0 +1,115 @@
+import { useCallback, useEffect, useMemo, useState } from "react"
+import { Moon, Sun } from "lucide-react"
+import { Segmented } from "@/components/Segmented"
+import { PerspectiveBar } from "@/components/Shared"
+import { MapPage } from "@/components/MapPage"
+import { Network } from "@/components/Network"
+import { Problems } from "@/components/Problems"
+import { Directory } from "@/components/Directory"
+import { Thesis } from "@/components/Thesis"
+import { SEED, index, lens, loadAtlas, type Atlas } from "@/lib/atlas"
+
+type Tab = "thesis" | "map" | "network" | "problems" | "directory"
+const TABS: { v: Tab; label: string }[] = [
+  { v: "thesis", label: "Thesis" },
+  { v: "map", label: "System map" },
+  { v: "network", label: "Network" },
+  { v: "problems", label: "Problems" },
+  { v: "directory", label: "Directory" },
+]
+
+function readHash(): { tab: Tab; sub: string | null } {
+  const [t, sub] = window.location.hash.replace(/^#\/?/, "").split("/")
+  const tab = TABS.some((x) => x.v === t) ? (t as Tab) : "thesis"
+  return { tab, sub: sub ? decodeURIComponent(sub) : null }
+}
+
+export default function App() {
+  const [route, setRoute] = useState(readHash)
+  const [atlas, setAtlas] = useState<Atlas>(SEED)
+  const [live, setLive] = useState(false)
+  const [dark, setDark] = useState(() => sessionStorage.getItem("atlas-theme") !== "light")
+  const [persp, setPersp] = useState(() => sessionStorage.getItem("atlas-persp") || "all")
+  const [sel, setSel] = useState<string | null>(null)
+  const [mapKey, setMapKey] = useState(0)
+
+  useEffect(() => {
+    loadAtlas().then(({ data, live }) => {
+      setAtlas(data)
+      setLive(live)
+      setMapKey((k) => k + 1)
+    })
+  }, [])
+  useEffect(() => {
+    const on = () => {
+      setRoute((prev) => {
+        const next = readHash()
+        if (next.tab !== prev.tab) setSel(null)
+        return next
+      })
+    }
+    window.addEventListener("hashchange", on)
+    return () => window.removeEventListener("hashchange", on)
+  }, [])
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", dark)
+    sessionStorage.setItem("atlas-theme", dark ? "dark" : "light")
+  }, [dark])
+  useEffect(() => void sessionStorage.setItem("atlas-persp", persp), [persp])
+
+  const go = useCallback((h: string) => {
+    window.location.hash = h
+  }, [])
+  const ix = useMemo(() => index(atlas), [atlas])
+  const p = atlas.perspectives.find((x) => x.id === persp) ?? null
+  const focus = useMemo(() => lens(ix, p), [ix, p])
+  const change = useCallback((fn: (a: Atlas) => Atlas) => {
+    setAtlas(fn)
+    setMapKey((k) => k + 1)
+  }, [])
+
+  const { tab, sub } = route
+  const withLens = tab === "map" || tab === "network" || tab === "problems"
+
+  return (
+    <div className="h-dvh flex flex-col bg-background text-foreground">
+      <header className="flex-none border-b border-border bg-background">
+        <div className="flex items-center gap-4 md:gap-8 px-4 md:px-6 h-14">
+          <a href="#thesis" className="flex items-center gap-2.5 flex-none" aria-label="Maritime Robotics Atlas, home">
+            <svg viewBox="0 0 64 64" className="size-6" aria-hidden>
+              <circle cx="20" cy="22" r="6" fill="currentColor" />
+              <circle cx="44" cy="20" r="6" fill="var(--clay)" />
+              <circle cx="32" cy="44" r="6" fill="currentColor" />
+              <path d="M20 22L44 20L32 44Z" fill="none" stroke="var(--clay)" strokeWidth="3" />
+            </svg>
+            <span className="font-semibold tracking-[-0.02em] text-[16px] leading-none whitespace-nowrap">
+              Maritime Robotics <span className="text-clay">Atlas</span>
+            </span>
+          </a>
+          <nav aria-label="Sections" className="hidden md:block flex-1 min-w-0 overflow-x-auto self-end">
+            <Segmented id="nav" label="Sections" value={tab} onChange={(v) => go(v)} options={TABS} className="border-b-0" />
+          </nav>
+          <div className="ml-auto flex items-center gap-3">
+            <span className="hidden lg:inline mono-xs text-text-3" title={live ? "Reading the shared database" : "Showing the bundled copy"}>
+              <span className={live ? "text-clay" : "text-watch"}>●</span> {live ? "Live data" : "Offline copy"}
+            </span>
+            <button type="button" onClick={() => setDark(!dark)} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} className="press grid place-items-center size-10 text-text-2 hover:text-foreground">
+              {dark ? <Sun className="size-5" /> : <Moon className="size-5" />}
+            </button>
+          </div>
+        </div>
+        <nav aria-label="Sections" className="md:hidden overflow-x-auto px-2 [scrollbar-width:none]">
+          <Segmented id="navm" label="Sections" value={tab} onChange={(v) => go(v)} options={TABS} className="border-b-0" />
+        </nav>
+      </header>
+      {withLens && <PerspectiveBar atlas={atlas} value={persp} onChange={setPersp} />}
+      <main className="flex-1 min-h-0 flex flex-col">
+        {tab === "thesis" && <Thesis go={go} />}
+        {tab === "map" && <MapPage key={mapKey} atlas={atlas} ix={ix} dark={dark} persp={p} focus={focus} sel={sel} setSel={setSel} />}
+        {tab === "network" && <Network atlas={atlas} ix={ix} persp={p} focus={focus} sel={sel} setSel={setSel} />}
+        {tab === "problems" && <Problems atlas={atlas} ix={ix} persp={p} focusId={sub} sel={sel} setSel={setSel} />}
+        {tab === "directory" && <Directory atlas={atlas} ix={ix} live={live} sel={sel} setSel={setSel} onChange={change} />}
+      </main>
+    </div>
+  )
+}

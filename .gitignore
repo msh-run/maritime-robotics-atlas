@@ -1,0 +1,8 @@
+node_modules
+dist
+dist-preview
+.vercel
+.env*
+.claude/settings.local.json
+*.log
+!.env.example

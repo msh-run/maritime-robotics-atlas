@@ -1,0 +1,37 @@
+# Maritime Robotics Atlas
+
+A systems view of robotics in North American maritime production: who builds ships (crewed and uncrewed), which robotics and automation companies sell into shipyards, who supplies and trains, who funds it, and how the Navy and Canadian government programs tie it together.
+
+## What's inside
+
+- **Thesis**: a 12-slide, vendor-neutral deck on how a robotics company enters and scales in maritime production.
+- **System map**: 61 organizations on a map, with connections drawn as arcs colored by mechanism: money, contracts, work and oversight. Selecting an org shows its sourced connections and its shortest path to the Navy.
+- **Network**: a force graph with a Flow layout (capital → robotics → suppliers → shipyards → government) and a Web layout.
+- **Problems**: 10 sourced problems. Each one lists who owns it, who feels it, who is working on it and who pays for fixes, plus the money flowing into the fix.
+- **Directory**: org and connection tables with add and delete. A new org needs a source URL.
+- **View as**: six perspectives (Navy buyer, prime shipyard, uncrewed builder, robotics company, supplier or integrator, investor). Picking one highlights that role and its neighbors and reorders the problems.
+
+## Stack
+
+- Vite, React and Tailwind; MapLibre on OpenFreeMap; D3
+- Vercel Functions (`api/atlas.js`) on Supabase Postgres through the restricted `atlas_app` role
+- `middleware.js`: a passcode gate on the whole site (`SITE_PASSCODE`)
+
+## Data
+
+- `scripts/seed.py` is the source of truth for the seed. Running it writes `src/data/seed.json`, the offline fallback, and `supabase/seed.sql`.
+- `supabase/001_schema.sql` holds the schema. RLS is on for every table.
+- Every org and connection carries a public source URL. Connections are labeled `reported`, `announced` or `assessment`. Assessment items are analysis, not reported fact.
+
+## Local development
+
+```
+cp .env.example .env.local   # DATABASE_URL=postgresql://atlas_app....
+npm install
+node --env-file=.env.local scripts/dev-api.mjs   # API on :3001
+npm run dev                                       # Vite proxies /api to :3001
+```
+
+## Deploy
+
+Vercel project `maritime-robotics-atlas`. Env vars: `DATABASE_URL`, `SITE_PASSCODE`.
