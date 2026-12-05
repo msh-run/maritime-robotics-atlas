@@ -34,4 +34,4 @@ npm run dev                                       # Vite proxies /api to :3001
 
 ## Deploy
 
-Vercel project `maritime-robotics-atlas`. Env vars: `DATABASE_URL`, `SITE_PASSCODE`.
+Vercel project `maritime-robotics-atlas`. Pushes to `main` deploy to production automatically; other branches get preview deployments. Env vars: `DATABASE_URL`, `SITE_PASSCODE`.
