@@ -3882,5 +3882,1127 @@
    "page_url": "https://www.wellington.com",
    "sort": 87
   }
+ ],
+ "publications": [
+  {
+   "id": "eo14269",
+   "title": "Executive Order 14269: Restoring America's Maritime Dominance",
+   "issuer": "The White House",
+   "type": "executive",
+   "date": "2025-04-09",
+   "jurisdiction": "US",
+   "status": "In effect",
+   "objectives": [
+    "demand",
+    "capacity",
+    "workforce"
+   ],
+   "problems": [
+    "capital",
+    "workforce",
+    "infra"
+   ],
+   "tldr": "Makes rebuilding U.S. shipbuilding and the maritime workforce national policy and orders a Maritime Action Plan, a maritime security trust fund proposal, and a review of financing tools.",
+   "why": "The anchor document most federal maritime industrial-base actions now point back to.",
+   "url": "https://www.whitehouse.gov/presidential-actions/2025/04/restoring-americas-maritime-dominance/",
+   "sort": 0
+  },
+  {
+   "id": "map2026",
+   "title": "America's Maritime Action Plan",
+   "issuer": "The White House",
+   "type": "executive",
+   "date": "2026-02",
+   "jurisdiction": "US",
+   "status": "Published",
+   "objectives": [
+    "capacity",
+    "workforce",
+    "uncrewed",
+    "demand"
+   ],
+   "problems": [
+    "infra",
+    "workforce",
+    "supplier",
+    "usv_scale"
+   ],
+   "tldr": "Recommends modernizing and expanding shipyards, steadier long-term demand signals, stronger domestic suppliers, expanded shipbuilding and mariner training, and robotic and autonomous vessel testing areas with updated rules for uncrewed operations.",
+   "why": "The most direct federal signal that autonomy test ranges, modular construction and supplier development are policy priorities.",
+   "url": "https://www.whitehouse.gov/wp-content/uploads/2026/02/Restoring-Americas-Maritime-Dominance.pdf",
+   "sort": 1
+  },
+  {
+   "id": "npm_navy",
+   "title": "Presidential Memorandum: Rebuilding the U.S. Navy and America's Shipbuilding Industrial Base",
+   "issuer": "The White House",
+   "type": "executive",
+   "date": "2026-08-13",
+   "jurisdiction": "US",
+   "status": "In effect",
+   "objectives": [
+    "capacity",
+    "demand",
+    "sell"
+   ],
+   "problems": [
+    "infra",
+    "sub_rate",
+    "capital"
+   ],
+   "tldr": "Directs competitive shipbuilding plans that may use a \"Finland model\" for up to three ship classes, a fifth public Navy yard, a submarine component repair center, and a review of NAVSEA, with 60- to 120-day deadlines.",
+   "why": "Signals new yard capacity, foreign-partner investment in U.S. yards and NAVSEA reorganization; watch the follow-on plans.",
+   "url": "https://www.whitehouse.gov/presidential-actions/2026/08/rebuilding-the-united-states-navy-and-americas-shipbuilding-industrial-base/",
+   "sort": 2
+  },
+  {
+   "id": "eo14265",
+   "title": "Executive Order 14265: Modernizing Defense Acquisitions and Spurring Innovation in the Defense Industrial Base",
+   "issuer": "The White House",
+   "type": "executive",
+   "date": "2025-04-09",
+   "jurisdiction": "US",
+   "status": "In effect",
+   "objectives": [
+    "sell"
+   ],
+   "problems": [],
+   "tldr": "Directs DoD to prefer commercial solutions, other transactions, rapid capabilities and the software pathway, and to review major programs that are far behind schedule.",
+   "why": "The legal basis for faster, commercial-first buying that new entrants rely on.",
+   "url": "https://www.whitehouse.gov/presidential-actions/2025/04/modernizing-defense-acquisitions-and-spurring-innovation-in-the-defense-industrial-base/",
+   "sort": 3
+  },
+  {
+   "id": "eo14275",
+   "title": "Executive Order 14275: Restoring Common Sense to Federal Procurement",
+   "issuer": "The White House",
+   "type": "executive",
+   "date": "2025-04-15",
+   "jurisdiction": "US",
+   "status": "In effect",
+   "objectives": [
+    "sell"
+   ],
+   "problems": [],
+   "tldr": "Orders the Federal Acquisition Regulation rewritten to keep only what statute requires or what is essential, launching the Revolutionary FAR Overhaul.",
+   "why": "Changes the clauses in every federal contract; small vendors gain the most from simpler rules.",
+   "url": "https://www.whitehouse.gov/presidential-actions/2025/04/restoring-common-sense-to-federal-procurement",
+   "sort": 4
+  },
+  {
+   "id": "ai_plan",
+   "title": "America's AI Action Plan",
+   "issuer": "The White House",
+   "type": "executive",
+   "date": "2025-07",
+   "jurisdiction": "US",
+   "status": "Published",
+   "objectives": [
+    "fund",
+    "workforce"
+   ],
+   "problems": [
+    "workforce",
+    "weld"
+   ],
+   "tldr": "Federal AI agenda that includes supporting next-generation manufacturing and training workers for AI-era skilled trades.",
+   "why": "Useful framing for robotics and physical-AI companies pitching production automation to government.",
+   "url": "https://www.whitehouse.gov/wp-content/uploads/2025/07/Americas-AI-Action-Plan.pdf",
+   "sort": 5
+  },
+  {
+   "id": "ndaa26",
+   "title": "National Defense Authorization Act for Fiscal Year 2026 (P.L. 119-60)",
+   "issuer": "U.S. Congress",
+   "type": "law",
+   "date": "2025-12-18",
+   "jurisdiction": "US",
+   "status": "Enacted",
+   "objectives": [
+    "demand",
+    "uncrewed",
+    "sell",
+    "qualify"
+   ],
+   "problems": [
+    "usv_scale",
+    "sub_rate"
+   ],
+   "tldr": "Authorizes submarine and amphibious programs, a block buy of Medium Landing Ships with a vessel construction manager, new certification and endurance requirements for unmanned surface and undersea vessels, and direction to qualify advanced technologies and processes.",
+   "why": "Sets the rules uncrewed builders must meet before delivery and tells the Navy to qualify new manufacturing processes.",
+   "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ60/html/PLAW-119publ60.htm",
+   "sort": 6
+  },
+  {
+   "id": "obbba",
+   "title": "One Big Beautiful Bill Act (P.L. 119-21), shipbuilding title",
+   "issuer": "U.S. Congress",
+   "type": "law",
+   "date": "2025-07-04",
+   "jurisdiction": "US",
+   "status": "Enacted",
+   "objectives": [
+    "demand",
+    "capacity",
+    "fund"
+   ],
+   "problems": [
+    "capital",
+    "supplier",
+    "sub_rate"
+   ],
+   "tldr": "Reconciliation act that funds most of the Navy's FY2026 new ship procurements plus shipbuilding industrial-base, workforce and production-technology investments.",
+   "why": "The money behind much of the current shipbuilding and supplier spending; trace awards back to it.",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/1",
+   "sort": 7
+  },
+  {
+   "id": "ships_act",
+   "title": "SHIPS for America Act of 2025 (S.1541 / H.R.3151)",
+   "issuer": "U.S. Congress",
+   "type": "law",
+   "date": "2025-04-30",
+   "jurisdiction": "US",
+   "status": "Proposed",
+   "objectives": [
+    "capacity",
+    "workforce",
+    "fund"
+   ],
+   "problems": [
+    "capital",
+    "workforce"
+   ],
+   "tldr": "Bipartisan bill to grow the U.S.-flag commercial fleet and shipbuilding base through a maritime security trust fund, financing and workforce programs.",
+   "why": "Pending; if passed it would create new commercial demand and financing for yards.",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1541/text",
+   "sort": 8
+  },
+  {
+   "id": "usc8679",
+   "title": "10 U.S.C. 8679: Construction of vessels in foreign shipyards (prohibition)",
+   "issuer": "U.S. Code",
+   "type": "law",
+   "date": "current",
+   "jurisdiction": "US",
+   "status": "In effect",
+   "objectives": [
+    "capacity",
+    "sell"
+   ],
+   "problems": [
+    "infra"
+   ],
+   "tldr": "Bars construction of Navy vessels, or major hull and superstructure components, in foreign shipyards unless the President waives it for national security.",
+   "why": "Why foreign-partner models require U.S. yards, and what any \"Finland model\" plan must work around.",
+   "url": "https://uscode.house.gov/us/usc/t10/s8679/",
+   "sort": 9
+  },
+  {
+   "id": "jones",
+   "title": "46 U.S.C. 55102: Coastwise trade (Jones Act)",
+   "issuer": "U.S. Code",
+   "type": "law",
+   "date": "current",
+   "jurisdiction": "US",
+   "status": "In effect",
+   "objectives": [
+    "demand",
+    "capacity"
+   ],
+   "problems": [
+    "capital"
+   ],
+   "tldr": "Requires cargo moved between U.S. points to travel on U.S.-built, U.S.-owned and U.S.-crewed vessels.",
+   "why": "The main source of domestic commercial shipbuilding demand.",
+   "url": "https://uscode.house.gov/us/usc/t46/s55102/",
+   "sort": 10
+  },
+  {
+   "id": "dodd300009",
+   "title": "DoD Directive 3000.09: Autonomy in Weapon Systems",
+   "issuer": "Office of the Under Secretary for Policy",
+   "type": "directive",
+   "date": "2023-01-25",
+   "jurisdiction": "US",
+   "status": "In effect",
+   "objectives": [
+    "uncrewed",
+    "qualify"
+   ],
+   "problems": [
+    "usv_scale"
+   ],
+   "tldr": "Sets review, testing and human-judgment requirements for autonomous and semi-autonomous weapon systems.",
+   "why": "Armed uncrewed vessels must clear these reviews; unarmed ISR and logistics vessels generally do not.",
+   "url": "https://media.defense.gov/2023/Jan/25/2003149928/-1/-1/0/DODDIRECTIVE-3000.09-AUTONOMY-IN-WEAPON-SYSTEMS.PDF",
+   "sort": 11
+  },
+  {
+   "id": "swp_memo",
+   "title": "Directing Modern Software Acquisition to Maximize Lethality",
+   "issuer": "Secretary of Defense",
+   "type": "directive",
+   "date": "2025-03",
+   "jurisdiction": "US",
+   "status": "In effect",
+   "objectives": [
+    "sell"
+   ],
+   "problems": [
+    "visibility"
+   ],
+   "tldr": "Makes the Software Acquisition Pathway the default for software, with commercial solutions openings and other transactions as preferred tools.",
+   "why": "Shortens the path for autonomy, inspection-data and production software vendors.",
+   "url": "https://www.war.gov/News/News-Stories/Article/Article/4114775/modern-software-acquisition-to-speed-delivery-boost-warfighter-lethality/",
+   "sort": 12
+  },
+  {
+   "id": "was_memo",
+   "title": "Transforming the Defense Acquisition System into the Warfighting Acquisition System",
+   "issuer": "Secretary of War",
+   "type": "directive",
+   "date": "2025-11-07",
+   "jurisdiction": "US",
+   "status": "In effect",
+   "objectives": [
+    "sell",
+    "capacity"
+   ],
+   "problems": [
+    "supplier",
+    "sub_rate"
+   ],
+   "tldr": "Replaces program-by-program management with portfolio acquisition executives and sets up a Wartime Production Unit to clear production bottlenecks, including in the submarine industrial base.",
+   "why": "Changes who buys: pitch portfolio executives with output-based offers.",
+   "url": "https://media.defense.gov/2025/Nov/10/2003819439/-1/-1/1/TRANSFORMING-THE-DEFENSE-ACQUISITION-SYSTEM-INTO-THE-WARFIGHTING-ACQUISITION-SYSTEM-TO-ACCELERATE-FIELDING-OF-URGENTLY-NEEDED-CAPABILITIES-TO-OUR-WARRIORS.PDF",
+   "sort": 13
+  },
+  {
+   "id": "one_base",
+   "title": "Fostering One Strong Industrial Base",
+   "issuer": "Deputy Secretary of War",
+   "type": "directive",
+   "date": "2026-09-14",
+   "jurisdiction": "US",
+   "status": "In effect",
+   "objectives": [
+    "sell",
+    "capacity"
+   ],
+   "problems": [
+    "supplier"
+   ],
+   "tldr": "Cuts government-unique accounting and audit burdens, relies on companies' own systems, and asks for visibility through primes down to suppliers.",
+   "why": "Lowers the cost of becoming a defense supplier, especially for commercial manufacturers.",
+   "url": "https://www.war.gov/News/Releases/Release/Article/4601142/deputy-secretary-of-war-directs-actions-to-foster-one-strong-industrial-base/",
+   "sort": 14
+  },
+  {
+   "id": "dodi5000",
+   "title": "DoD Instruction 5000.02: Operation of the Adaptive Acquisition Framework",
+   "issuer": "Under Secretary for Acquisition and Sustainment",
+   "type": "directive",
+   "date": "2020-01-23",
+   "jurisdiction": "US",
+   "status": "In effect",
+   "objectives": [
+    "sell"
+   ],
+   "problems": [],
+   "tldr": "Defines the acquisition pathways (urgent, middle tier, major capability, software, services) and how programs move through them.",
+   "why": "The map for which pathway a robotics or vessel program will travel.",
+   "url": "https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodi/500002p.PDF",
+   "sort": 15
+  },
+  {
+   "id": "far_rfo",
+   "title": "Revolutionary FAR Overhaul",
+   "issuer": "Acquisition.gov (FAR Council)",
+   "type": "directive",
+   "date": "2025",
+   "jurisdiction": "US",
+   "status": "In progress",
+   "objectives": [
+    "sell"
+   ],
+   "problems": [],
+   "tldr": "Part-by-part rewrite of the Federal Acquisition Regulation with model deviation text agencies can adopt now.",
+   "why": "Check here before quoting old FAR clauses in a proposal.",
+   "url": "https://www.acquisition.gov/far-overhaul",
+   "sort": 16
+  },
+  {
+   "id": "uscg_wi",
+   "title": "CG-5P Work Instruction 5P-WI-002(1): Oversight of Unmanned, Autonomous and Remote-Control Operations",
+   "issuer": "U.S. Coast Guard",
+   "type": "directive",
+   "date": "2026-06-05",
+   "jurisdiction": "US",
+   "status": "In effect",
+   "objectives": [
+    "uncrewed",
+    "qualify"
+   ],
+   "problems": [
+    "usv_scale"
+   ],
+   "tldr": "Tells Captains of the Port and marine inspectors how to evaluate and approve tests and operations of unmanned, autonomous and remote-control vessels.",
+   "why": "The practical path to test an uncrewed vessel in U.S. waters.",
+   "url": "https://www.news.uscg.mil/maritime-commons/Article/4509546/coast-guard-assistant-commandant-for-prevention-policy-cg-5p-publishes-guidance/",
+   "sort": 17
+  },
+  {
+   "id": "ca_itb",
+   "title": "Industrial and Technological Benefits (ITB) Policy",
+   "issuer": "Innovation, Science and Economic Development Canada",
+   "type": "directive",
+   "date": "current",
+   "jurisdiction": "CA",
+   "status": "In effect",
+   "objectives": [
+    "canada",
+    "sell"
+   ],
+   "problems": [
+    "supplier"
+   ],
+   "tldr": "Requires winners of major Canadian defence and Coast Guard contracts to place equivalent work in Canada, with a share for small and medium businesses and credit multipliers for training.",
+   "why": "Primes need Canadian suppliers to meet ITB obligations, which opens doors for Canadian robotics and suppliers.",
+   "url": "https://ised-isde.canada.ca/site/ised/en/procurement-services/defence-and-marine-procurement/industrial-and-technological-benefits-itb/industrial-and-technological-benefits-policy",
+   "sort": 18
+  },
+  {
+   "id": "navy_plan26",
+   "title": "Navy Shipbuilding Plan (May 2026)",
+   "issuer": "Department of the Navy",
+   "type": "strategy",
+   "date": "2026-05",
+   "jurisdiction": "US",
+   "status": "Published",
+   "objectives": [
+    "demand",
+    "capacity",
+    "uncrewed",
+    "workforce"
+   ],
+   "problems": [
+    "sub_rate",
+    "supplier",
+    "visibility",
+    "usv_scale"
+   ],
+   "tldr": "30-year plan with modular digital designs, distributed construction, portfolio acquisition executives, ShipOS production management, supplier expansion, and a goal of one Columbia and two Virginia-class boats a year by FY31.",
+   "why": "The demand signal and the Navy's own description of how it wants production modernized.",
+   "url": "https://media.defense.gov/2026/May/11/2003928909/-1/-1/1/NAVY%20SHIPBUILDING%20PLAN%20MAY%202026.PDF",
+   "sort": 19
+  },
+  {
+   "id": "unmanned_cf",
+   "title": "Department of the Navy Unmanned Campaign Framework",
+   "issuer": "Department of the Navy",
+   "type": "strategy",
+   "date": "2021-03-16",
+   "jurisdiction": "US",
+   "status": "Published",
+   "objectives": [
+    "uncrewed",
+    "demand"
+   ],
+   "problems": [
+    "usv_scale"
+   ],
+   "tldr": "Navy and Marine Corps plan for developing and integrating unmanned systems across the fleet.",
+   "why": "Older but still the baseline for how the Navy frames uncrewed capability.",
+   "url": "https://www.navy.mil/Portals/1/Strategic/20210315%20Unmanned%20Campaign_Final_LowRes.pdf",
+   "sort": 20
+  },
+  {
+   "id": "acq_strategy",
+   "title": "Acquisition Transformation Strategy: Rebuilding the Arsenal of Freedom",
+   "issuer": "Under Secretary of War for Acquisition and Sustainment",
+   "type": "strategy",
+   "date": "2025-11-10",
+   "jurisdiction": "US",
+   "status": "Published",
+   "objectives": [
+    "sell",
+    "capacity",
+    "workforce"
+   ],
+   "problems": [
+    "supplier",
+    "sub_rate"
+   ],
+   "tldr": "Implements EO 14265: portfolio acquisition executives, a Wartime Production Unit, supply-chain mapping and workforce talent exchanges, with operating teams already placed in the submarine industrial base.",
+   "why": "Explains the new buying structure in plain terms.",
+   "url": "https://media.defense.gov/2025/Nov/10/2003819441/-1/-1/1/ACQUISITION-TRANSFORMATION-STRATEGY.PDF",
+   "sort": 21
+  },
+  {
+   "id": "nds26",
+   "title": "2026 National Defense Strategy",
+   "issuer": "Department of War",
+   "type": "strategy",
+   "date": "2026-01-23",
+   "jurisdiction": "US",
+   "status": "Published",
+   "objectives": [
+    "demand"
+   ],
+   "problems": [],
+   "tldr": "Top-level defense priorities, including homeland and Western Hemisphere defense and deterring China.",
+   "why": "Frames which missions, and therefore which ships and systems, get funded.",
+   "url": "https://www.army.mil/e2/downloads/rv7/about/2026-NATIONAL-DEFENSE-STRATEGY.pdf",
+   "sort": 22
+  },
+  {
+   "id": "nss25",
+   "title": "National Security Strategy of the United States",
+   "issuer": "The White House",
+   "type": "strategy",
+   "date": "2025-12",
+   "jurisdiction": "US",
+   "status": "Published",
+   "objectives": [
+    "demand"
+   ],
+   "problems": [],
+   "tldr": "National security priorities that the defense strategy and budgets follow, including reindustrialization.",
+   "why": "Context for why the industrial base is a presidential priority.",
+   "url": "https://whitehouse.gov/wp-content/uploads/2025/12/2025-National-Security-Strategy.pdf",
+   "sort": 23
+  },
+  {
+   "id": "ndis_ip",
+   "title": "National Defense Industrial Strategy Implementation Plan",
+   "issuer": "Department of Defense",
+   "type": "strategy",
+   "date": "2024",
+   "jurisdiction": "US",
+   "status": "Published",
+   "objectives": [
+    "capacity",
+    "workforce"
+   ],
+   "problems": [
+    "supplier",
+    "workforce"
+   ],
+   "tldr": "Actions for resilient supply chains, workforce readiness, flexible acquisition and economic deterrence.",
+   "why": "The industrial-base priorities agencies report against.",
+   "url": "https://www.govinfo.gov/content/pkg/GOVPUB-D-PURL-gpo234260/pdf/GOVPUB-D-PURL-gpo234260.pdf",
+   "sort": 24
+  },
+  {
+   "id": "mib_yir",
+   "title": "Maritime Industrial Base Program: 2025 Year in Review",
+   "issuer": "Maritime Industrial Base Program (Navy)",
+   "type": "strategy",
+   "date": "2026-01-05",
+   "jurisdiction": "US",
+   "status": "Published",
+   "objectives": [
+    "fund",
+    "capacity",
+    "workforce"
+   ],
+   "problems": [
+    "supplier",
+    "workforce",
+    "quality"
+   ],
+   "tldr": "What the MIB program funded in 2025 across supplier capacity, advanced manufacturing, workforce and infrastructure, including cold-spray repair and additively manufactured submarine parts.",
+   "why": "Shows which kinds of projects the Navy's industrial-base office actually pays for.",
+   "url": "https://www.secnav.navy.mil/rda/sib/Documents/2025%20Year%20in%20Review%20Report.pdf",
+   "sort": 25
+  },
+  {
+   "id": "ca_dis",
+   "title": "Canada's Defence Industrial Strategy",
+   "issuer": "National Defence Canada",
+   "type": "strategy",
+   "date": "2026-02-17",
+   "jurisdiction": "CA",
+   "status": "Published",
+   "objectives": [
+    "canada",
+    "capacity",
+    "workforce"
+   ],
+   "problems": [
+    "supplier",
+    "workforce"
+   ],
+   "tldr": "Canada's first defence industrial strategy: shipbuilding named a sovereign capability, preference for Canadian firms, SME participation and a Defence Skills Agenda.",
+   "why": "The policy frame for selling robotics or supplier capacity into Canadian programs.",
+   "url": "https://www.canada.ca/en/department-national-defence/corporate/reports-publications/industrial-strategy/security-sovereignty-prosperity.html",
+   "sort": 26
+  },
+  {
+   "id": "ca_nss25",
+   "title": "National Shipbuilding Strategy: 2025 Year in Review",
+   "issuer": "Public Services and Procurement Canada",
+   "type": "strategy",
+   "date": "2026-07-09",
+   "jurisdiction": "CA",
+   "status": "Published",
+   "objectives": [
+    "canada",
+    "demand"
+   ],
+   "problems": [
+    "supplier"
+   ],
+   "tldr": "Progress on vessels built and delivered, the polar and multi-purpose icebreakers, and supplier and shipyard investments under Canada's NSS.",
+   "why": "The current status of each Canadian yard's work.",
+   "url": "https://www.canada.ca/en/public-services-procurement/services/acquisitions/defence-marine/national-shipbuilding-strategy/reports/2025-year-review.html",
+   "sort": 27
+  },
+  {
+   "id": "ca_cpsp",
+   "title": "Canadian Patrol Submarine Project",
+   "issuer": "Defence Investment Agency (Canada)",
+   "type": "strategy",
+   "date": "2026-07-06",
+   "jurisdiction": "CA",
+   "status": "Announced",
+   "objectives": [
+    "canada",
+    "demand",
+    "capacity"
+   ],
+   "problems": [
+    "sub_rate"
+   ],
+   "tldr": "Names TKMS preferred supplier for up to 12 submarines, with plans for Canadian support infrastructure, workforce, and Canadian firms in the supplier's global supply chain.",
+   "why": "A new submarine support base and supply chain in Canada over the next decade.",
+   "url": "https://www.canada.ca/en/defence-investment-agency/news/2026/07/government-of-canada-advances-canadian-patrol-submarine-project.html",
+   "sort": 28
+  },
+  {
+   "id": "mil1689",
+   "title": "MIL-STD-1689A: Fabrication, Welding, and Inspection of Ships Structure",
+   "issuer": "Naval Sea Systems Command",
+   "type": "standard",
+   "date": "1990",
+   "jurisdiction": "US",
+   "status": "In effect",
+   "objectives": [
+    "qualify"
+   ],
+   "problems": [
+    "weld",
+    "quality"
+   ],
+   "tldr": "Minimum requirements for building and inspecting the hulls of combatant surface ships.",
+   "why": "A robotic welding cell producing hull structure has to meet this.",
+   "url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=37098",
+   "sort": 29
+  },
+  {
+   "id": "t9074_271",
+   "title": "NAVSEA T9074-AS-GIB-010/271: Requirements for Nondestructive Testing Methods",
+   "issuer": "Naval Sea Systems Command",
+   "type": "standard",
+   "date": "current",
+   "jurisdiction": "US",
+   "status": "In effect",
+   "objectives": [
+    "qualify"
+   ],
+   "problems": [
+    "quality"
+   ],
+   "tldr": "How radiographic, magnetic particle, penetrant, ultrasonic, eddy current and visual testing must be performed on Navy work.",
+   "why": "The method rules a robotic inspection system has to satisfy or be approved against.",
+   "url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=35665",
+   "sort": 30
+  },
+  {
+   "id": "mil2035",
+   "title": "MIL-STD-2035: Nondestructive Testing Acceptance Criteria",
+   "issuer": "Naval Sea Systems Command",
+   "type": "standard",
+   "date": "current",
+   "jurisdiction": "US",
+   "status": "In effect",
+   "objectives": [
+    "qualify"
+   ],
+   "problems": [
+    "quality",
+    "weld"
+   ],
+   "tldr": "Accept or reject criteria for indications found by nondestructive testing.",
+   "why": "Defines when a robot-found flaw is a rework call.",
+   "url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=72749",
+   "sort": 31
+  },
+  {
+   "id": "s9074_278",
+   "title": "NAVSEA S9074-AR-GIB-010/278: Fabrication, Welding and Inspection of Machinery, Piping and Pressure Vessels",
+   "issuer": "Naval Sea Systems Command",
+   "type": "standard",
+   "date": "current",
+   "jurisdiction": "US",
+   "status": "In effect",
+   "objectives": [
+    "qualify"
+   ],
+   "problems": [
+    "weld",
+    "quality"
+   ],
+   "tldr": "Welding and inspection requirements for shipboard machinery, piping and pressure vessels.",
+   "why": "Applies to pipe-spool and component welding robots.",
+   "url": "https://shop.standards.ie/en-ie/standards/navsea-s9074-ar-gib-010-278-0-737852_saig_navsea_navsea_1792643/",
+   "sort": 32
+  },
+  {
+   "id": "nsi_009_12",
+   "title": "NAVSEA Standard Item 009-12 (FY26): Welding, Fabrication, and Inspection Requirements",
+   "issuer": "NAVSEA Ship Repair (SSRAC)",
+   "type": "standard",
+   "date": "2026",
+   "jurisdiction": "US",
+   "status": "In effect",
+   "objectives": [
+    "qualify",
+    "sell"
+   ],
+   "problems": [
+    "weld",
+    "quality"
+   ],
+   "tldr": "Contract standard item that ship-repair work packages cite for welding, fabrication and inspection.",
+   "why": "If you sell into surface-ship repair, your work is judged against this item.",
+   "url": "https://www.navsea.navy.mil/Portals/103/Documents/SSRAC/NSI/FY%2026/009-012_FY26_pkg.pdf",
+   "sort": 33
+  },
+  {
+   "id": "abs_auto",
+   "title": "ABS Guide for Autonomous and Remote-Control Functions",
+   "issuer": "American Bureau of Shipping",
+   "type": "standard",
+   "date": "2021-07",
+   "jurisdiction": "Intl",
+   "status": "In effect",
+   "objectives": [
+    "uncrewed",
+    "qualify"
+   ],
+   "problems": [
+    "usv_scale"
+   ],
+   "tldr": "Goal-based class framework for adding autonomous and remote-control functions to vessels and offshore units.",
+   "why": "The class route for commercial and dual-use uncrewed vessels.",
+   "url": "https://ww2.eagle.org/content/dam/eagle/publications/cutsheets/autonomous-remote-control-functions-guide-cutsheet.pdf",
+   "sort": 34
+  },
+  {
+   "id": "imo_mass",
+   "title": "IMO International Code of Safety for Maritime Autonomous Surface Ships (MASS Code)",
+   "issuer": "International Maritime Organization",
+   "type": "standard",
+   "date": "2026-05",
+   "jurisdiction": "Intl",
+   "status": "In effect",
+   "objectives": [
+    "uncrewed",
+    "qualify"
+   ],
+   "problems": [
+    "usv_scale"
+   ],
+   "tldr": "First global, non-mandatory code for autonomous and remotely operated cargo ships, in force from July 2026; a mandatory version is forecast for 2030.",
+   "why": "Sets the international baseline commercial uncrewed vessels will be judged against.",
+   "url": "https://www.news.uscg.mil/maritime-commons/Article/4565296/adoption-of-the-international-code-for-the-safety-of-maritime-autonomous-surfac/",
+   "sort": 35
+  },
+  {
+   "id": "gao_109068",
+   "title": "GAO-26-109068: Navy and Coast Guard Shipbuilding — A Disciplined, Strategy-Driven Approach Is Needed",
+   "issuer": "U.S. Government Accountability Office",
+   "type": "oversight",
+   "date": "2026-04",
+   "jurisdiction": "US",
+   "status": "Published",
+   "objectives": [
+    "demand",
+    "workforce",
+    "capacity"
+   ],
+   "problems": [
+    "workforce",
+    "sub_rate",
+    "supplier"
+   ],
+   "tldr": "Testimony on chronic delays across Navy and Coast Guard programs and the workforce and supplier limits behind them.",
+   "why": "The best single summary of why programs are late.",
+   "url": "https://www.gao.gov/assets/gao-26-109068.pdf",
+   "sort": 36
+  },
+  {
+   "id": "gao_106286",
+   "title": "GAO-25-106286: Navy Needs a Strategic Approach for Private Sector Industrial Base Investments",
+   "issuer": "U.S. Government Accountability Office",
+   "type": "oversight",
+   "date": "2025-02-27",
+   "jurisdiction": "US",
+   "status": "Published",
+   "objectives": [
+    "capacity",
+    "fund"
+   ],
+   "problems": [
+    "supplier",
+    "workforce",
+    "infra"
+   ],
+   "tldr": "Finds the Navy's industrial-base investments poorly coordinated and tracked, and recommends metrics and an overall strategy.",
+   "why": "Explains why funders now ask for measurable outcomes.",
+   "url": "https://www.gao.gov/products/gao-25-106286",
+   "sort": 37
+  },
+  {
+   "id": "gao_107830",
+   "title": "GAO-26-107830: Naval Shipyards — Complete Information Needed on the 50-Year Infrastructure Program",
+   "issuer": "U.S. Government Accountability Office",
+   "type": "oversight",
+   "date": "2026-09-25",
+   "jurisdiction": "US",
+   "status": "Published",
+   "objectives": [
+    "capacity"
+   ],
+   "problems": [
+    "infra"
+   ],
+   "tldr": "Reviews SIOP, the program to rebuild the four public shipyards, and recommends regular reviews of requirements, cost and readiness.",
+   "why": "Where public-yard construction and equipment demand is headed.",
+   "url": "https://www.gao.gov/products/gao-26-107830",
+   "sort": 38
+  },
+  {
+   "id": "gao_108762",
+   "title": "GAO-26-108762: Coast Guard Approaches to Autonomous Ship Regulation",
+   "issuer": "U.S. Government Accountability Office",
+   "type": "oversight",
+   "date": "2025-12-16",
+   "jurisdiction": "US",
+   "status": "Published",
+   "objectives": [
+    "uncrewed"
+   ],
+   "problems": [
+    "usv_scale"
+   ],
+   "tldr": "Testimony that existing law governs autonomous ships but minimum-crew statutes limit reduced crewing and may discourage autonomy.",
+   "why": "The legal friction for commercial uncrewed operations.",
+   "url": "https://www.gao.gov/products/gao-26-108762",
+   "sort": 39
+  },
+  {
+   "id": "gao_107732",
+   "title": "GAO-24-107732: Columbia Class Submarine — Overcoming Persistent Challenges",
+   "issuer": "U.S. Government Accountability Office",
+   "type": "oversight",
+   "date": "2024-09",
+   "jurisdiction": "US",
+   "status": "Published",
+   "objectives": [
+    "demand",
+    "capacity"
+   ],
+   "problems": [
+    "sub_rate",
+    "supplier",
+    "quality"
+   ],
+   "tldr": "Lead Columbia boat running late; GAO calls for better-informed supplier investments.",
+   "why": "Context for why submarine suppliers get industrial-base money.",
+   "url": "https://www.gao.gov/assets/gao-24-107732.pdf",
+   "sort": 40
+  },
+  {
+   "id": "crs_rl32665",
+   "title": "CRS RL32665: Navy Force Structure and Shipbuilding Plans",
+   "issuer": "Congressional Research Service",
+   "type": "oversight",
+   "date": "2026-01-20",
+   "jurisdiction": "US",
+   "status": "Published",
+   "objectives": [
+    "demand"
+   ],
+   "problems": [
+    "sub_rate"
+   ],
+   "tldr": "The standing reference on Navy fleet goals, shipbuilding plans, and what Congress funded each year.",
+   "why": "Start here to size the market by ship class.",
+   "url": "https://www.congress.gov/crs-product/RL32665",
+   "sort": 41
+  },
+  {
+   "id": "crs_r45757",
+   "title": "CRS R45757: Navy Large Unmanned Surface Vessels (MASC program)",
+   "issuer": "Congressional Research Service",
+   "type": "oversight",
+   "date": "2026-01-16",
+   "jurisdiction": "US",
+   "status": "Published",
+   "objectives": [
+    "uncrewed",
+    "demand"
+   ],
+   "problems": [
+    "usv_scale"
+   ],
+   "tldr": "Covers the Modular Attack Surface Craft program and FY2026 NDAA limits: purpose-built uncrewed design and 720 hours of continuous operation before delivery.",
+   "why": "The requirements medium and large USV builders are being held to.",
+   "url": "https://www.congress.gov/crs-product/R45757",
+   "sort": 42
+  },
+  {
+   "id": "crs_r44972",
+   "title": "CRS R44972: Navy Constellation (FFG-62) and FF(X) Frigate Programs",
+   "issuer": "Congressional Research Service",
+   "type": "oversight",
+   "date": "2026-01-20",
+   "jurisdiction": "US",
+   "status": "Published",
+   "objectives": [
+    "demand"
+   ],
+   "problems": [],
+   "tldr": "Navy plans to stop Constellation after two ships and start FF(X) based on the National Security Cutter, first ship to Ingalls.",
+   "why": "Shows which yards win and lose surface-combatant work.",
+   "url": "https://www.congress.gov/crs-product/R44972",
+   "sort": 43
+  },
+  {
+   "id": "cbo_fy27",
+   "title": "CBO: An Analysis of the Navy's Fiscal Year 2027 Shipbuilding Plan",
+   "issuer": "Congressional Budget Office",
+   "type": "oversight",
+   "date": "2026-11-19",
+   "jurisdiction": "US",
+   "status": "Published",
+   "objectives": [
+    "demand",
+    "capacity"
+   ],
+   "problems": [
+    "sub_rate",
+    "infra"
+   ],
+   "tldr": "Finds the 30-year plan needs far more tonnage than U.S. yards have produced, with a large rise in nuclear submarine output.",
+   "why": "Independent check on whether the demand in the Navy plan is buildable.",
+   "url": "https://www.cbo.gov/publication/62884",
+   "sort": 44
+  },
+  {
+   "id": "cbo_bb",
+   "title": "CBO: The Navy's New Battleship Program and the Shipbuilding Industrial Base",
+   "issuer": "Congressional Budget Office",
+   "type": "oversight",
+   "date": "2026-08-05",
+   "jurisdiction": "US",
+   "status": "Published",
+   "objectives": [
+    "demand",
+    "capacity"
+   ],
+   "problems": [
+    "infra"
+   ],
+   "tldr": "The 2027 plan would more than double the large-combatant tonnage yards must build by 2035.",
+   "why": "Signals where large-yard capacity will be strained.",
+   "url": "https://www.cbo.gov/publication/62550",
+   "sort": 45
+  },
+  {
+   "id": "nsrp_ra27",
+   "title": "NSRP Research Announcement and Panel Project Solicitations (RA27)",
+   "issuer": "National Shipbuilding Research Program",
+   "type": "guide",
+   "date": "2026-03",
+   "jurisdiction": "US",
+   "status": "Open",
+   "objectives": [
+    "fund",
+    "qualify"
+   ],
+   "problems": [
+    "weld",
+    "quality",
+    "adoption"
+   ],
+   "tldr": "Cost-shared shipbuilding R&D; every project needs a U.S. shipyard participant, ideas are accepted year-round, and cost share is waived for small businesses.",
+   "why": "The most direct way to get a robot tested inside a shipyard with shared cost.",
+   "url": "https://www.nsrp.org/wp-content/uploads/2026/03/PreSolicitation-Notice-RA-PP-27_FINAL.pdf",
+   "sort": 46
+  },
+  {
+   "id": "navy_sbir",
+   "title": "Navy SBIR/STTR Program",
+   "issuer": "Navy Office of Small Business Programs",
+   "type": "guide",
+   "date": "2026",
+   "jurisdiction": "US",
+   "status": "Open",
+   "objectives": [
+    "fund",
+    "sell"
+   ],
+   "problems": [],
+   "tldr": "Home for Navy SBIR, STTR and CSO releases; FY26 releases run through the year with pre-release windows to contact topic authors.",
+   "why": "Check every release for NAVSEA manufacturing and sustainment topics.",
+   "url": "https://www.navysbir.com/",
+   "sort": 47
+  },
+  {
+   "id": "navsea_sbir",
+   "title": "NAVSEA SBIR/STTR: Driving Maritime Innovation to Revitalize Shipbuilding",
+   "issuer": "Naval Sea Systems Command",
+   "type": "guide",
+   "date": "2025",
+   "jurisdiction": "US",
+   "status": "Published",
+   "objectives": [
+    "fund",
+    "sell"
+   ],
+   "problems": [
+    "supplier",
+    "weld"
+   ],
+   "tldr": "NAVSEA briefing on how its SBIR and STTR program targets shipbuilding and the industrial base.",
+   "why": "Explains what NAVSEA's SBIR office wants to see.",
+   "url": "https://www.navair.navy.mil/sites/g/files/jejdrs536/files/document/%5Bfilename%5D/2025%20SBIR%20Summer%20Exchange%20brief.pdf",
+   "sort": 48
+  },
+  {
+   "id": "mantech",
+   "title": "Navy ManTech Special BAA Opportunity Guide",
+   "issuer": "Office of Naval Research",
+   "type": "guide",
+   "date": "current",
+   "jurisdiction": "US",
+   "status": "Open",
+   "objectives": [
+    "fund",
+    "qualify"
+   ],
+   "problems": [
+    "weld",
+    "quality"
+   ],
+   "tldr": "How to propose manufacturing technology projects to Navy ManTech, which funds affordability and throughput improvements at yards.",
+   "why": "Pairs well with a shipyard sponsor.",
+   "url": "https://www.onr.navy.mil/media/document/navy-mantech-sbaa-opportunity-guide",
+   "sort": 49
+  },
+  {
+   "id": "osc_credit",
+   "title": "Office of Strategic Capital Credit Program",
+   "issuer": "Office of Strategic Capital (DoW)",
+   "type": "guide",
+   "date": "2024-09-27",
+   "jurisdiction": "US",
+   "status": "Closed",
+   "objectives": [
+    "fund",
+    "capacity"
+   ],
+   "problems": [
+    "capital"
+   ],
+   "tldr": "Direct loans and equipment financing for companies in covered technology categories; the 2024 notice's application window has closed.",
+   "why": "Watch for the next notice; useful for capital equipment like robotic cells.",
+   "url": "https://www.cto.mil/osc/credit-program/",
+   "sort": 50
+  },
+  {
+   "id": "marad_ssg",
+   "title": "MARAD Small Shipyard Grants",
+   "issuer": "Maritime Administration (DOT)",
+   "type": "guide",
+   "date": "2026",
+   "jurisdiction": "US",
+   "status": "Closed",
+   "objectives": [
+    "fund",
+    "capacity",
+    "workforce"
+   ],
+   "problems": [
+    "capital",
+    "workforce",
+    "infra"
+   ],
+   "tldr": "Grants for capital improvements and training at shipyards with fewer than 1,200 production employees; no funding open as of August 2026.",
+   "why": "Small yards can use these to buy automation equipment.",
+   "url": "https://www.maritime.dot.gov/grants-finances/small-shipyard-grants",
+   "sort": 51
+  },
+  {
+   "id": "marad_t11",
+   "title": "MARAD Federal Ship Financing Program (Title XI)",
+   "issuer": "Maritime Administration (DOT)",
+   "type": "guide",
+   "date": "current",
+   "jurisdiction": "US",
+   "status": "Open",
+   "objectives": [
+    "fund",
+    "capacity"
+   ],
+   "problems": [
+    "capital"
+   ],
+   "tldr": "Federal loan guarantees for U.S.-built vessels and shipyard modernization.",
+   "why": "Long-term debt for yard expansion and new commercial hulls.",
+   "url": "https://www.maritime.dot.gov/grants/title-xi/federal-ship-financing-program-title-xi",
+   "sort": 52
+  },
+  {
+   "id": "ot_guide",
+   "title": "DoD Other Transactions Guide",
+   "issuer": "Under Secretary for Acquisition and Sustainment",
+   "type": "guide",
+   "date": "2023-07",
+   "jurisdiction": "US",
+   "status": "In effect",
+   "objectives": [
+    "sell"
+   ],
+   "problems": [
+    "usv_scale"
+   ],
+   "tldr": "How prototype OTs work, including follow-on production without recompetition.",
+   "why": "The contract path most uncrewed and robotics startups use first.",
+   "url": "https://www.acq.osd.mil/asda/dpc/cp/policy/docs/guidebook/DoD%20OT%20Guide_July%202023.pdf",
+   "sort": 53
+  },
+  {
+   "id": "ca_ideas",
+   "title": "Innovation for Defence Excellence and Security (IDEaS)",
+   "issuer": "National Defence Canada",
+   "type": "guide",
+   "date": "current",
+   "jurisdiction": "CA",
+   "status": "Open",
+   "objectives": [
+    "canada",
+    "fund"
+   ],
+   "problems": [],
+   "tldr": "Canada's open defence innovation program, funding solutions from concept through prototype testing.",
+   "why": "The Canadian entry point for robotics and autonomy prototypes.",
+   "url": "https://www.canada.ca/en/department-national-defence/programs/grants-contributions/funding-programs/innovation-defence-excellence-and-security.html",
+   "sort": 54
+  }
  ]
 }

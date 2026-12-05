@@ -72,9 +72,27 @@ export interface Offering {
   for_whom: string | null
   source_url: string
   page_url: string | null
+  added_on_site?: boolean
+}
+export type PubType = "executive" | "law" | "directive" | "strategy" | "standard" | "oversight" | "guide"
+export interface Publication {
+  id: string
+  title: string
+  issuer: string
+  type: PubType
+  date: string
+  jurisdiction: "US" | "CA" | "Intl"
+  status: string
+  objectives: string[]
+  problems: string[]
+  tldr: string | null
+  why: string | null
+  url: string
+  added_on_site?: boolean
 }
 export interface Atlas {
   offerings: Offering[]
+  publications: Publication[]
   orgs: Org[]
   links: Link[]
   problems: Problem[]
@@ -110,10 +128,44 @@ export const OFFER_KINDS: { k: OfferingKind; label: string; blurb: string }[] = 
   { k: "training", label: "Workforce & training", blurb: "Pipelines that produce welders, fitters and technicians." },
   { k: "capital", label: "Capital", blurb: "Investors and lenders, and what they back." },
 ]
+export const OFFER_STATUSES = ["In service", "In production", "In development", "Pilot", "Announced", "Active", "In effect", "Under construction", "Open program"]
 export const OFFER_KIND: Record<OfferingKind, (typeof OFFER_KINDS)[number]> = Object.fromEntries(OFFER_KINDS.map((k) => [k.k, k])) as never
 /** good = available now, watch = coming, info = open to applicants */
 export const statusTone = (s: string) =>
   s === "Open program" ? "info" : ["Pilot", "In development", "Announced", "Under construction"].includes(s) ? "watch" : "good"
+
+/** Library buckets: what a document is. */
+export const PUB_TYPES: { k: PubType; label: string; blurb: string }[] = [
+  { k: "executive", label: "Executive actions", blurb: "Executive orders, presidential memoranda and White House plans." },
+  { k: "law", label: "Laws & bills", blurb: "Statutes, enacted authorization and funding acts, and pending bills." },
+  { k: "directive", label: "Directives & policy", blurb: "Department directives, memos, instructions and national policies." },
+  { k: "strategy", label: "Strategies & plans", blurb: "Shipbuilding plans, national strategies and program reports." },
+  { k: "standard", label: "Standards & specs", blurb: "Technical requirements a weld, inspection, robot or vessel must meet." },
+  { k: "oversight", label: "Oversight & analysis", blurb: "GAO, CRS and CBO reports and testimony." },
+  { k: "guide", label: "Funding & how-to", blurb: "Solicitations, grant and loan programs, and contracting guides." },
+]
+export const PUB_TYPE: Record<PubType, (typeof PUB_TYPES)[number]> = Object.fromEntries(PUB_TYPES.map((k) => [k.k, k])) as never
+/** Library buckets: what a stakeholder is trying to do. Perspectives match the atlas lenses. */
+export const OBJECTIVES: { k: string; label: string; q: string; persp: string[] }[] = [
+  { k: "demand", label: "Size the demand", q: "What will governments buy, how many, and when?", persp: ["buyer", "shipyard", "newbuilder", "investor"] },
+  { k: "sell", label: "Sell to government", q: "Which contract paths and buying rules apply to me?", persp: ["robotics", "newbuilder", "enabler"] },
+  { k: "fund", label: "Get funded", q: "Which grants, loans, SBIR topics or cost-shared R&D can pay for this?", persp: ["robotics", "enabler", "shipyard", "investor"] },
+  { k: "qualify", label: "Qualify a process", q: "What must a weld, inspection, robot or vessel meet to be accepted?", persp: ["robotics", "enabler", "shipyard", "newbuilder"] },
+  { k: "uncrewed", label: "Field uncrewed systems", q: "What rules govern autonomous and uncrewed vessels?", persp: ["newbuilder", "buyer", "investor", "robotics"] },
+  { k: "capacity", label: "Build capacity", q: "Where are yards, infrastructure and suppliers being expanded or reformed?", persp: ["shipyard", "buyer", "investor", "enabler"] },
+  { k: "workforce", label: "Grow the workforce", q: "What drives hiring, training and labor terms?", persp: ["shipyard", "enabler", "robotics"] },
+  { k: "canada", label: "Work in Canada", q: "How do Canada's shipbuilding and industrial policies work?", persp: ["buyer", "shipyard", "enabler", "robotics", "investor"] },
+]
+export const OBJECTIVE = Object.fromEntries(OBJECTIVES.map((o) => [o.k, o])) as Record<string, (typeof OBJECTIVES)[number]>
+export const PUB_STATUSES = ["In effect", "Enacted", "Proposed", "Published", "Announced", "Open", "Closed", "In progress"]
+export const pubTone = (s: string) => (s === "Open" ? "info" : ["Proposed", "Announced", "In progress"].includes(s) ? "watch" : s === "Closed" ? "muted" : "good")
+export const pubDate = (d: string) => {
+  if (d === "current") return "Current"
+  const [y, m, day] = d.split("-")
+  if (!m) return y
+  const mon = new Date(Number(y), Number(m) - 1, 1).toLocaleString("en-US", { month: "short" })
+  return day ? `${mon} ${Number(day)}, ${y}` : `${mon} ${y}`
+}
 
 /** Connection kinds, grouped into the four mechanisms a systems view needs. */
 export const KINDS: { k: Kind; label: string; group: Mech }[] = [
@@ -168,6 +220,7 @@ export async function loadAtlas(): Promise<{ data: Atlas; live: boolean }> {
     const data = (await r.json()) as Atlas
     if (!Array.isArray(data.orgs)) throw new Error("bad shape")
     if (!Array.isArray(data.offerings)) data.offerings = SEED.offerings.filter((o) => data.orgs.some((x) => x.id === o.org_id))
+    if (!Array.isArray(data.publications)) data.publications = SEED.publications
     return { data, live: true }
   } catch {
     return { data: SEED, live: false }
@@ -183,6 +236,10 @@ async function send(method: string, path: string, body?: unknown) {
 export const addOrg = (o: Record<string, unknown>) => send("POST", "/api/atlas", { type: "org", ...o }) as Promise<Org>
 export const addLink = (l: Record<string, unknown>) => send("POST", "/api/atlas", { type: "link", ...l }) as Promise<Link>
 export const delOrg = (id: string) => send("DELETE", `/api/atlas?type=org&id=${encodeURIComponent(id)}`)
+export const addOffering = (o: Record<string, unknown>) => send("POST", "/api/atlas", { ...o, type: "offering" }) as Promise<Offering>
+export const delOffering = (id: string) => send("DELETE", `/api/atlas?type=offering&id=${encodeURIComponent(id)}`)
+export const addPublication = (o: Record<string, unknown>) => send("POST", "/api/atlas", { ...o, type: "publication" }) as Promise<Publication>
+export const delPublication = (id: string) => send("DELETE", `/api/atlas?type=publication&id=${encodeURIComponent(id)}`)
 export const delLink = (id: string) => send("DELETE", `/api/atlas?type=link&id=${encodeURIComponent(id)}`)
 
 /** Graph helpers shared by the map, the network and the drawer. */

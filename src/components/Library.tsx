@@ -1,0 +1,438 @@
+import { useEffect, useMemo, useState } from "react"
+import { ArrowRight, Bookmark, BookmarkCheck, Check, Copy, LayoutGrid, List, Plus, Search, SlidersHorizontal, Trash2, X } from "lucide-react"
+import { cn } from "@/lib/utils"
+import { Ext } from "./Shared"
+import {
+  OBJECTIVES, OBJECTIVE, PUB_STATUSES, PUB_TYPES, PUB_TYPE, addPublication, delPublication, pubDate, pubTone,
+  type Atlas, type PubType, type Publication,
+} from "@/lib/atlas"
+
+const field = "w-full h-10 px-3 bg-background border border-border text-[16px] md:text-[13px] placeholder:text-text-3 focus:outline-none focus:border-clay"
+const chip = "press inline-flex items-center gap-2 h-8 px-2.5 border text-[13px] whitespace-nowrap"
+const JUR = [
+  { k: "US", label: "United States" },
+  { k: "CA", label: "Canada" },
+  { k: "Intl", label: "International" },
+] as const
+const LIST_KEY = "atlas-reading"
+
+const enc = (ids: string[]) => btoa(JSON.stringify({ v: 1, ids })).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")
+const dec = (s: string): string[] => {
+  try {
+    const j = JSON.parse(atob(s.replace(/-/g, "+").replace(/_/g, "/")))
+    return Array.isArray(j?.ids) ? j.ids.filter((x: unknown) => typeof x === "string").slice(0, 200) : []
+  } catch {
+    return []
+  }
+}
+const year = (d: string) => (/^\d{4}/.test(d) ? Number(d.slice(0, 4)) : null)
+const sortKey = (d: string) => (d === "current" ? "0000" : d)
+
+function StatusPill({ s }: { s: string }) {
+  const t = pubTone(s)
+  return (
+    <span className={cn("mono-xs px-1.5 py-0.5 whitespace-nowrap",
+      t === "watch" ? "bg-watch-bg text-watch" : t === "info" ? "bg-info-bg text-info" : t === "muted" ? "bg-soft text-text-3" : "bg-good-bg text-good")}>{s}</span>
+  )
+}
+
+/**
+ * Library: authoritative documents bucketed two ways, by what the document is (type)
+ * and by what the reader is trying to do (objective). Objectives map back to the atlas perspectives.
+ * Pattern inspired by operatic-ai/corl-explorer: task chips, TL;DRs, grid or stack view, and a shareable reading list.
+ */
+export function Library({ atlas, live, persp, setPersp, sub, onChange }: {
+  atlas: Atlas; live: boolean; persp: string; setPersp: (v: string) => void; sub: string | null
+  onChange: (fn: (a: Atlas) => Atlas) => void
+}) {
+  const docs = atlas.publications ?? []
+  const [obj, setObj] = useState<string | null>(null)
+  const [types, setTypes] = useState<Set<PubType>>(new Set())
+  const [jur, setJur] = useState<string | null>(null)
+  const [yr, setYr] = useState<number | null>(null)
+  const [q, setQ] = useState("")
+  const [sort, setSort] = useState<"new" | "old" | "title">("new")
+  const [view, setView] = useState<"grid" | "stack">(() => (localStorage.getItem("atlas-lib-view") === "stack" ? "stack" : "grid"))
+  const [mine, setMine] = useState<string[]>(() => {
+    try { return JSON.parse(localStorage.getItem(LIST_KEY) || "[]") } catch { return [] }
+  })
+  const [onlyList, setOnlyList] = useState(false)
+  const [showList, setShowList] = useState(false)
+  const [filtersOpen, setFiltersOpen] = useState(false)
+  const [form, setForm] = useState(false)
+  const [err, setErr] = useState<string | null>(null)
+  const shared = useMemo(() => (sub?.startsWith("list=") ? dec(sub.slice(5)) : null), [sub])
+
+  useEffect(() => void localStorage.setItem(LIST_KEY, JSON.stringify(mine)), [mine])
+  useEffect(() => void localStorage.setItem("atlas-lib-view", view), [view])
+
+  const p = atlas.perspectives.find((x) => x.id === persp) ?? null
+  const objs = p ? OBJECTIVES.filter((o) => o.persp.includes(p.id)) : OBJECTIVES
+  useEffect(() => { if (obj && !objs.some((o) => o.k === obj)) setObj(null) }, [persp]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const problem = useMemo(() => Object.fromEntries(atlas.problems.map((x) => [x.id, x])), [atlas.problems])
+  const inLens = useMemo(() => (p ? docs.filter((d) => d.objectives.some((o) => objs.some((x) => x.k === o))) : docs), [docs, p, objs])
+  const base = useMemo(() => {
+    if (shared) return docs.filter((d) => shared.includes(d.id))
+    if (onlyList) return docs.filter((d) => mine.includes(d.id))
+    return inLens
+  }, [shared, onlyList, docs, mine, inLens])
+
+  const match = (d: Publication, skip?: "type" | "obj" | "year") => {
+    if (skip !== "obj" && obj && !d.objectives.includes(obj)) return false
+    if (skip !== "type" && types.size && !types.has(d.type)) return false
+    if (jur && d.jurisdiction !== jur) return false
+    if (skip !== "year" && yr && year(d.date) !== yr) return false
+    const s = q.trim().toLowerCase()
+    if (s && !`${d.title} ${d.issuer} ${d.tldr ?? ""} ${d.why ?? ""}`.toLowerCase().includes(s)) return false
+    return true
+  }
+  const shown = useMemo(() => {
+    const out = base.filter((d) => match(d))
+    if (sort === "title") return out.sort((a, b) => a.title.localeCompare(b.title))
+    return out.sort((a, b) => (sort === "new" ? sortKey(b.date).localeCompare(sortKey(a.date)) : sortKey(a.date).localeCompare(sortKey(b.date))))
+  }, [base, obj, types, jur, yr, q, sort]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const years = useMemo(() => {
+    const n: Record<number, number> = {}
+    for (const d of base) if (match(d, "year")) { const y = year(d.date); if (y && y >= 2019) n[y] = (n[y] ?? 0) + 1 }
+    const ys = Object.keys(n).map(Number)
+    if (!ys.length) return []
+    const out = []
+    for (let y = Math.min(...ys); y <= Math.max(...ys); y++) out.push({ y, n: n[y] ?? 0 })
+    return out
+  }, [base, obj, types, jur, q]) // eslint-disable-line react-hooks/exhaustive-deps
+  const maxY = Math.max(1, ...years.map((x) => x.n))
+
+  const toggle = (id: string) => setMine((m) => (m.includes(id) ? m.filter((x) => x !== id) : [...m, id]))
+  const clear = () => (setObj(null), setTypes(new Set()), setJur(null), setYr(null), setQ(""))
+  const active = !!(obj || types.size || jur || yr || q)
+  const remove = async (d: Publication) => {
+    if (!confirm(`Remove "${d.title}" from the library?`)) return
+    try {
+      await delPublication(d.id)
+      onChange((a) => ({ ...a, publications: a.publications.filter((x) => x.id !== d.id) }))
+      setMine((m) => m.filter((x) => x !== d.id))
+    } catch (e) { setErr((e as Error).message) }
+  }
+
+  const filters = (
+    <div className="space-y-6">
+      <div>
+        <label className="mono-xs text-text-3" htmlFor="lib-persp">I am a</label>
+        <select id="lib-persp" value={persp} onChange={(e) => setPersp(e.target.value)} className={cn(field, "mt-1.5")}>
+          <option value="all">Any stakeholder</option>
+          {atlas.perspectives.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}
+        </select>
+      </div>
+      <div>
+        <div className="mono-xs text-text-3">I want to</div>
+        <div className="mt-1.5 flex flex-col" role="radiogroup" aria-label="Objective">
+          {objs.map((o) => {
+            const on = obj === o.k
+            const n = base.filter((d) => d.objectives.includes(o.k) && match(d, "obj")).length
+            return (
+              <button key={o.k} type="button" role="radio" aria-checked={on} onClick={() => setObj(on ? null : o.k)}
+                className={cn("press text-left px-2.5 py-2 border-l-2 text-[13px] flex items-baseline justify-between gap-2",
+                  on ? "border-clay bg-clay-bg text-foreground" : "border-transparent text-text-2 hover:text-foreground hover:bg-soft")}>
+                <span>{o.label}</span><span className="mono-xs text-text-3 tnum">{n}</span>
+              </button>
+            )
+          })}
+        </div>
+      </div>
+      <div>
+        <div className="mono-xs text-text-3">Document type</div>
+        <div className="mt-1.5 flex flex-col gap-0.5">
+          {PUB_TYPES.map((t) => {
+            const on = types.has(t.k)
+            const n = base.filter((d) => d.type === t.k && match(d, "type")).length
+            return (
+              <label key={t.k} className="flex items-center gap-2 px-1 py-1 text-[13px] cursor-pointer text-text-2 hover:text-foreground" title={t.blurb}>
+                <input type="checkbox" checked={on} className="accent-[var(--clay)] size-4"
+                  onChange={() => setTypes((s) => { const n2 = new Set(s); if (on) n2.delete(t.k); else n2.add(t.k); return n2 })} />
+                <span className="flex-1">{t.label}</span><span className="mono-xs text-text-3 tnum">{n}</span>
+              </label>
+            )
+          })}
+        </div>
+      </div>
+      <div>
+        <div className="mono-xs text-text-3">Jurisdiction</div>
+        <div className="mt-1.5 flex flex-wrap gap-1.5">
+          {JUR.map((j) => (
+            <button key={j.k} type="button" aria-pressed={jur === j.k} onClick={() => setJur(jur === j.k ? null : j.k)}
+              className={cn(chip, jur === j.k ? "border-clay text-clay bg-clay-bg" : "border-border text-text-2 hover:text-foreground")}>{j.label}</button>
+          ))}
+        </div>
+      </div>
+      {active && <button type="button" onClick={clear} className="press mono-xs text-clay hover:underline">Clear all filters</button>}
+    </div>
+  )
+
+  return (
+    <div className="relative flex-1 min-h-0">
+      <div className="h-full overflow-y-auto">
+        <div className="max-w-[1280px] mx-auto px-4 md:px-6 py-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <div className="mono-xs text-clay">Library</div>
+              <h1 className="mt-2 text-[32px] leading-tight font-semibold tracking-tight text-balance">The documents that set the rules</h1>
+              <p className="mt-2 max-w-[76ch] text-text-2 text-[16px] text-pretty">
+                {docs.length} executive actions, laws, directives, strategies, standards, oversight reports and funding guides for maritime production in North America.
+                Pick what you are trying to do, and each document says why it matters to you.
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <button type="button" onClick={() => setShowList(true)} className="press inline-flex items-center gap-2 h-10 px-3 border border-border text-[13px] hover:border-text-3">
+                <BookmarkCheck className="size-4 text-clay" aria-hidden /> Reading list <span className="mono-xs tnum text-text-3">{mine.length}</span>
+              </button>
+              <button type="button" disabled={!live} onClick={() => (setForm(!form), setErr(null))} title={live ? undefined : "Offline copy: adding is unavailable"}
+                className="press inline-flex items-center gap-2 h-10 px-4 bg-clay text-white text-[13px] font-medium disabled:opacity-40">
+                <Plus className="size-4" aria-hidden /> Add a document
+              </button>
+            </div>
+          </div>
+          {err && <p role="alert" className="mt-4 text-[13px] text-bad bg-bad-bg px-3 py-2">{err}</p>}
+          {form && live && <PubForm atlas={atlas} onErr={setErr} onDone={(d) => (onChange((a) => ({ ...a, publications: [...a.publications, d] })), setForm(false), clear())} />}
+
+          {shared && (
+            <div className="mt-5 border border-clay bg-clay-bg p-3 flex flex-wrap items-center justify-between gap-3 text-[13px]">
+              <span>Viewing a shared reading list with {base.length} {base.length === 1 ? "document" : "documents"}.</span>
+              <span className="flex gap-2">
+                <button type="button" onClick={() => setMine((m) => [...new Set([...m, ...shared])])} className="press h-8 px-3 bg-clay text-white font-medium">Add to my list</button>
+                <button type="button" onClick={() => (window.location.hash = "library")} className="press h-8 px-3 border border-border bg-background">Show whole library</button>
+              </span>
+            </div>
+          )}
+
+          <div className="mt-8 grid lg:grid-cols-[260px_1fr] gap-8">
+            <aside aria-label="Filters" className="hidden lg:block lg:sticky lg:top-4 self-start">{filters}</aside>
+            <div className="min-w-0">
+              {/* objective question */}
+              {obj ? (
+                <div className="border-l-2 border-clay pl-3">
+                  <div className="mono-xs text-text-3">I want to {OBJECTIVE[obj].label[0].toLowerCase() + OBJECTIVE[obj].label.slice(1)}</div>
+                  <p className="text-[18px] font-semibold text-balance">{OBJECTIVE[obj].q}</p>
+                </div>
+              ) : p ? (
+                <p className="text-[13px] text-text-2">Showing documents that serve a <span className="text-foreground font-medium">{p.label.toLowerCase()}</span>: {objs.map((o) => o.label[0].toLowerCase() + o.label.slice(1)).join(", ")}.</p>
+              ) : null}
+
+              {/* year strip */}
+              {years.length > 1 && (
+                <div className="mt-4" aria-label="Documents by year">
+                  <div className="flex items-end gap-1 h-14">
+                    {years.map(({ y, n }) => {
+                      const on = yr === y
+                      return (
+                        <button key={y} type="button" disabled={!n} onClick={() => setYr(on ? null : y)} aria-pressed={on}
+                          aria-label={`${y}: ${n} documents`} title={`${y}: ${n}`}
+                          className="press group flex-1 min-w-[22px] h-full flex flex-col justify-end items-stretch disabled:cursor-default">
+                          <span className={cn("block transition-colors", on ? "bg-clay" : yr ? "bg-border" : "bg-clay/55 group-hover:bg-clay")}
+                            style={{ height: n ? `${Math.max(8, (n / maxY) * 100)}%` : "2px" }} />
+                        </button>
+                      )
+                    })}
+                  </div>
+                  <div className="flex gap-1 mt-1">
+                    {years.map(({ y }) => <span key={y} className={cn("flex-1 min-w-[22px] text-center mono-xs tnum", yr === y ? "text-clay" : "text-text-3")}>{String(y).slice(2)}</span>)}
+                  </div>
+                </div>
+              )}
+
+              {/* toolbar */}
+              <div className="mt-4 flex flex-wrap items-center gap-2 justify-between">
+                <div className="flex items-center gap-2 flex-1 min-w-[220px]">
+                  <label className="relative flex-1 max-w-[360px]">
+                    <span className="sr-only">Search the library</span>
+                    <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-4 text-text-3" aria-hidden />
+                    <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search titles, issuers, summaries" className={cn(field, "pl-8")} />
+                  </label>
+                  <button type="button" onClick={() => setFiltersOpen(!filtersOpen)} aria-expanded={filtersOpen}
+                    className="press lg:hidden inline-flex items-center gap-2 h-10 px-3 border border-border text-[13px]">
+                    <SlidersHorizontal className="size-4" aria-hidden /> Filters{active ? " ·" : ""}
+                  </button>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="mono-xs text-text-3 tnum">{shown.length} shown</span>
+                  <label className="sr-only" htmlFor="lib-sort">Sort</label>
+                  <select id="lib-sort" value={sort} onChange={(e) => setSort(e.target.value as never)} className={cn(field, "w-auto h-9")}>
+                    <option value="new">Newest first</option>
+                    <option value="old">Oldest first</option>
+                    <option value="title">Title A–Z</option>
+                  </select>
+                  {!shared && (
+                    <button type="button" aria-pressed={onlyList} onClick={() => setOnlyList(!onlyList)} title="Show only my reading list"
+                      className={cn("press grid place-items-center size-9 border", onlyList ? "border-clay text-clay bg-clay-bg" : "border-border text-text-3 hover:text-foreground")}>
+                      <Bookmark className="size-4" /><span className="sr-only">Only my reading list</span>
+                    </button>
+                  )}
+                  <div className="flex border border-border" role="group" aria-label="Layout">
+                    <button type="button" aria-pressed={view === "grid"} onClick={() => setView("grid")} className={cn("press grid place-items-center size-9", view === "grid" ? "bg-soft text-foreground" : "text-text-3")}><LayoutGrid className="size-4" /><span className="sr-only">Grid</span></button>
+                    <button type="button" aria-pressed={view === "stack"} onClick={() => setView("stack")} className={cn("press grid place-items-center size-9 border-l border-border", view === "stack" ? "bg-soft text-foreground" : "text-text-3")}><List className="size-4" /><span className="sr-only">Stack</span></button>
+                  </div>
+                </div>
+              </div>
+              {filtersOpen && <div className="lg:hidden mt-4 border border-border bg-card p-4">{filters}</div>}
+
+              {shown.length === 0 ? (
+                <p className="mt-10 text-text-2">No documents match. <button type="button" onClick={() => (clear(), setOnlyList(false))} className="press text-clay hover:underline">Clear filters</button></p>
+              ) : (
+                <div className={cn("mt-5", view === "grid" ? "grid gap-3 md:grid-cols-2" : "flex flex-col border-t border-border")}>
+                  {shown.map((d) => (
+                    <Doc key={d.id} d={d} stack={view === "stack"} saved={mine.includes(d.id)} onSave={() => toggle(d.id)} obj={obj}
+                      problem={problem} onObj={(k) => setObj(k)} onRemove={live && d.added_on_site ? () => remove(d) : undefined} />
+                  ))}
+                </div>
+              )}
+
+              <p className="mt-12 text-[13px] text-text-3 max-w-[80ch]">
+                Summaries are plain-language readings of public documents, not legal advice; check each source for exact text and current status.
+                Dollar figures are left out on purpose. Library structure inspired by <Ext href="https://github.com/operatic-ai/corl-explorer">corl-explorer</Ext>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      {showList && <ReadingList docs={docs} ids={mine} setIds={setMine} onClose={() => setShowList(false)} />}
+    </div>
+  )
+}
+
+function Doc({ d, stack, saved, onSave, obj, problem, onObj, onRemove }: {
+  d: Publication; stack: boolean; saved: boolean; onSave: () => void; obj: string | null
+  problem: Record<string, Atlas["problems"][number]>; onObj: (k: string) => void; onRemove?: () => void
+}) {
+  return (
+    <article className={cn("flex flex-col", stack ? "py-5 border-b border-border" : "border border-border bg-card p-4 hover:border-text-3 transition-colors")}>
+      <div className="flex items-center gap-2">
+        <span className="mono-xs text-clay truncate">{PUB_TYPE[d.type]?.label ?? d.type}</span>
+        <span className="ml-auto flex-none flex items-center gap-1">
+          <StatusPill s={d.status} />
+          {onRemove && (
+            <button type="button" onClick={onRemove} aria-label={`Remove ${d.title}`} title="Remove this document" className="press grid place-items-center size-8 text-text-3 hover:text-bad"><Trash2 className="size-3.5" /></button>
+          )}
+          <button type="button" onClick={onSave} aria-pressed={saved} aria-label={saved ? "Remove from reading list" : "Save to reading list"} title={saved ? "Saved" : "Save to reading list"}
+            className={cn("press grid place-items-center size-8", saved ? "text-clay" : "text-text-3 hover:text-foreground")}>
+            {saved ? <BookmarkCheck className="size-4" /> : <Bookmark className="size-4" />}
+          </button>
+        </span>
+      </div>
+      <h3 className="mt-1.5 text-[16px] leading-snug font-semibold text-balance">
+        <a href={d.url} target="_blank" rel="noopener noreferrer" className="hover:text-clay">{d.title}</a>
+      </h3>
+      <div className="mt-0.5 text-[13px] text-text-3">
+        {d.issuer} · {d.jurisdiction === "Intl" ? "International" : d.jurisdiction === "CA" ? "Canada" : "U.S."} · {pubDate(d.date)}
+        {d.added_on_site && <span className="ml-2 mono-xs px-1.5 py-0.5 bg-clay-bg text-clay">Added by a visitor</span>}
+      </div>
+      <div className={cn(stack && "md:grid md:grid-cols-[1fr_1fr] md:gap-6")}>
+        {d.tldr && <p className="mt-2.5 text-[13px] text-text-2 text-pretty"><span className="mono-xs text-text-3 mr-1.5">TL;DR</span>{d.tldr}</p>}
+        {d.why && <p className="mt-2.5 text-[13px] text-pretty border-l-2 border-clay pl-2.5"><span className="mono-xs text-text-3 block">Why it matters</span>{d.why}</p>}
+      </div>
+      <div className="mt-auto pt-3 flex flex-wrap items-center gap-1.5">
+        {d.objectives.map((o) => OBJECTIVE[o] && (
+          <button key={o} type="button" onClick={() => onObj(o)} className={cn("press mono-xs px-1.5 py-0.5 border", obj === o ? "border-clay text-clay" : "border-border text-text-2 hover:text-foreground")}>
+            {OBJECTIVE[o].label}
+          </button>
+        ))}
+        {d.problems.slice(0, 3).map((x) => problem[x] && (
+          <a key={x} href={`#problems/${x}`} className="mono-xs px-1.5 py-0.5 bg-soft text-text-2 hover:text-foreground" title={`Problem: ${problem[x].title}`}>⚑ {problem[x].title}</a>
+        ))}
+        <a href={d.url} target="_blank" rel="noopener noreferrer" className="ml-auto inline-flex items-center gap-1 text-[13px] text-clay hover:underline">Read <ArrowRight className="size-3.5" aria-hidden /></a>
+      </div>
+    </article>
+  )
+}
+
+function ReadingList({ docs, ids, setIds, onClose }: { docs: Publication[]; ids: string[]; setIds: (fn: (m: string[]) => string[]) => void; onClose: () => void }) {
+  const [copied, setCopied] = useState(false)
+  const items = ids.map((id) => docs.find((d) => d.id === id)).filter(Boolean) as Publication[]
+  const link = `${location.origin}${location.pathname}#library/list=${enc(items.map((d) => d.id))}`
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => e.key === "Escape" && onClose()
+    window.addEventListener("keydown", k)
+    return () => window.removeEventListener("keydown", k)
+  }, [onClose])
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(link); setCopied(true); setTimeout(() => setCopied(false), 1600) } catch { /* clipboard blocked */ }
+  }
+  return (
+    <div className="absolute inset-0 z-30 flex justify-end bg-black/30" onClick={onClose}>
+      <aside role="dialog" aria-label="Reading list" onClick={(e) => e.stopPropagation()} className="h-full w-full max-w-[420px] bg-background border-l border-border flex flex-col">
+        <div className="flex items-center justify-between px-5 h-14 border-b border-border">
+          <h2 className="font-semibold">Reading list <span className="text-text-3 font-normal tnum">{items.length}</span></h2>
+          <button type="button" onClick={onClose} aria-label="Close reading list" className="press grid place-items-center size-9 text-text-3 hover:text-foreground"><X className="size-5" /></button>
+        </div>
+        <div className="flex-1 overflow-y-auto p-5">
+          {!items.length ? (
+            <p className="text-[13px] text-text-2">Save documents with the bookmark icon. Your list stays in this browser, and you can share it as a link.</p>
+          ) : (
+            <ol className="space-y-3">
+              {items.map((d, i) => (
+                <li key={d.id} className="flex gap-3 items-start">
+                  <span className="mono-xs text-text-3 tnum w-5 pt-0.5">{i + 1}</span>
+                  <div className="flex-1 min-w-0">
+                    <a href={d.url} target="_blank" rel="noopener noreferrer" className="text-[13px] font-medium hover:text-clay">{d.title}</a>
+                    <div className="mono-xs text-text-3">{PUB_TYPE[d.type]?.label} · {pubDate(d.date)}</div>
+                  </div>
+                  <button type="button" onClick={() => setIds((m) => m.filter((x) => x !== d.id))} aria-label={`Remove ${d.title}`} className="press grid place-items-center size-8 text-text-3 hover:text-bad"><X className="size-4" /></button>
+                </li>
+              ))}
+            </ol>
+          )}
+        </div>
+        {items.length > 0 && (
+          <div className="border-t border-border p-5 space-y-2">
+            <button type="button" onClick={copy} className="press w-full inline-flex items-center justify-center gap-2 h-10 bg-clay text-white text-[13px] font-medium">
+              {copied ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />} {copied ? "Link copied" : "Copy share link"}
+            </button>
+            <p className="text-[12px] text-text-3">Anyone with the site passcode can open this link to see your list.</p>
+            <button type="button" onClick={() => confirm("Clear your reading list?") && setIds(() => [])} className="press w-full h-9 text-[13px] text-text-2 hover:text-bad">Clear list</button>
+          </div>
+        )}
+      </aside>
+    </div>
+  )
+}
+
+function PubForm({ atlas, onDone, onErr }: { atlas: Atlas; onDone: (d: Publication) => void; onErr: (e: string | null) => void }) {
+  const [busy, setBusy] = useState(false)
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const fd = new FormData(e.currentTarget)
+    const f = Object.fromEntries(fd) as Record<string, string>
+    if (/\$/.test(`${f.title}${f.tldr}${f.why}`)) return onErr("Please leave out prices and dollar figures.")
+    setBusy(true); onErr(null)
+    try {
+      onDone(await addPublication({ ...f, type_of: f.type_of, objectives: fd.getAll("objectives"), problems: fd.getAll("problems") }))
+    } catch (x) { onErr((x as Error).message) } finally { setBusy(false) }
+  }
+  return (
+    <form onSubmit={submit} className="mt-5 border border-border bg-card p-4 grid md:grid-cols-4 gap-3" aria-label="Add a document">
+      <p className="md:col-span-4 text-[13px] text-text-2">Add an official or authoritative document: an order, law, directive, plan, standard, oversight report or funding guide. A link to the document or its official page is required. No prices or dollar figures.</p>
+      <label className="md:col-span-4 text-[13px]">Title<input name="title" required maxLength={300} className={cn(field, "mt-1")} /></label>
+      <label className="md:col-span-2 text-[13px]">Issuer<input name="issuer" required maxLength={160} placeholder="e.g. Naval Sea Systems Command" className={cn(field, "mt-1")} /></label>
+      <label className="text-[13px]">Type<select name="type_of" required className={cn(field, "mt-1")}>{PUB_TYPES.map((t) => <option key={t.k} value={t.k}>{t.label}</option>)}</select></label>
+      <label className="text-[13px]">Date<input name="date" required pattern="\d{4}(-\d{2}(-\d{2})?)?" placeholder="YYYY-MM-DD" className={cn(field, "mt-1")} /></label>
+      <label className="text-[13px]">Jurisdiction<select name="jurisdiction" className={cn(field, "mt-1")}>{JUR.map((j) => <option key={j.k} value={j.k}>{j.label}</option>)}</select></label>
+      <label className="text-[13px]">Status<select name="status" defaultValue="Published" className={cn(field, "mt-1")}>{PUB_STATUSES.map((s) => <option key={s}>{s}</option>)}</select></label>
+      <label className="md:col-span-2 text-[13px]">Link (required)<input name="url" type="url" required placeholder="https://" className={cn(field, "mt-1")} /></label>
+      <fieldset className="md:col-span-4 text-[13px]">
+        <legend>Helps someone who wants to</legend>
+        <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1.5">
+          {OBJECTIVES.map((o) => <label key={o.k} className="inline-flex items-center gap-1.5 text-text-2"><input type="checkbox" name="objectives" value={o.k} className="accent-[var(--clay)] size-4" />{o.label}</label>)}
+        </div>
+      </fieldset>
+      <fieldset className="md:col-span-4 text-[13px]">
+        <legend>Related problems (optional)</legend>
+        <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1.5">
+          {atlas.problems.map((p) => <label key={p.id} className="inline-flex items-center gap-1.5 text-text-2"><input type="checkbox" name="problems" value={p.id} className="accent-[var(--clay)] size-4" />{p.title}</label>)}
+        </div>
+      </fieldset>
+      <label className="md:col-span-4 text-[13px]">TL;DR<textarea name="tldr" maxLength={800} rows={2} placeholder="What the document does, in one or two sentences" className={cn(field, "mt-1 h-auto py-2")} /></label>
+      <label className="md:col-span-4 text-[13px]">Why it matters<input name="why" maxLength={400} placeholder="What it means for someone working in this space" className={cn(field, "mt-1")} /></label>
+      <div className="md:col-span-4"><button disabled={busy} className="press h-10 px-4 bg-clay text-white text-[13px] font-medium disabled:opacity-50">{busy ? "Saving…" : "Save document"}</button></div>
+    </form>
+  )
+}

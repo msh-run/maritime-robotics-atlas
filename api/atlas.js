@@ -1,5 +1,5 @@
 // Atlas API. Runs on the server only; the passcode middleware gates every /api request.
-// DATABASE_URL uses the restricted atlas_app role: read everything; add or delete organizations and connections.
+// DATABASE_URL uses the restricted atlas_app role: read everything; add or delete organizations and connections; add or delete visitor-added listings and library documents.
 import postgres from "postgres"
 
 let sql
@@ -21,6 +21,22 @@ const KINDS = ["contract", "funding", "investment", "partnership", "supply", "de
 const EVIDENCE = ["reported", "announced", "assessment"]
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const ID = /^[a-z0-9_]{2,40}$/
+const RID = /^[a-z0-9_]{2,60}$/
+const OFFER_KINDS = ["product", "software", "service", "capacity", "program", "policy", "training", "capital"]
+const OFFER_STATUS = ["In service", "In production", "In development", "Pilot", "Announced", "Active", "In effect", "Under construction", "Open program"]
+const PUB_TYPES = ["executive", "law", "directive", "strategy", "standard", "oversight", "guide"]
+const PUB_OBJ = ["demand", "sell", "fund", "qualify", "uncrewed", "capacity", "workforce", "canada"]
+const PUB_STATUS = ["In effect", "Enacted", "Proposed", "Published", "Announced", "Open", "Closed", "In progress"]
+const PROBLEM_IDS = ["workforce", "sub_rate", "supplier", "quality", "weld", "visibility", "infra", "usv_scale", "adoption", "capital"]
+const noPrice = (...v) => {
+  if (v.some((x) => x && /\$/.test(x))) throw new Error("invalid: prices and dollar figures are not allowed")
+}
+const list = (v, allowed) => (Array.isArray(v) ? v : []).filter((x) => allowed.includes(x)).slice(0, 10)
+const pubDate = (v) => {
+  const s = str(v, 10, true)
+  if (!/^\d{4}(-\d{2}(-\d{2})?)?$/.test(s)) throw new Error("invalid date, use YYYY, YYYY-MM or YYYY-MM-DD")
+  return s
+}
 
 function str(v, max, required = false) {
   if (v == null || v === "") {
@@ -62,15 +78,16 @@ const slug = (name) =>
 
 async function all() {
   const s = db()
-  const [orgs, links, problems, problem_orgs, perspectives, offerings] = await seq([
+  const [orgs, links, problems, problem_orgs, perspectives, offerings, publications] = await seq([
     () => s`select id, name, short, role, segment, city, country, lat, lng, summary, website, sources, added_on_site from orgs order by name`,
     () => s`select id, source, target, kind, label, detail, amount_usd::float8 as amount_usd, date_label, evidence, source_url, added_on_site from links order by created_at`,
     () => s`select id, title, short, summary, metric, metric_label, source_url, sort from problems order by sort`,
     () => s`select problem_id, org_id, stance, note, source_url from problem_orgs`,
     () => s`select id, label, roles, question, goals, watch, problems, kinds, moves from perspectives order by sort`,
-    () => s`select id, org_id, title, kind, status, summary, for_whom, source_url, page_url from offerings order by sort`,
+    () => s`select id, org_id, title, kind, status, summary, for_whom, source_url, page_url, added_on_site from offerings order by sort, created_at`,
+    () => s`select id, title, issuer, type, date, jurisdiction, status, objectives, problems, tldr, why, url, added_on_site from publications order by sort, created_at`,
   ])
-  return { orgs, links, problems, problem_orgs, perspectives, offerings }
+  return { orgs, links, problems, problem_orgs, perspectives, offerings, publications }
 }
 
 export async function GET() {
@@ -119,6 +136,38 @@ export async function POST(req) {
         returning id, source, target, kind, label, detail, amount_usd::float8 as amount_usd, date_label, evidence, source_url, added_on_site`
       return json(row, 201)
     }
+    if (body.type === "offering") {
+      const org_id = str(body.org_id, 40, true)
+      if (!ID.test(org_id)) throw new Error("invalid organization")
+      const title = str(body.title, 160, true)
+      const summary = str(body.summary, 600)
+      const for_whom = str(body.for_whom, 200)
+      noPrice(title, summary, for_whom)
+      const source_url = url(body.source_url)
+      if (!source_url) throw new Error("add a source link")
+      const n = await s`select count(*)::int as n from offerings where org_id = ${org_id}`
+      const id = `${org_id}_${n[0].n + 1}_${Math.random().toString(36).slice(2, 6)}`
+      const [row] = await s`insert into offerings (id, org_id, title, kind, status, summary, for_whom, source_url, page_url, sort, added_on_site)
+        values (${id}, ${org_id}, ${title}, ${pick(body.kind, OFFER_KINDS, true)}, ${pick(body.status, OFFER_STATUS, true)}, ${summary}, ${for_whom},
+                ${source_url}, ${url(body.page_url)}, 10000, true)
+        returning id, org_id, title, kind, status, summary, for_whom, source_url, page_url, added_on_site`
+      return json(row, 201)
+    }
+    if (body.type === "publication") {
+      const title = str(body.title, 300, true)
+      const tldr = str(body.tldr, 800)
+      const why = str(body.why, 400)
+      noPrice(title, tldr, why)
+      const link = url(body.url)
+      if (!link) throw new Error("add a source link")
+      const id = `v_${slug(title).slice(0, 40)}_${Math.random().toString(36).slice(2, 6)}`
+      const [row] = await s`insert into publications (id, title, issuer, type, date, jurisdiction, status, objectives, problems, tldr, why, url, sort, added_on_site)
+        values (${id}, ${title}, ${str(body.issuer, 160, true)}, ${pick(body.type_of, PUB_TYPES, true)}, ${pubDate(body.date)},
+                ${pick(body.jurisdiction, ["US", "CA", "Intl"]) || "US"}, ${pick(body.status, PUB_STATUS) || "Published"},
+                ${list(body.objectives, PUB_OBJ)}, ${list(body.problems, PROBLEM_IDS)}, ${tldr}, ${why}, ${link}, 10000, true)
+        returning id, title, issuer, type, date, jurisdiction, status, objectives, problems, tldr, why, url, added_on_site`
+      return json(row, 201)
+    }
     return bad("unknown type")
   } catch (e) {
     const m = String(e?.message || e)
@@ -145,6 +194,16 @@ export async function DELETE(req) {
       if (!UUID.test(id)) return bad("invalid id")
       const r = await s`delete from links where id = ${id} returning id`
       return r.length ? json({ ok: true }) : bad("not found", 404)
+    }
+    const t = q.get("type")
+    if (t === "offering" || t === "publication") {
+      const id = q.get("id") || ""
+      if (!RID.test(id)) return bad("invalid id")
+      const r =
+        t === "offering"
+          ? await s`delete from offerings where id = ${id} and added_on_site returning id`
+          : await s`delete from publications where id = ${id} and added_on_site returning id`
+      return r.length ? json({ ok: true }) : bad("only items added on this site can be removed", 404)
     }
     return bad("unknown type")
   } catch (e) {

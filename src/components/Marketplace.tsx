@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react"
-import { ArrowRight, Search, Store, X } from "lucide-react"
+import { ArrowRight, Plus, Search, Store, Trash2, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Ext, OrgDrawer, OrgIcon, StatusTag, Swatch } from "./Shared"
-import { OFFER_KINDS, OFFER_KIND, ROLES, ROLE, type Atlas, type Index, type Offering, type OfferingKind, type Role } from "@/lib/atlas"
+import { OFFER_KINDS, OFFER_KIND, OFFER_STATUSES, ROLES, ROLE, addOffering, delOffering, type Atlas, type Index, type Offering, type OfferingKind, type Role } from "@/lib/atlas"
 
 const field = "w-full h-10 px-3 bg-background border border-border text-[16px] md:text-[13px] placeholder:text-text-3 focus:outline-none focus:border-clay"
 const chip = "press inline-flex items-center gap-2 h-9 px-3 border text-[13px] whitespace-nowrap"
@@ -11,7 +11,19 @@ const chip = "press inline-flex items-center gap-2 h-9 px-3 border text-[13px] w
  * A browsable catalog of what each organization offers, funds, sets or buys.
  * Grouped by role and listing type; every listing links to its public source. Prices are never shown.
  */
-export function Marketplace({ atlas, ix, sel, setSel }: { atlas: Atlas; ix: Index; sel: string | null; setSel: (id: string | null) => void }) {
+export function Marketplace({ atlas, ix, live, sel, setSel, onChange }: {
+  atlas: Atlas; ix: Index; live: boolean; sel: string | null; setSel: (id: string | null) => void
+  onChange: (fn: (a: Atlas) => Atlas) => void
+}) {
+  const [form, setForm] = useState(false)
+  const [err, setErr] = useState<string | null>(null)
+  const remove = async (x: Offering) => {
+    if (!confirm(`Remove the listing "${x.title}"?`)) return
+    try {
+      await delOffering(x.id)
+      onChange((a) => ({ ...a, offerings: a.offerings.filter((o) => o.id !== x.id) }))
+    } catch (e) { setErr((e as Error).message) }
+  }
   const [role, setRole] = useState<Role | "all">("all")
   const [kind, setKind] = useState<OfferingKind | "all">("all")
   const [store, setStore] = useState<string | null>(null)
@@ -46,12 +58,25 @@ export function Marketplace({ atlas, ix, sel, setSel }: { atlas: Atlas; ix: Inde
     <div className="relative flex-1 min-h-0">
       <div className="h-full overflow-y-auto">
         <div className="max-w-[1200px] mx-auto px-4 md:px-6 py-8">
-          <div className="mono-xs text-clay">Marketplace</div>
-          <h1 className="mt-2 text-[32px] leading-tight font-semibold tracking-tight text-balance">What's in play across the maritime industrial base</h1>
-          <p className="mt-2 max-w-[72ch] text-text-2 text-[16px] text-pretty">
-            {all.length} listings from {new Set(all.map((x) => x.org_id)).size} organizations: products, software, services, shipyard capacity, programs, policy and capital.
-            Each listing links to its public source. No prices are listed.
-          </p>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <div className="mono-xs text-clay">Marketplace</div>
+              <h1 className="mt-2 text-[32px] leading-tight font-semibold tracking-tight text-balance">What's in play across the maritime industrial base</h1>
+              <p className="mt-2 max-w-[72ch] text-text-2 text-[16px] text-pretty">
+                {all.length} listings from {new Set(all.map((x) => x.org_id)).size} organizations: products, software, services, shipyard capacity, programs, policy and capital.
+                Each listing links to its public source. No prices are listed.
+              </p>
+            </div>
+            <button type="button" disabled={!live} onClick={() => (setForm(!form), setErr(null))} title={live ? undefined : "Offline copy: adding is unavailable"}
+              className="press inline-flex items-center gap-2 h-10 px-4 bg-clay text-white text-[13px] font-medium disabled:opacity-40">
+              <Plus className="size-4" aria-hidden /> Add a listing
+            </button>
+          </div>
+          {err && <p role="alert" className="mt-4 text-[13px] text-bad bg-bad-bg px-3 py-2">{err}</p>}
+          {form && live && (
+            <OfferForm atlas={atlas} defaultOrg={store} onErr={setErr}
+              onDone={(o) => (onChange((a) => ({ ...a, offerings: [...a.offerings, o] })), setForm(false), setStore(o.org_id), setKind("all"), setRole("all"))} />
+          )}
 
           {/* role storefront tabs */}
           <div role="tablist" aria-label="Filter by role" className="mt-6 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
@@ -146,7 +171,7 @@ export function Marketplace({ atlas, ix, sel, setSel }: { atlas: Atlas; ix: Inde
                 )}
               </div>
               <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {items.map((x) => <Card key={x.id} x={x} ix={ix} onOrg={setSel} onStore={(id) => (setStore(id), window.scrollTo?.(0, 0))} />)}
+                {items.map((x) => <Card key={x.id} x={x} ix={ix} onOrg={setSel} onRemove={live && x.added_on_site ? () => remove(x) : undefined} onStore={(id) => (setStore(id), window.scrollTo?.(0, 0))} />)}
               </div>
             </section>
           ))}
@@ -162,7 +187,7 @@ export function Marketplace({ atlas, ix, sel, setSel }: { atlas: Atlas; ix: Inde
   )
 }
 
-function Card({ x, ix, onOrg, onStore }: { x: Offering; ix: Index; onOrg: (id: string) => void; onStore: (id: string) => void }) {
+function Card({ x, ix, onOrg, onStore, onRemove }: { x: Offering; ix: Index; onOrg: (id: string) => void; onStore: (id: string) => void; onRemove?: () => void }) {
   const o = ix.org[x.org_id]
   return (
     <article className="flex flex-col border border-border bg-card p-4 hover:border-text-3 transition-colors">
@@ -172,7 +197,15 @@ function Card({ x, ix, onOrg, onStore }: { x: Offering; ix: Index; onOrg: (id: s
         </button>
         <StatusTag s={x.status} />
       </div>
-      <div className="mt-3 mono-xs text-text-3">{OFFER_KIND[x.kind].label}</div>
+      <div className="mt-3 mono-xs text-text-3 flex items-center gap-2">
+        {OFFER_KIND[x.kind].label}
+        {x.added_on_site && <span className="px-1.5 py-0.5 bg-clay-bg text-clay">Added by a visitor</span>}
+        {onRemove && (
+          <button type="button" onClick={onRemove} aria-label={`Remove ${x.title}`} title="Remove this listing" className="press ml-auto grid place-items-center size-7 text-text-3 hover:text-bad">
+            <Trash2 className="size-3.5" />
+          </button>
+        )}
+      </div>
       <h3 className="mt-1 text-[16px] leading-snug font-semibold text-balance">{x.title}</h3>
       {x.summary && <p className="mt-1.5 text-[13px] text-text-2 text-pretty">{x.summary}</p>}
       {x.for_whom && <p className="mt-2 text-[13px]"><span className="text-text-3">For </span>{x.for_whom}</p>}
@@ -184,5 +217,31 @@ function Card({ x, ix, onOrg, onStore }: { x: Offering; ix: Index; onOrg: (id: s
         <button type="button" onClick={() => onOrg(o.id)} className="press inline-flex items-center gap-1 text-clay hover:underline">Connections <ArrowRight className="size-3.5" aria-hidden /></button>
       </div>
     </article>
+  )
+}
+
+function OfferForm({ atlas, defaultOrg, onDone, onErr }: { atlas: Atlas; defaultOrg: string | null; onDone: (o: Offering) => void; onErr: (e: string | null) => void }) {
+  const [busy, setBusy] = useState(false)
+  const opts = [...atlas.orgs].sort((a, b) => a.name.localeCompare(b.name))
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const f = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>
+    if (/\$/.test(`${f.title}${f.summary}${f.for_whom}`)) return onErr("Please leave out prices and dollar figures.")
+    setBusy(true); onErr(null)
+    try { onDone(await addOffering(f)) } catch (x) { onErr((x as Error).message) } finally { setBusy(false) }
+  }
+  return (
+    <form onSubmit={submit} className="mt-5 border border-border bg-card p-4 grid md:grid-cols-3 gap-3" aria-label="Add a listing">
+      <p className="md:col-span-3 text-[13px] text-text-2">Add something an organization offers, funds, sets or buys. A public source link is required, and prices or dollar figures are not allowed. The organization must already be in the Directory.</p>
+      <label className="text-[13px]">Organization<select name="org_id" required defaultValue={defaultOrg ?? undefined} className={cn(field, "mt-1")}>{opts.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}</select></label>
+      <label className="text-[13px]">Type<select name="kind" required className={cn(field, "mt-1")}>{OFFER_KINDS.map((k) => <option key={k.k} value={k.k}>{k.label}</option>)}</select></label>
+      <label className="text-[13px]">Status<select name="status" required className={cn(field, "mt-1")}>{OFFER_STATUSES.map((s) => <option key={s}>{s}</option>)}</select></label>
+      <label className="md:col-span-3 text-[13px]">Listing title<input name="title" required maxLength={160} placeholder="e.g. Robotic weld inspection cell" className={cn(field, "mt-1")} /></label>
+      <label className="md:col-span-2 text-[13px]">What it is<input name="summary" maxLength={600} className={cn(field, "mt-1")} /></label>
+      <label className="text-[13px]">Who it's for<input name="for_whom" maxLength={200} placeholder="e.g. Repair yards" className={cn(field, "mt-1")} /></label>
+      <label className="md:col-span-2 text-[13px]">Source URL (required)<input name="source_url" type="url" required placeholder="https://" className={cn(field, "mt-1")} /></label>
+      <label className="text-[13px]">Official page<input name="page_url" type="url" placeholder="https://" className={cn(field, "mt-1")} /></label>
+      <div className="md:col-span-3"><button disabled={busy} className="press h-10 px-4 bg-clay text-white text-[13px] font-medium disabled:opacity-50">{busy ? "Saving…" : "Save listing"}</button></div>
+    </form>
   )
 }

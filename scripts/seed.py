@@ -5,6 +5,7 @@ import json, os, sys, uuid
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from offerings import OFFERINGS
+from library import P as PUBS, TYPES as PUB_TYPES, OBJECTIVES as PUB_OBJ
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -503,7 +504,21 @@ def main():
         seen[o[0]] = seen.get(o[0], 0) + 1
         offerings.append(dict(id=f"{o[0]}_{seen[o[0]]}", org_id=o[0], title=o[1], kind=o[2], status=o[3], summary=o[4],
                               for_whom=o[5], source_url=src, page_url=o[7], sort=i))
-    data = dict(orgs=orgs, links=links, problems=problems, problem_orgs=po, perspectives=PERSPECTIVES, offerings=offerings)
+    tids = {t[0] for t in PUB_TYPES}
+    oids = {o[0] for o in PUB_OBJ}
+    pub_ids = set()
+    publications = []
+    for i, b in enumerate(PUBS):
+        assert len(b) == 12, b[0]
+        assert b[0] not in pub_ids and b[3] in tids and b[5] in ("US", "CA", "Intl"), b[0]
+        assert set(b[7]) <= oids and set(b[8]) <= pids, b[0]
+        assert "$" not in b[1] + b[9] + b[10], b[0]
+        assert b[11].startswith("http"), b[0]
+        pub_ids.add(b[0])
+        publications.append(dict(id=b[0], title=b[1], issuer=b[2], type=b[3], date=b[4], jurisdiction=b[5], status=b[6],
+                                 objectives=b[7], problems=b[8], tldr=b[9], why=b[10], url=b[11], sort=i))
+    data = dict(orgs=orgs, links=links, problems=problems, problem_orgs=po, perspectives=PERSPECTIVES, offerings=offerings,
+                publications=publications)
     os.makedirs(f"{ROOT}/src/data", exist_ok=True)
     json.dump(data, open(f"{ROOT}/src/data/seed.json", "w"), indent=1, ensure_ascii=False)
 
@@ -515,7 +530,7 @@ def main():
         if isinstance(v, list):
             return "array[" + ",".join(q(x) for x in v) + "]::text[]" if v else "'{}'::text[]"
         return "'" + str(v).replace("'", "''") + "'"
-    out = ["begin;", "delete from offerings; delete from problem_orgs; delete from links; delete from problems; delete from perspectives; delete from orgs;"]
+    out = ["begin;", "delete from publications where not added_on_site; delete from offerings; delete from problem_orgs; delete from links; delete from problems; delete from perspectives; delete from orgs;"]
     for o in orgs:
         out.append(f"insert into orgs (id,name,short,role,segment,city,country,lat,lng,summary,website,sources) values ({q(o['id'])},{q(o['name'])},{q(o['short'])},{q(o['role'])},{q(o['segment'])},{q(o['city'])},{q(o['country'])},{q(o['lat'])},{q(o['lng'])},{q(o['summary'])},{q(o['website'])},{q(o['sources'])});")
     for l in links:
@@ -528,10 +543,12 @@ def main():
         out.append(f"insert into perspectives (id,label,roles,question,goals,watch,problems,kinds,moves,sort) values ({q(p['id'])},{q(p['label'])},{q(p['roles'])},{q(p['question'])},{q(p['goals'])},{q(p['watch'])},{q(p['problems'])},{q(p['kinds'])},{q(p['moves'])},{i});")
     for o in offerings:
         out.append(f"insert into offerings (id,org_id,title,kind,status,summary,for_whom,source_url,page_url,sort) values ({q(o['id'])},{q(o['org_id'])},{q(o['title'])},{q(o['kind'])},{q(o['status'])},{q(o['summary'])},{q(o['for_whom'])},{q(o['source_url'])},{q(o['page_url'])},{o['sort']});")
+    for b in publications:
+        out.append(f"insert into publications (id,title,issuer,type,date,jurisdiction,status,objectives,problems,tldr,why,url,sort) values ({q(b['id'])},{q(b['title'])},{q(b['issuer'])},{q(b['type'])},{q(b['date'])},{q(b['jurisdiction'])},{q(b['status'])},{q(b['objectives'])},{q(b['problems'])},{q(b['tldr'])},{q(b['why'])},{q(b['url'])},{b['sort']});")
     out.append("commit;")
     os.makedirs(f"{ROOT}/supabase", exist_ok=True)
     open(f"{ROOT}/supabase/seed.sql", "w").write("\n".join(out) + "\n")
-    print(len(orgs), "orgs", len(links), "links", len(problems), "problems", len(po), "problem links", len(offerings), "offerings")
+    print(len(orgs), "orgs", len(links), "links", len(problems), "problems", len(po), "problem links", len(offerings), "offerings", len(publications), "publications")
 
 
 main()

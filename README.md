@@ -9,7 +9,8 @@ A systems view of robotics in North American maritime production: who builds shi
 - **Network**: a force graph with a Flow layout (capital → robotics → suppliers → shipyards → government) and a Web layout.
 - **Problems**: 10 sourced problems. Each one lists who owns it, who feels it, who is working on it and who pays for fixes, plus the money flowing into the fix.
 - **Directory**: org and connection tables with add and delete. A new org needs a source URL.
-- **Marketplace**: 88 sourced listings (products, software, services, shipyard capacity, programs, policy, training, capital) grouped by role, with per-organization storefronts. No prices or dollar figures; `scripts/seed.py` rejects any listing containing `$`.
+- **Marketplace**: 88 sourced listings (products, software, services, shipyard capacity, programs, policy, training, capital) grouped by role, with per-organization storefronts. No prices or dollar figures; `scripts/seed.py` rejects any listing containing `$`. Visitors can add listings (source link required, no `$`) and remove only listings added on the site.
+- **Library**: 55 authoritative documents (executive actions, laws and bills, directives and policy, strategies and plans, standards and specs, GAO/CRS/CBO oversight, funding and how-to guides) with a TL;DR and a "why it matters" line each. Filter by objective ("I want to size the demand, sell to government, get funded, qualify a process, field uncrewed systems, build capacity, grow the workforce, work in Canada"), by stakeholder perspective, type, jurisdiction and year. Save a reading list in the browser and share it as a `#library/list=` link. Visitors can add documents. Data lives in `scripts/library.py`; layout inspired by [operatic-ai/corl-explorer](https://github.com/operatic-ai/corl-explorer).
 - **View as**: six perspectives (Navy buyer, prime shipyard, uncrewed builder, robotics company, supplier or integrator, investor). Picking one highlights that role and its neighbors and reorders the problems.
 
 ## Stack
@@ -23,7 +24,7 @@ A systems view of robotics in North American maritime production: who builds shi
 - `scripts/offerings.py` holds the marketplace listings.
 - `scripts/seed.py` is the source of truth for the seed. Running it writes `src/data/seed.json`, the offline fallback, and `supabase/seed.sql`.
 - `scripts/fetch-logos.py` downloads each org's favicon into `public/logos/` and lists them in `src/data/logos.json`. Orgs without a usable favicon keep their role shape.
-- `supabase/001_schema.sql` and `supabase/002_offerings.sql` hold the schema. RLS is on for every table.
+- `supabase/001_schema.sql`, `002_offerings.sql` and `003_publications.sql` hold the schema. RLS is on for every table.
 - Every org and connection carries a public source URL. Connections are labeled `reported`, `announced` or `assessment`. Assessment items are analysis, not reported fact.
 
 ## Local development

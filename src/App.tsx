@@ -7,10 +7,11 @@ import { Network } from "@/components/Network"
 import { Problems } from "@/components/Problems"
 import { Directory } from "@/components/Directory"
 import { Marketplace } from "@/components/Marketplace"
+import { Library } from "@/components/Library"
 import { Thesis } from "@/components/Thesis"
 import { SEED, index, lens, loadAtlas, type Atlas } from "@/lib/atlas"
 
-type Tab = "thesis" | "map" | "network" | "problems" | "directory" | "marketplace"
+type Tab = "thesis" | "map" | "network" | "problems" | "directory" | "marketplace" | "library"
 const TABS: { v: Tab; label: string }[] = [
   { v: "thesis", label: "Thesis" },
   { v: "map", label: "System map" },
@@ -18,6 +19,7 @@ const TABS: { v: Tab; label: string }[] = [
   { v: "problems", label: "Problems" },
   { v: "directory", label: "Directory" },
   { v: "marketplace", label: "Marketplace" },
+  { v: "library", label: "Library" },
 ]
 
 function readHash(): { tab: Tab; sub: string | null } {
@@ -111,7 +113,8 @@ export default function App() {
         {tab === "network" && <Network atlas={atlas} ix={ix} persp={p} focus={focus} sel={sel} setSel={setSel} />}
         {tab === "problems" && <Problems atlas={atlas} ix={ix} persp={p} focusId={sub} sel={sel} setSel={setSel} />}
         {tab === "directory" && <Directory atlas={atlas} ix={ix} live={live} sel={sel} setSel={setSel} onChange={change} />}
-        {tab === "marketplace" && <Marketplace atlas={atlas} ix={ix} sel={sel} setSel={setSel} />}
+        {tab === "marketplace" && <Marketplace atlas={atlas} ix={ix} live={live} sel={sel} setSel={setSel} onChange={change} />}
+        {tab === "library" && <Library atlas={atlas} live={live} persp={persp} setPersp={setPersp} sub={sub} onChange={change} />}
       </main>
     </div>
   )
