@@ -78,7 +78,7 @@ export function MapPage({ atlas, ix, dark, persp, focus, sel, setSel }: {
             </button>
           ))}
         </div>
-        {scope === "sub" && <p className="text-[13px] text-text-3 mt-2">Submarine builders, suppliers, robotics vendors and funders: anyone in the submarine segment or tied to a submarine problem.</p>}
+        {scope === "sub" && <p className="text-[13px] text-text-3 mt-2">Submarine builders, suppliers, robotics vendors and funders: anyone in the submarine segment or tied to a submarine problem, plus their investors.</p>}
       </fieldset>
       <fieldset>
         <legend className="mono-xs text-text-3 mb-2">Who</legend>

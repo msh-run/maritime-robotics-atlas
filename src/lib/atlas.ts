@@ -302,6 +302,13 @@ export const SEGMENT_LABEL: Record<string, string> = { crewed: "Crewed", uncrewe
 export function subOrgs(a: Atlas) {
   const s = new Set(a.orgs.filter((o) => o.segment === "submarine").map((o) => o.id))
   for (const p of a.problem_orgs) if (SUB_PROBLEMS.includes(p.problem_id)) s.add(p.org_id)
+  // investors that back an org already in the view
+  const seg = new Set(s)
+  const role = Object.fromEntries(a.orgs.map((o) => [o.id, o.role]))
+  for (const l of a.links) {
+    if (role[l.source] === "capital" && seg.has(l.target)) s.add(l.source)
+    if (role[l.target] === "capital" && seg.has(l.source)) s.add(l.target)
+  }
   return s
 }
 
