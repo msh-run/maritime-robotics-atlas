@@ -1,0 +1,26 @@
+name: Data correction
+description: Something in the atlas is wrong, out of date or missing a source
+title: "Correction: "
+labels: ["data"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Entry or page
+      description: A link to the atlas page, or the entry's name
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What should change?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Public source
+      description: A link that supports the change
+      placeholder: https://
+    validations:
+      required: true

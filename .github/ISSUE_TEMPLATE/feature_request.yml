@@ -1,0 +1,20 @@
+name: Feature request
+description: Suggest something the atlas should do
+title: "Feature: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What would you like the atlas to do?
+    validations:
+      required: true
+  - type: dropdown
+    id: seat
+    attributes:
+      label: Your seat
+      options: [Navy buyer, Prime shipyard, Uncrewed builder, Robotics company, Supplier or integrator, Investor, Other]
+  - type: textarea
+    id: why
+    attributes:
+      label: What would you use it for?

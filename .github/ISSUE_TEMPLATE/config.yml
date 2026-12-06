@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Email Matt directly
+    url: mailto:matt@greendeck.io?subject=Maritime%20Robotics%20Atlas%20-%20Hello
+    about: For anything you would rather not post publicly.
+  - name: Add an entry yourself
+    url: https://www.greendeck.io/maritime-robotics-atlas/#directory/add
+    about: Organizations, connections, listings and documents can be added on the site with a public source link.

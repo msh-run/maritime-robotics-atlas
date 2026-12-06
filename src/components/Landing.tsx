@@ -1,11 +1,11 @@
-import { ArrowRight, Bot, Moon, Sun } from "lucide-react"
+import { ArrowRight, Bot, Mail, Moon, Sun } from "lucide-react"
+import { CONTACT, REPO } from "@/lib/contact"
 import { Count } from "./Count"
 import type { Atlas } from "@/lib/atlas"
 
 /* The front door for people arriving from a shared link: who it's for, how to use it, how to add to it,
    then one way in. Shared links that name a section (#library, #directory/org=…) skip this page. */
 
-const REPO = "https://github.com/msh-run/maritime-robotics-atlas"
 
 const ADD = [
   { label: "Organization", hash: "directory/add" },
@@ -191,6 +191,37 @@ export function Landing({ atlas, go, live, dark, setDark, onAi, onPersp }: {
           </div>
         </section>
       </main>
+
+      <footer className="border-t border-border bg-soft/40">
+        <div className="mx-auto grid max-w-[1240px] gap-8 px-4 py-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:gap-10 md:px-8">
+          <div>
+            <h2 className="text-xl font-semibold tracking-[-0.02em]">Help shape the atlas.</h2>
+            <p className="mt-2 max-w-[46ch] text-text-2">
+              Spot something wrong, want it to do more, or working on robotics in maritime production? I read every message.
+            </p>
+          </div>
+          <ul className="grid gap-px border border-border bg-border sm:grid-cols-3">
+            {[
+              { label: "Send feedback", d: "What works, what doesn't", href: CONTACT.feedback },
+              { label: "Request a feature", d: "What it should do next", href: CONTACT.feature },
+              { label: "Contact Matt", d: CONTACT.email, href: CONTACT.hello },
+            ].map((a) => (
+              <li key={a.label} className="bg-background">
+                <a href={a.href} className="press group flex h-full flex-col gap-1 p-4 hover:bg-clay-bg">
+                  <span className="flex items-center gap-2 whitespace-nowrap font-medium group-hover:text-clay"><Mail className="size-4 text-clay" aria-hidden />{a.label}</span>
+                  <span className="text-[13px] text-text-3 break-words">{a.d}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-x-5 gap-y-2 border-t border-border px-4 py-5 text-[13px] text-text-3 md:px-8">
+          <span>Built by <a href={CONTACT.greendeck} className="underline underline-offset-4 hover:text-foreground">GreenDeck</a></span>
+          <a href={CONTACT.issues} target="_blank" rel="noreferrer noopener" className="underline underline-offset-4 hover:text-foreground">Prefer GitHub? Open an issue</a>
+          <a href={CONTACT.linkedin} target="_blank" rel="noreferrer noopener" className="underline underline-offset-4 hover:text-foreground">LinkedIn</a>
+          <span className="sm:ml-auto">Code and data under the MIT license</span>
+        </div>
+      </footer>
     </div>
   )
 }

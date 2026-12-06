@@ -1,0 +1,16 @@
+name: Bug
+description: Something on the site doesn't work
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Page and device
+      placeholder: e.g. System map on iPhone Safari

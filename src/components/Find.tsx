@@ -1,6 +1,7 @@
+import { CONTACT } from "@/lib/contact"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { AnimatePresence, motion } from "motion/react"
-import { ArrowRight, BookOpen, CircleAlert, Plus, Search, Store, X } from "lucide-react"
+import { ArrowRight, BookOpen, CircleAlert, Mail, Plus, Search, Store, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { OrgIcon } from "./Shared"
 import { ROLE, type Atlas, type Index } from "@/lib/atlas"
@@ -167,8 +168,7 @@ export function ContributeMenu({ go, live }: { go: (h: string) => void; live: bo
   }, [open])
   return (
     <div ref={box} className="relative">
-      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-haspopup="menu" disabled={!live}
-        title={live ? undefined : "Offline copy: adding is unavailable"}
+      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-haspopup="menu"
         className="press inline-flex items-center gap-1.5 h-9 px-3 bg-clay text-on-clay hover:bg-clay-strong text-[13px] font-medium disabled:opacity-40">
         <Plus className="size-4" aria-hidden /><span className="max-sm:sr-only">Contribute</span>
       </button>
@@ -179,12 +179,23 @@ export function ContributeMenu({ go, live }: { go: (h: string) => void; live: bo
             initial={{ opacity: 0, scale: 0.97, y: -4 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.98 }}
             transition={{ duration: 0.15, ease: [0.23, 1, 0.32, 1] }}>
             {ADD.map((a) => (
-              <button key={a.hash} role="menuitem" type="button" onClick={() => (setOpen(false), go(a.hash))}
-                className="w-full flex items-center gap-2.5 h-11 px-3 text-left text-[13px] hover:bg-clay-bg focus-visible:bg-clay-bg">
+              <button key={a.hash} role="menuitem" type="button" disabled={!live} onClick={() => (setOpen(false), go(a.hash))}
+                className="w-full flex items-center gap-2.5 h-11 px-3 text-left text-[13px] hover:bg-clay-bg focus-visible:bg-clay-bg disabled:opacity-40">
                 <Plus className="size-4 text-clay" aria-hidden />{a.label}
               </button>
             ))}
-            <p className="px-3 pt-1 pb-2 text-[13px] text-text-3">Every entry needs a public source link.</p>
+            <p className="px-3 pt-1 pb-2 text-[13px] text-text-3">{live ? "Every entry needs a public source link." : "Adding opens once the live data loads."}</p>
+            <div className="my-1 h-px bg-border" role="separator" />
+            {[
+              { label: "Send feedback", href: CONTACT.feedback },
+              { label: "Request a feature", href: CONTACT.feature },
+              { label: "Contact Matt", href: CONTACT.hello },
+            ].map((a) => (
+              <a key={a.label} role="menuitem" href={a.href} onClick={() => setOpen(false)}
+                className="w-full flex items-center gap-2.5 h-11 px-3 text-left text-[13px] hover:bg-clay-bg focus-visible:bg-clay-bg">
+                <Mail className="size-4 text-text-3" aria-hidden />{a.label}
+              </a>
+            ))}
           </motion.div>
         )}
       </AnimatePresence>
