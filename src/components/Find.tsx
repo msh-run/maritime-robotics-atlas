@@ -140,10 +140,11 @@ export function FindDialog({ atlas, ix, open, onClose, go }: {
                 </div>
               ))}
             </div>
-            <div className="hidden md:flex items-center gap-4 px-4 h-10 border-t border-border text-[13px] text-text-3">
-              <span><kbd className="mono-xs">↑ ↓</kbd> to move</span>
-              <span><kbd className="mono-xs">Enter</kbd> to open</span>
-              <span><kbd className="mono-xs">Esc</kbd> to close</span>
+            <div className="flex items-center gap-4 px-4 h-11 border-t border-border text-[13px] text-text-3">
+              <span className="max-md:hidden"><kbd className="mono-xs">↑ ↓</kbd> to move</span>
+              <span className="max-md:hidden"><kbd className="mono-xs">Enter</kbd> to open</span>
+              <span className="max-md:hidden"><kbd className="mono-xs">Esc</kbd> to close</span>
+              <a href="developers" className="md:ml-auto inline-flex items-center gap-1 text-clay hover:underline">Ask Claude, ChatGPT or Perplexity instead <ArrowRight className="size-3.5" aria-hidden /></a>
             </div>
           </motion.div>
         </div>
