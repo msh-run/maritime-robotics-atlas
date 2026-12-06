@@ -117,7 +117,7 @@ export function Marketplace({ nav, sub, atlas, ix, live, owner, sel, setSel, onC
               <h2 className="mono-xs text-text-3">{role === "all" ? "Organizations" : ROLE[role].plural} · pick one to see its storefront</h2>
               {store && <button type="button" onClick={() => setStore(null)} className="press mono-xs text-clay hover:underline">Show all</button>}
             </div>
-            <div className="mt-2 -mx-1 flex gap-2 overflow-x-auto px-1 pt-1 pb-2 scroll-px-1 [scrollbar-width:thin]">
+            <div className="mt-2 -mx-2 flex gap-2 overflow-x-auto px-2 pt-1 pb-2 scroll-px-2 [scrollbar-width:thin]">
               {sellers.map(({ o, c }) => {
                 const on = store === o.id
                 return (

@@ -102,7 +102,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
     <div className="h-dvh flex flex-col bg-background text-foreground">
       <header className="flex-none border-b border-border bg-background">
-        <div className="flex items-center gap-4 md:gap-8 px-4 md:px-6 h-14">
+        <div className="flex items-center gap-2 sm:gap-4 md:gap-8 px-3 sm:px-4 md:px-6 h-14">
           <a href="#thesis" className="flex items-center gap-2.5 flex-none" aria-label="Maritime Robotics Atlas, home">
             <svg viewBox="0 0 64 64" className="size-6" aria-hidden>
               <circle cx="20" cy="22" r="6" fill="currentColor" />
@@ -111,34 +111,35 @@ export default function App() {
               <path d="M20 22L44 20L32 44Z" fill="none" stroke="var(--clay)" strokeWidth="3" />
             </svg>
             <span className="font-semibold tracking-[-0.02em] text-[16px] leading-none whitespace-nowrap">
-              Maritime Robotics <span className="text-clay">Atlas</span>
+              {/* the narrowest phones drop the middle word so every header control stays on screen */}
+              Maritime <span className="max-[400px]:hidden">Robotics </span><span className="text-clay">Atlas</span>
             </span>
           </a>
-          <nav aria-label="Sections" className="hidden md:block flex-1 min-w-0 overflow-x-auto self-end">
+          <nav aria-label="Sections" className="hidden min-[1280px]:block flex-1 min-w-0 overflow-x-auto self-end">
             <Segmented id="nav" label="Sections" value={tab} onChange={(v) => go(v)} options={TABS} className="border-b-0" />
           </nav>
-          <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+          <div className="ml-auto flex items-center gap-1 sm:gap-2">
             <button type="button" onClick={() => setFind(true)} aria-label="Search the atlas" aria-keyshortcuts="/ Control+K Meta+K"
-              className="press inline-flex items-center gap-2 h-9 px-2.5 lg:pr-2 border border-border text-text-3 hover:text-foreground hover:border-text-3 text-[13px]">
+              className="press inline-flex items-center gap-2 h-9 px-2.5 min-[1340px]:pr-2 border border-border text-text-3 hover:text-foreground hover:border-text-3 text-[13px]">
               <Search className="size-4" aria-hidden />
-              <span className="hidden lg:inline">Search</span>
-              <kbd className="hidden lg:grid place-items-center mono-xs h-5 min-w-5 px-1 border border-border text-text-3">/</kbd>
+              <span className="hidden min-[1340px]:inline">Search</span>
+              <kbd className="hidden min-[1340px]:grid place-items-center mono-xs h-5 min-w-5 px-1 border border-border text-text-3">/</kbd>
             </button>
             <ContributeMenu go={go} live={live} />
-            <span className="hidden xl:inline mono-xs text-text-3 ml-1" title={live ? "Reading the shared database" : "Showing the bundled copy"}>
+            <span className="hidden min-[1500px]:inline mono-xs text-text-3 ml-1" title={live ? "Reading the shared database" : "Showing the bundled copy"}>
               <span aria-hidden className={live ? "inline-block size-1.5 rounded-full bg-good align-middle mr-1" : "inline-block size-1.5 rounded-full bg-watch align-middle mr-1"} /> {live ? "Live data" : "Offline copy"}
             </span>
             <button type="button" onClick={() => (owner ? (localStorage.removeItem(OWNER_KEY), setOwner(false)) : setOwnerOpen(true))}
               aria-label={owner ? "Leave owner mode" : "Owner sign-in"} title={owner ? "Owner mode is on. Click to leave." : "Owner sign-in"}
-              className={owner ? "press inline-flex items-center gap-1.5 h-10 px-2 text-clay" : "press grid place-items-center size-10 text-text-3 hover:text-foreground"}>
+              className={owner ? "press inline-flex items-center gap-1.5 h-10 px-2 text-clay" : "press grid place-items-center size-9 sm:size-10 text-text-3 hover:text-foreground"}>
               {owner ? <><LockOpen className="size-4" /><span className="mono-xs hidden sm:inline">Owner</span></> : <Lock className="size-4" />}
             </button>
-            <button type="button" onClick={() => setDark(!dark)} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} className="press grid place-items-center size-10 text-text-2 hover:text-foreground">
+            <button type="button" onClick={() => setDark(!dark)} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} className="press grid place-items-center size-9 sm:size-10 text-text-2 hover:text-foreground">
               {dark ? <Sun className="size-5" /> : <Moon className="size-5" />}
             </button>
           </div>
         </div>
-        <nav aria-label="Sections" className="md:hidden overflow-x-auto px-2 [scrollbar-width:none] fade-x">
+        <nav aria-label="Sections" className="min-[1280px]:hidden overflow-x-auto px-2 md:px-4 [scrollbar-width:none] fade-x">
           <Segmented id="navm" label="Sections" value={tab} onChange={(v) => go(v)} options={TABS} className="border-b-0" />
         </nav>
       </header>

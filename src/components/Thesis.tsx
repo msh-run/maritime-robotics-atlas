@@ -210,7 +210,7 @@ function EntryPoints() {
     <Slide n={6} eyebrow="Five entry points" title="Pick the door that matches the product and the cash runway.">
       <div className="mt-auto grid gap-px border bg-border min-[861px]:grid-cols-5">
         {e.map((x, i) => (
-          <div key={x.k} className={cn("flex flex-col gap-3 bg-background p-4 min-[861px]:min-h-[260px] min-[861px]:p-5", i === 2 && "bg-clay-bg")}>
+          <div key={x.k} className={cn("flex flex-col gap-3 bg-background p-4 min-[861px]:min-h-[260px] min-[861px]:p-5", i === 2 && "bg-clay-solid")}>
             <div className="mono text-text-3">{String(i + 1).padStart(2, "0")}</div>
             <div className="text-xl font-semibold tracking-[-0.02em]">{x.k}</div>
             <div className="text-text-2">{x.d}</div>
@@ -307,7 +307,7 @@ function Journey() {
     <Slide n={9} eyebrow="The buyer's journey" title="Six stages. Each has a gate the customer signs off.">
       <ol className="mt-auto grid gap-px border bg-border min-[861px]:grid-cols-6">
         {STAGES.map((s, i) => (
-          <li key={s.k} className={cn("flex flex-col gap-3 bg-background p-4 min-[861px]:min-h-[260px] min-[861px]:p-5", i === 3 && "bg-clay-bg")}>
+          <li key={s.k} className={cn("flex flex-col gap-3 bg-background p-4 min-[861px]:min-h-[260px] min-[861px]:p-5", i === 3 && "bg-clay-solid")}>
             <div className="mono text-text-3">{String(i + 1).padStart(2, "0")}</div>
             <div className="h-[3px] w-full" style={{ background: `color-mix(in srgb, var(--clay) ${25 + i * 15}%, var(--line))` }} />
             <div className="text-xl font-semibold tracking-[-0.02em]">{s.k}</div>
@@ -334,7 +334,7 @@ function FirstDeployment() {
       <div className="mt-auto grid gap-6">
         <ol className="grid gap-px border bg-border min-[861px]:grid-cols-5">
           {steps.map((x, i) => (
-            <li key={x.k} className={cn("relative flex flex-col gap-3 bg-background p-4 min-[861px]:min-h-[220px] min-[861px]:p-5", i === steps.length - 1 && "bg-clay-bg")}>
+            <li key={x.k} className={cn("relative flex flex-col gap-3 bg-background p-4 min-[861px]:min-h-[220px] min-[861px]:p-5", i === steps.length - 1 && "bg-clay-solid")}>
               <span className="mono text-text-3">{x.w}</span>
               <div className="text-xl font-semibold tracking-[-0.02em]">{x.k}</div>
               <div className="text-text-2">{x.d}</div>

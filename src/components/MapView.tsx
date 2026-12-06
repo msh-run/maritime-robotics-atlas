@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useImperativeHandle, useRef } from "react"
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react"
 import * as maplibregl from "maplibre-gl"
 import "maplibre-gl/dist/maplibre-gl.css"
 import { KIND, MECH, ROLE, logoUrl, type Index, type Mech, type Org, type Role } from "@/lib/atlas"
@@ -102,8 +102,12 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(p, ref) {
     },
   }))
 
+  const [failed, setFailed] = useState(false)
   useEffect(() => {
-    const m = new maplibregl.Map({
+    // the map needs WebGL; when a browser can't start it, show a way forward instead of a blank panel
+    let m: maplibregl.Map
+    try {
+      m = new maplibregl.Map({
       container: box.current!,
       style: styleUrl(darkRef.current),
       bounds: REGIONS[0].b,
@@ -113,7 +117,11 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(p, ref) {
       attributionControl: { compact: true },
       renderWorldCopies: false,
       touchPitch: false,
-    })
+      })
+    } catch {
+      setFailed(true)
+      return
+    }
     m.touchZoomRotate.disableRotation()
     m.dragRotate.disable()
     map.current = m
@@ -271,6 +279,18 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(p, ref) {
   return (
     <div className="absolute inset-0">
       <div ref={box} className="h-full w-full" />
+      {failed && (
+        <div role="status" className="absolute inset-0 grid place-items-center bg-background p-6 text-center">
+          <div className="max-w-[40ch]">
+            <p className="text-[22px] font-semibold tracking-[-0.02em]">This browser couldn't start the map.</p>
+            <p className="mt-2 text-text-2">The same organizations and connections are in the Directory and the Network view.</p>
+            <div className="mt-5 flex flex-wrap justify-center gap-2">
+              <a href="#directory" className="press inline-flex items-center h-10 px-4 bg-clay text-on-clay hover:bg-clay-strong text-[13px] font-medium">Open the Directory</a>
+              <a href="#network" className="press inline-flex items-center h-10 px-4 border border-border text-[13px] hover:border-text-3">Open the Network</a>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 })

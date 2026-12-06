@@ -48,6 +48,7 @@
   --color-clay-strong: var(--clay-strong);
   --color-clay-bg: var(--clay-bg);
   --color-on-clay: var(--on-clay);
+  --color-clay-solid: var(--clay-solid);
   --color-good: var(--good);
   --color-good-bg: var(--good-bg);
   --color-bad: var(--bad);
@@ -97,6 +98,7 @@
   --clay: #1f5fbf;
   --clay-strong: #194f9f;
   --on-clay: #ffffff;
+  --clay-solid: color-mix(in srgb, var(--clay) 12%, var(--bg));
   --clay-bg: color-mix(in srgb, #1f5fbf 12%, transparent);
   --good: #1f5fbf;
   --good-bg: color-mix(in srgb, #1f5fbf 12%, transparent);
@@ -146,6 +148,7 @@
   --clay: #4c9bff;
   --clay-strong: #73b1ff;
   --on-clay: #0c0a08;
+  --clay-solid: color-mix(in srgb, var(--clay) 14%, var(--bg));
   --clay-bg: color-mix(in srgb, #4c9bff 14%, transparent);
   --good: #4c9bff;
   --good-bg: color-mix(in srgb, #4c9bff 14%, transparent);
