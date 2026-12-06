@@ -56,7 +56,7 @@ export function Directory({ atlas, ix, live, owner, sel, setSel, onChange }: {
             <div>
               <div className="mono-xs text-clay">Directory</div>
               <h1 className="mt-2 text-[32px] leading-tight font-semibold tracking-tight">{atlas.orgs.length} organizations, {ix.links.length} connections</h1>
-              <p className="mt-1 text-text-2 text-[13px]">Every entry carries a public source. {live ? (owner ? "Owner mode: you can delete entries." : "Anyone with the passcode can add entries; only the owner can delete.") : "Offline copy: editing is unavailable."}</p>
+              <p className="mt-1 text-text-2 text-[13px]">Every entry carries a public source. {live ? (owner ? "Owner mode: you can delete entries." : "Anyone can add entries; only the owner can delete.") : "Offline copy: editing is unavailable."}</p>
             </div>
             <button type="button" disabled={!live} onClick={() => (setForm(!form), setErr(null))} className="press inline-flex items-center gap-2 h-10 px-4 bg-clay text-white text-[13px] font-medium disabled:opacity-40">
               <Plus className="size-4" aria-hidden /> {tab === "orgs" ? "Add organization" : "Add connection"}

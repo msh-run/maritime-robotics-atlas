@@ -17,8 +17,8 @@ A systems view of robotics in North American maritime production: who builds shi
 
 - Vite, React and Tailwind; MapLibre on OpenFreeMap; D3
 - Vercel Functions (`api/atlas.js`) on Supabase Postgres through the restricted `atlas_app` role
-- `middleware.js`: a passcode gate on the whole site (`SITE_PASSCODE`)
-- Contributions: anyone with the passcode can add organizations, connections, marketplace listings and library documents. Only the owner can delete. Deletes need the `OWNER_KEY` (entered once via the lock icon in the header, kept in that browser) and run on a separate `atlas_owner` database role; the public `atlas_app` role has no delete permission at all (`supabase/004_owner_delete.sql`).
+- Public: no passcode. Also served at https://www.greendeck.io/maritime-robotics-atlas through a rewrite in the GreenDeck site. Pages send `noindex` so search engines skip it.
+- Contributions: anyone can add organizations, connections, marketplace listings and library documents. Only the owner can delete. Deletes need the `OWNER_KEY` (entered once via the lock icon in the header, kept in that browser) and run on a separate `atlas_owner` database role; the public `atlas_app` role has no delete permission at all (`supabase/004_owner_delete.sql`).
 
 ## Data
 
@@ -39,4 +39,4 @@ npm run dev                                       # Vite proxies /api to :3001
 
 ## Deploy
 
-Vercel project `maritime-robotics-atlas`. Pushes to `main` deploy to production automatically; other branches get preview deployments. Env vars: `DATABASE_URL`, `SITE_PASSCODE`, `OWNER_KEY`, `OWNER_DATABASE_URL` (production only).
+Vercel project `maritime-robotics-atlas`. Pushes to `main` deploy to production automatically; other branches get preview deployments. Env vars: `DATABASE_URL`, `OWNER_KEY`, `OWNER_DATABASE_URL` (production only).

@@ -419,7 +419,7 @@ function ReadingList({ docs, ids, setIds, onClose }: { docs: Publication[]; ids:
             <button type="button" onClick={copy} className="press w-full inline-flex items-center justify-center gap-2 h-10 bg-clay text-white text-[13px] font-medium">
               {copied ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />} {copied ? "Link copied" : "Copy share link"}
             </button>
-            <p className="text-[12px] text-text-3">Anyone with the site passcode can open this link to see your list.</p>
+            <p className="text-[12px] text-text-3">Anyone with this link can open it to see your list.</p>
             <button type="button" onClick={() => confirm("Clear your reading list?") && setIds(() => [])} className="press w-full h-9 text-[13px] text-text-2 hover:text-bad">Clear list</button>
           </div>
         )}

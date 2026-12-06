@@ -1,4 +1,4 @@
-// Atlas API. Runs on the server only; the passcode middleware gates every /api request.
+// Atlas API. Runs on the server only. Reads and adds are public; deletes need OWNER_KEY.
 // DATABASE_URL uses the restricted atlas_app role: read everything and add organizations, connections, listings and documents. It cannot delete.
 // Deleting is owner-only: the request must carry the OWNER_KEY in an x-owner-key header, and runs on OWNER_DATABASE_URL (atlas_owner role).
 import postgres from "postgres"
