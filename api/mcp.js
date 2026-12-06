@@ -99,7 +99,7 @@ async function callTool(name, a = {}) {
     }
     case "atlas_overview":
       return toolResult({
-        name: NAME, about: ABOUT, counts: counts(ix), explore: `${BASE}/explore/`,
+        name: NAME, about: ABOUT, counts: counts(ix), explore: `${BASE}/explore`,
         perspectives: d.perspectives.map((p) => ({ id: p.id, label: p.label, question: p.question })),
         problems: d.problems.map((p) => ({ id: p.id, title: p.title, short: p.short, metric: `${p.metric} ${p.metric_label}` })),
         roles: Object.fromEntries(Object.entries(ROLES).map(([k, r]) => [k, { ...r, count: d.orgs.filter((o) => o.role === k).length }])),

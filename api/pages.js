@@ -51,7 +51,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:14px;font-si
 </head>
 <body>
 <main>
-<header class="top"><strong><a href="explore/" style="color:inherit;text-decoration:none">${NAME}</a></strong>
+<header class="top"><strong><a href="explore" style="color:inherit;text-decoration:none">${NAME}</a></strong>
 <a href="explore/organizations">Organizations</a><a href="explore/problems">Problems</a><a href="explore/perspectives">Perspectives</a>
 <a href="explore/marketplace">Marketplace</a><a href="explore/library">Library</a><a href="developers">For AI tools</a><a href="">Interactive atlas</a></header>
 ${body}
@@ -165,7 +165,7 @@ function homePage(ix) {
   return {
     title: "Explore", desc: ABOUT, body,
     ld: {
-      "@context": "https://schema.org", "@type": "Dataset", name: NAME, description: ABOUT, url: `${BASE}/explore/`, isAccessibleForFree: true,
+      "@context": "https://schema.org", "@type": "Dataset", name: NAME, description: ABOUT, url: `${BASE}/explore`, isAccessibleForFree: true,
       license: "https://creativecommons.org/licenses/by/4.0/", creator: { "@type": "Organization", name: "GreenDeck", url: "https://www.greendeck.io" },
       distribution: [
         { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${BASE}/api/atlas` },
@@ -209,7 +209,7 @@ function developersPage() {
   const mcp = `${BASE}/mcp`
   const body = `<h1>Use the atlas from your AI tool</h1>
 <p class="lede">The atlas is open and read-only for AI tools. There are three ways in, from no setup to full querying.</p>
-<h2>1. Paste a link</h2><p>Every organization, problem, perspective, listing, document and connection has its own plain page, for example <a href="org/saronic">org/saronic</a> or <a href="problem/workforce">problem/workforce</a>. Paste any of them, or <a href="explore/">the explore page</a>, into Claude, ChatGPT or Perplexity and ask questions. <a href="llms-full.txt">llms-full.txt</a> holds the whole atlas as one text file.</p>
+<h2>1. Paste a link</h2><p>Every organization, problem, perspective, listing, document and connection has its own plain page, for example <a href="org/saronic">org/saronic</a> or <a href="problem/workforce">problem/workforce</a>. Paste any of them, or <a href="explore">the explore page</a>, into Claude, ChatGPT or Perplexity and ask questions. <a href="llms-full.txt">llms-full.txt</a> holds the whole atlas as one text file.</p>
 <h2>2. Add the AI connector (MCP)</h2><p>Connector address: <code>${mcp}</code>. No sign-in. Read-only.</p>
 <ul>
 <li><strong>Claude</strong> (claude.ai or desktop): Customize → Connectors → Add custom connector, paste the address. Claude Code: <code>claude mcp add --transport http maritime-atlas ${mcp}</code></li>
@@ -241,7 +241,7 @@ function llms(ix) {
 ${c.organizations} organizations, ${c.connections} sourced connections, ${c.problems} problems, ${c.perspectives} stakeholder perspectives, ${c.listings} marketplace listings (no prices) and ${c.documents} library documents. Every item has a public source link. Items marked added_by_visitor are unverified. Data license CC BY 4.0.
 
 ## Read
-- [Explore](${BASE}/explore/): overview with links to every page
+- [Explore](${BASE}/explore): overview with links to every page
 - [Everything as one text file](${BASE}/llms-full.txt)
 - [Organizations](${BASE}/explore/organizations)
 - [Problems](${BASE}/explore/problems)
@@ -268,7 +268,7 @@ ${ix.data.problems.map((p) => `- [${p.title}](${pageUrl("problem", p.id)}): ${p.
 }
 function llmsFull(ix) {
   const d = ix.data
-  const parts = [`# ${NAME}: full text\n\n${ABOUT}\n\nGenerated ${new Date().toISOString().slice(0, 10)} from the live database. Source pages: ${BASE}/explore/. Items marked visitor-added are unverified.\n`]
+  const parts = [`# ${NAME}: full text\n\n${ABOUT}\n\nGenerated ${new Date().toISOString().slice(0, 10)} from the live database. Source pages: ${BASE}/explore. Items marked visitor-added are unverified.\n`]
   parts.push("\n# Perspectives\n", ...d.perspectives.map((p) => markdown(ix, "perspective", p.id)))
   parts.push("\n# Problems\n", ...d.problems.map((p) => markdown(ix, "problem", p.id)))
   parts.push("\n# Organizations\n", ...d.orgs.map((o) => markdown(ix, "org", o.id)))
@@ -278,7 +278,7 @@ function llmsFull(ix) {
 }
 function sitemap(ix) {
   const d = ix.data
-  const urls = ["", "explore/", "developers", ...["organizations", "problems", "perspectives", "connections", "marketplace", "library"].map((x) => `explore/${x}`),
+  const urls = ["", "explore", "developers", ...["organizations", "problems", "perspectives", "connections", "marketplace", "library"].map((x) => `explore/${x}`),
     ...d.orgs.map((o) => `org/${encodeURIComponent(o.id)}`), ...d.problems.map((p) => `problem/${p.id}`), ...d.perspectives.map((p) => `perspective/${p.id}`),
     ...d.offerings.map((x) => `listing/${encodeURIComponent(x.id)}`), ...d.publications.map((x) => `doc/${encodeURIComponent(x.id)}`), ...d.links.map((l) => `connection/${l.id}`)]
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${esc(`${BASE}/${u}`)}</loc></url>`).join("\n")}\n</urlset>\n`
@@ -318,12 +318,12 @@ export async function GET(req) {
     }
     out = render(ix, id)
     path = `${p}/${encodeURIComponent(id)}`
-  } else if (p === "home") (out = homePage(ix)), (path = "explore/")
+  } else if (p === "home") (out = homePage(ix)), (path = "explore")
   else if (p === "developers") (out = developersPage()), (path = "developers")
   else if (p === "list") (out = listPage(ix, id)), (path = `explore/${id}`)
   if (!out) {
-    const body = `<h1>Not found</h1><p>That page is not in the atlas. Try <a href="explore/">the explore page</a> or search with the <a href="developers">API</a>.</p>`
-    return new Response(page({ title: "Not found", desc: "Not found", path: "explore/", body, root }), { status: 404, headers: hdr("text/html; charset=utf-8") })
+    const body = `<h1>Not found</h1><p>That page is not in the atlas. Try <a href="explore">the explore page</a> or search with the <a href="developers">API</a>.</p>`
+    return new Response(page({ title: "Not found", desc: "Not found", path: "explore", body, root }), { status: 404, headers: hdr("text/html; charset=utf-8") })
   }
   return new Response(page({ ...out, path, root }), { headers: hdr("text/html; charset=utf-8") })
 }
