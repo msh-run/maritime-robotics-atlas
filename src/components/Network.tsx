@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import * as d3 from "d3"
 import { Segmented } from "./Segmented"
+import { ArchifyPanel, MAX_PICK, mapSet } from "./ArchifyPanel"
 import { LensCard, MechLine, OrgDrawer, Swatch } from "./Shared"
 import { KIND, MECH, MECHS, ROLES, logoUrl, type Atlas, type Index, type Perspective, type Role } from "@/lib/atlas"
 
@@ -29,10 +30,18 @@ function layout(ix: Index, mode: "flow" | "web", w: number, h: number) {
   return Object.fromEntries(nodes.map((n) => [n.id, n])) as Record<string, N>
 }
 
-export function Network({ atlas, ix, persp, focus, sel, setSel }: {
+/** #network/pick=gecko,navsea&near=1 reopens a stakeholder selection. */
+function readPick(sub: string | null) {
+  // fall back to this tab's last selection, so leaving the Network tab and coming back keeps it
+  const p = new URLSearchParams(sub?.startsWith("pick=") ? sub : sessionStorage.getItem("atlas-pick") || "")
+  return { ids: (p.get("pick") || "").split(",").map((s) => s.trim()).filter(Boolean).slice(0, MAX_PICK), near: p.get("near") === "1" }
+}
+
+export function Network({ atlas, ix, persp, focus, sel, setSel, sub, nav }: {
   atlas: Atlas; ix: Index; persp: Perspective | null
   focus: { core: Set<string>; near: Set<string> } | null
   sel: string | null; setSel: (id: string | null) => void
+  sub?: string | null; nav?: number
 }) {
   const box = useRef<HTMLDivElement>(null)
   const svg = useRef<SVGSVGElement>(null)
@@ -40,6 +49,20 @@ export function Network({ atlas, ix, persp, focus, sel, setSel }: {
   const [mode, setMode] = useState<"flow" | "web">("flow")
   const [hover, setHover] = useState<string | null>(null)
   const [tf, setTf] = useState(d3.zoomIdentity)
+  const [picked, setPicked] = useState<string[]>(() => readPick(sub ?? null).ids)
+  const [near, setNear] = useState(() => readPick(sub ?? null).near)
+  useEffect(() => {
+    const r = readPick(sub ?? null)
+    if (r.ids.length) (setPicked(r.ids), setNear(r.near))
+  }, [sub, nav])
+  // keep the selection in the address so it can be shared; replaceState doesn't fire hashchange
+  useEffect(() => {
+    const h = picked.length ? `#network/pick=${picked.map(encodeURIComponent).join(",")}${near ? "&near=1" : ""}` : "#network"
+    if (window.location.hash !== h) history.replaceState(null, "", h)
+    sessionStorage.setItem("atlas-pick", h.replace(/^#network\/?/, ""))
+  }, [picked, near])
+  const mapped = useMemo(() => (picked.length ? mapSet(ix, picked, near) : null), [ix, picked, near])
+  const pickSet = useMemo(() => new Set(picked), [picked])
 
   useEffect(() => {
     const ro = new ResizeObserver(([e]) => setSize({ w: Math.max(320, e.contentRect.width), h: Math.max(420, e.contentRect.height) }))
@@ -59,14 +82,15 @@ export function Network({ atlas, ix, persp, focus, sel, setSel }: {
   }, [W, size.w, size.h])
 
   const act = hover ?? sel
-  const near = useMemo(() => {
+  const nearAct = useMemo(() => {
     if (!act) return null
     const s = new Set([act])
     for (const l of ix.byOrg[act] ?? []) s.add(l.source === act ? l.target : l.source)
     return s
   }, [act, ix])
-  const lit = (id: string) => (near ? near.has(id) : focus ? focus.core.has(id) || focus.near.has(id) : true)
-  const linkLit = (s: string, t: string) => (act ? s === act || t === act : focus ? focus.core.has(s) || focus.core.has(t) : true)
+  const lit = (id: string) => (nearAct ? nearAct.has(id) : mapped ? mapped.set.has(id) : focus ? focus.core.has(id) || focus.near.has(id) : true)
+  const linkLit = (s: string, t: string) =>
+    act ? s === act || t === act : mapped ? mapped.set.has(s) && mapped.set.has(t) : focus ? focus.core.has(s) || focus.core.has(t) : true
   const pad = Math.min(110, W * 0.1)
 
   return (
@@ -78,6 +102,7 @@ export function Network({ atlas, ix, persp, focus, sel, setSel }: {
             ? "Flow lines organizations up from capital, through robotics and suppliers, into the shipyards and the Navy. Read it left to right to see how money becomes ships."
             : "Web clusters organizations by how tightly they are connected. Hubs sit in the middle; bigger circles have more connections."}
         </p>
+        <ArchifyPanel ix={ix} picked={picked} setPicked={setPicked} near={near} setNear={setNear} sel={sel} />
         {persp && <div className="hidden md:block"><LensCard p={persp} compact /></div>}
         <div className="hidden md:block space-y-1.5 text-[13px]">
           {ROLES.map((r) => <div key={r.k} className="flex items-center gap-2"><Swatch role={r.k} />{r.plural}</div>)}
@@ -129,7 +154,7 @@ export function Network({ atlas, ix, persp, focus, sel, setSel }: {
             {Object.values(pos).map((n) => {
               const o = ix.org[n.id]
               const on = lit(n.id)
-              const label = on && (n.r > 11 || (near && near.has(n.id)) || n.id === sel)
+              const label = on && (n.r > 11 || (nearAct && nearAct.has(n.id)) || n.id === sel || pickSet.has(n.id) || (mapped && mapped.set.size <= 45 && mapped.set.has(n.id)))
               return (
                 <g
                   key={n.id}
@@ -153,6 +178,7 @@ export function Network({ atlas, ix, persp, focus, sel, setSel }: {
                   ) : (
                     <circle r={n.r} fill={`var(--r-${n.role})`} stroke={n.id === sel ? "var(--clay)" : "var(--card)"} strokeWidth={n.id === sel ? 3 : 1.5} />
                   )}
+                  {pickSet.has(n.id) && <circle r={n.r + 7} fill="none" stroke="var(--clay)" strokeWidth={2} strokeDasharray="4 3" style={{ pointerEvents: "none" }} />}
                   {label && (
                     <text y={n.r + 13} textAnchor="middle" fontSize={12} fill="var(--text)" stroke="var(--bg)" strokeWidth={3} paintOrder="stroke" style={{ pointerEvents: "none" }}>
                       {o.short || o.name}

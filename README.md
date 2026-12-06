@@ -6,7 +6,11 @@ A systems view of robotics in North American maritime production: who builds shi
 
 - **Thesis**: a 12-slide, vendor-neutral deck on how a robotics company enters and scales in maritime production.
 - **System map**: 61 organizations on a map, with connections drawn as arcs colored by mechanism: money, contracts, work and oversight. Selecting an org shows its sourced connections and its shortest path to the Navy.
-- **Network**: a force graph with a Flow layout (capital → robotics → suppliers → shipyards → government) and a Web layout.
+- **Network**: a force graph with a Flow layout (capital → robotics → suppliers → shipyards → government) and a Web layout. **Map stakeholders** lets a visitor pick organizations (search, or click a circle and choose Add), optionally add their direct connections, and highlight that subset. The selection lives in the address (`#network/pick=gecko,navsea&near=1`) so it can be shared. From there:
+  - **Open in Archify** opens `api/archify?ids=…&near=1`, an interactive [Archify](https://github.com/tt-a1i/archify) diagram drawn from atlas data only, with orgs on a ring grouped by role, guided views per mechanism (money, contracts, work, oversight), and a sources card. Rendered on the server by the vendored Archify CLI in `vendor/archify` (Apache-2.0); no AI model is involved.
+  - **Archify file** downloads the same diagram as Archify's architecture JSON (`&format=json`); `archify render architecture stakeholder-map.architecture.json` draws it locally.
+  - **Copy prompt** copies an instruction plus that JSON for an AI agent that has Archify installed (`&format=prompt`).
+  - Limits: 30 picks, 45 organizations once direct connections are added (best-connected first). Diagram logic is in `lib/archify.js`.
 - **Problems**: 10 sourced problems. Each one lists who owns it, who feels it, who is working on it and who pays for fixes, plus the money flowing into the fix.
 - **Directory**: org and connection tables with add and delete. A new org needs a source URL.
 - **Marketplace**: 88 sourced listings (products, software, services, shipyard capacity, programs, policy, training, capital) grouped by role, with per-organization storefronts. No prices or dollar figures; `scripts/seed.py` rejects any listing containing `$`. Visitors can add listings (source link required, no `$`); only the owner can remove them.

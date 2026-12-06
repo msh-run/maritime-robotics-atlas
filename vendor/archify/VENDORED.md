@@ -1,0 +1,1 @@
+Archify v3.3.5 renderer, vendored from https://github.com/tt-a1i/archify at commit 500ada0 (Apache-2.0; see LICENSE and NOTICE). Trimmed to what `archify render` needs: modules/, examples/, pr/, delta/, recipes/, references/ and SKILL.md removed. Used by api/archify.js.
