@@ -65,21 +65,25 @@ export function Landing({ atlas, go, live, dark, setDark, onAi, onPersp }: {
   return (
     <div className="h-dvh overflow-y-auto bg-background text-foreground">
       <header className="sticky top-0 z-10 border-b border-border bg-background/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-14 max-w-[1240px] items-center gap-3 px-4 md:px-8">
-          <span className="flex items-center gap-2.5">
+        <div className="mx-auto flex h-14 max-w-[1240px] items-center gap-2 px-3 sm:gap-3 sm:px-4 md:px-8">
+          <span className="flex flex-none items-center gap-2.5">
             <Mark />
             <span className="font-semibold tracking-[-0.02em] text-[16px] leading-none whitespace-nowrap">
-              Maritime <span className="max-[400px]:hidden">Robotics </span><span className="text-clay">Atlas</span>
+              <span className="max-[359px]:hidden">Maritime </span><span className="max-[400px]:hidden">Robotics </span><span className="text-clay">Atlas</span>
             </span>
           </span>
-          <div className="ml-auto flex items-center gap-1 sm:gap-2">
+          <div className="ml-auto flex items-center gap-0.5 sm:gap-2">
+            <button type="button" onClick={() => go("thesis")}
+              className="press h-9 px-2 text-[13px] text-text-2 hover:text-foreground underline decoration-border underline-offset-4 hover:decoration-clay whitespace-nowrap">
+              <span className="max-[520px]:hidden">Read the thesis</span><span className="min-[521px]:hidden">Thesis</span>
+            </button>
             <button type="button" onClick={() => setDark(!dark)} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-              className="press grid place-items-center size-10 text-text-2 hover:text-foreground">
+              className="press grid place-items-center size-9 sm:size-10 text-text-2 hover:text-foreground">
               {dark ? <Sun className="size-5" /> : <Moon className="size-5" />}
             </button>
             <button type="button" onClick={() => go("map")}
-              className="press inline-flex items-center gap-1.5 h-9 px-3 border border-border hover:border-clay text-[13px] font-medium">
-              View Atlas <ArrowRight className="size-3.5" aria-hidden />
+              className="press inline-flex flex-none items-center gap-1.5 h-9 px-2.5 sm:px-3 border border-border hover:border-clay text-[13px] font-medium whitespace-nowrap">
+              View Atlas <ArrowRight className="size-3.5 max-[359px]:hidden" aria-hidden />
             </button>
           </div>
         </div>
