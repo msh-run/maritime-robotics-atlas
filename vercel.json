@@ -3,5 +3,26 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "headers": [{ "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }]
+  "rewrites": [
+    { "source": "/mcp", "destination": "/api/mcp" },
+    { "source": "/mcp/", "destination": "/api/mcp" },
+    { "source": "/robots.txt", "destination": "/api/pages?p=robots" },
+    { "source": "/sitemap.xml", "destination": "/api/pages?p=sitemap" },
+    { "source": "/llms.txt", "destination": "/api/pages?p=llms" },
+    { "source": "/llms-full.txt", "destination": "/api/pages?p=llms-full" },
+    { "source": "/developers", "destination": "/api/pages?p=developers&d=1" },
+    { "source": "/explore", "destination": "/api/pages?p=home&d=1" },
+    { "source": "/explore/", "destination": "/api/pages?p=home&d=2" },
+    { "source": "/explore/:list", "destination": "/api/pages?p=list&id=:list&d=2" },
+    { "source": "/:type(org|problem|perspective|listing|doc|connection)/:id.md", "destination": "/api/pages?p=:type&id=:id&format=md&d=2" },
+    { "source": "/:type(org|problem|perspective|listing|doc|connection)/:id", "destination": "/api/pages?p=:type&id=:id&d=2" },
+    { "source": "/api/openapi.json", "destination": "/api/v1?r=openapi" },
+    { "source": "/api/v1/:r", "destination": "/api/v1?r=:r" },
+    { "source": "/api/v1/:r/:id", "destination": "/api/v1?r=:r&id=:id" },
+    { "source": "/data/atlas.json", "destination": "/api/v1?r=all" },
+    { "source": "/data/:t.csv", "destination": "/api/v1?r=csv&t=:t" }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [{ "key": "X-Content-Type-Options", "value": "nosniff" }] }
+  ]
 }

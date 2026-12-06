@@ -3,13 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="A sourced systems view of robotics in North American maritime production: shipyards, uncrewed builders, robotics companies, suppliers, investors and the Navy and Canadian programs that connect them." />
+    <link rel="canonical" href="https://www.greendeck.io/maritime-robotics-atlas/" />
+    <link rel="alternate" type="text/plain" title="Atlas guide for AI tools" href="llms.txt" />
+    <meta property="og:title" content="Maritime Robotics Atlas" />
+    <meta property="og:description" content="Who builds, buys, funds and automates maritime production in North America, and how they connect. Readable by people and AI tools." />
     <meta name="theme-color" content="#0c0a08" />
     <title>Maritime Robotics Atlas</title>
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Plain summary for AI tools and readers without JavaScript. The app replaces it when it loads. -->
+      <style>.pre{max-width:760px;margin:0 auto;padding:32px 20px;font:16px/1.6 system-ui,sans-serif;color:#c9c2b6;opacity:0;animation:pre-in .2s 2.5s forwards}.pre a{color:#4c9bff}.pre h1{color:#f2eee6;font-size:28px}@keyframes pre-in{to{opacity:1}}</style>
+      <main class="pre">
+        <h1>Maritime Robotics Atlas</h1>
+        <p>A sourced systems view of robotics in North American maritime production: who builds ships (crewed and uncrewed), which robotics and automation companies sell into shipyards, who supplies and trains, who funds it, and how Navy and Canadian government programs tie it together.</p>
+        <p>Pick a perspective (Navy buyer, prime shipyard, uncrewed builder, robotics company, supplier or integrator, investor), see the problems from that seat, then follow the sourced connections (money, contracts, work and oversight) between organizations. A marketplace lists what each organization offers, without prices, and a library summarizes the laws, orders, strategies, standards and oversight reports that shape the market.</p>
+        <ul>
+          <li><a href="explore/">Explore every organization, problem, perspective, listing and document as plain pages</a></li>
+          <li><a href="explore/perspectives">Perspectives</a> · <a href="explore/problems">Problems</a> · <a href="explore/organizations">Organizations</a> · <a href="explore/connections">Connections</a> · <a href="explore/marketplace">Marketplace</a> · <a href="explore/library">Library</a></li>
+          <li><a href="developers">Use the atlas from Claude, ChatGPT or Perplexity</a>: MCP connector at https://www.greendeck.io/maritime-robotics-atlas/mcp</li>
+          <li><a href="llms-full.txt">The whole atlas as one text file</a> · <a href="api/atlas">JSON</a> · <a href="api/openapi.json">OpenAPI spec</a></li>
+        </ul>
+        <p>This page is interactive and needs JavaScript. The links above work without it.</p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

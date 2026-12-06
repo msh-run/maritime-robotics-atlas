@@ -17,8 +17,17 @@ A systems view of robotics in North American maritime production: who builds shi
 
 - Vite, React and Tailwind; MapLibre on OpenFreeMap; D3
 - Vercel Functions (`api/atlas.js`) on Supabase Postgres through the restricted `atlas_app` role
-- Public: no passcode. Also served at https://www.greendeck.io/maritime-robotics-atlas through a rewrite in the GreenDeck site. Pages send `noindex` so search engines skip it.
+- Public: no passcode. Also served at https://www.greendeck.io/maritime-robotics-atlas through a rewrite in the GreenDeck site. Open to search engines and AI assistants (see below).
 - Contributions: anyone can add organizations, connections, marketplace listings and library documents. Only the owner can delete. Deletes need the `OWNER_KEY` (entered once via the lock icon in the header, kept in that browser) and run on a separate `atlas_owner` database role; the public `atlas_app` role has no delete permission at all (`supabase/004_owner_delete.sql`).
+
+## For AI tools and headless use
+
+Guide: https://www.greendeck.io/maritime-robotics-atlas/developers
+
+- **Readable pages** (`api/pages.js`): every organization, problem, perspective, listing, document and connection has a plain HTML page with JSON-LD, e.g. `/org/saronic`, `/problem/workforce`, `/explore/library`. Add `.md` for Markdown (`/org/saronic.md`). Also `/robots.txt`, `/sitemap.xml`, `/llms.txt` and `/llms-full.txt` (the whole atlas as one text file). All are rendered live from the database and cached for 5 minutes. `index.html` carries a static summary for readers that don't run JavaScript.
+- **Open API** (`api/v1.js`): read-only JSON, no key, CORS on. `/api/v1/search`, `/api/v1/orgs[/<id>]`, `/api/v1/links`, `/api/v1/path?from=&to=`, `/api/v1/problems`, `/api/v1/perspectives`, `/api/v1/offerings`, `/api/v1/publications`, `/api/v1/vocab`. CSV at `/data/<table>.csv`. Spec at `/api/openapi.json`.
+- **MCP connector** (`api/mcp.js`): remote MCP server at `/mcp`, Streamable HTTP, stateless, no auth, read-only. Tools: `search` and `fetch` (the pair ChatGPT deep research needs), `atlas_overview`, `get_organization`, `list_organizations`, `find_path`, `list_connections`, `get_problem`, `get_perspective`, `list_listings`, `list_documents`. Visitor-added items come back with `added_by_visitor: true`.
+- Shared read logic lives in `lib/core.js`. Routes are rewrites in `vercel.json`.
 
 ## Data
 

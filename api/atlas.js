@@ -28,7 +28,7 @@ async function isOwner(req) {
 }
 
 const json = (data, status = 200) =>
-  new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } })
+  new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", "cache-control": "no-store", "access-control-allow-origin": "*" } })
 const bad = (msg, status = 400) => json({ error: msg }, status)
 
 const ROLES = ["government", "shipyard", "autonomy", "robotics", "enabler", "capital"]
