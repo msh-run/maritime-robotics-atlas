@@ -3,7 +3,7 @@ import { Search, SlidersHorizontal, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { MapView, REGIONS, type MapHandle } from "./MapView"
 import { LensCard, MechLine, OrgDrawer, OrgIcon, Swatch } from "./Shared"
-import { KIND, MECHS, ROLES, type Atlas, type Index, type Mech, type Perspective, type Role } from "@/lib/atlas"
+import { KIND, MECHS, ROLES, subOrgs, type Atlas, type Index, type Mech, type Perspective, type Role } from "@/lib/atlas"
 
 const allRoles = Object.fromEntries(ROLES.map((r) => [r.k, true])) as Record<Role, boolean>
 const allMechs = Object.fromEntries(MECHS.map((m) => [m.k, true])) as Record<Mech, boolean>
@@ -17,6 +17,9 @@ export function MapPage({ atlas, ix, dark, persp, focus, sel, setSel }: {
   const [roles, setRoles] = useState(allRoles)
   const [mechs, setMechs] = useState(allMechs)
   const [q, setQ] = useState("")
+  const [scope, setScope] = useState<"all" | "sub">(() => (location.hash.includes("scope=sub") ? "sub" : "all"))
+  const sub = useMemo(() => subOrgs(atlas), [atlas])
+  const only = scope === "sub" ? sub : null
   const [path, setPath] = useState<string[] | null>(null)
   const [pane, setPane] = useState(false) // mobile filter pane
   const mobile = () => window.matchMedia("(max-width: 767px)").matches
@@ -25,6 +28,7 @@ export function MapPage({ atlas, ix, dark, persp, focus, sel, setSel }: {
     const s = q.trim().toLowerCase()
     return atlas.orgs
       .filter((o) => roles[o.role])
+      .filter((o) => !only || only.has(o.id))
       .filter((o) => !s || `${o.name} ${o.short ?? ""} ${o.city ?? ""}`.toLowerCase().includes(s))
       .sort((a, b) => {
         if (focus) {
@@ -34,7 +38,7 @@ export function MapPage({ atlas, ix, dark, persp, focus, sel, setSel }: {
         }
         return ix.deg(b.id) - ix.deg(a.id) || a.name.localeCompare(b.name)
       })
-  }, [atlas.orgs, roles, q, focus, ix])
+  }, [atlas.orgs, roles, q, focus, ix, only])
 
   const mechCount = useMemo(() => {
     const c: Record<string, number> = {}
@@ -65,11 +69,23 @@ export function MapPage({ atlas, ix, dark, persp, focus, sel, setSel }: {
         />
       </label>
       <fieldset>
+        <legend className="mono-xs text-text-3 mb-2">Program</legend>
+        <div className="grid grid-cols-2 gap-px border border-border bg-border" role="radiogroup" aria-label="Program">
+          {([["all", "All maritime", atlas.orgs.length], ["sub", "Submarine base", sub.size]] as const).map(([k, label, n]) => (
+            <button key={k} type="button" role="radio" aria-checked={scope === k} onClick={() => setScope(k)}
+              className={cn("press flex items-center justify-between gap-2 px-2.5 h-10 text-[13px] bg-card", scope === k ? "bg-clay-bg text-foreground font-medium" : "text-text-2 hover:text-foreground")}>
+              <span className="truncate">{label}</span><span className="tnum text-text-3">{n}</span>
+            </button>
+          ))}
+        </div>
+        {scope === "sub" && <p className="text-[13px] text-text-3 mt-2">Submarine builders, suppliers, robotics vendors and funders: anyone in the submarine segment or tied to a submarine problem.</p>}
+      </fieldset>
+      <fieldset>
         <legend className="mono-xs text-text-3 mb-2">Who</legend>
         <p className="text-[13px] text-text-3 mb-2">Logo rings use these colors. Shapes mark organizations without a usable favicon.</p>
         <div className="grid grid-cols-1 gap-1">
           {ROLES.map((r) => {
-            const n = atlas.orgs.filter((o) => o.role === r.k).length
+            const n = atlas.orgs.filter((o) => o.role === r.k && (!only || only.has(o.id))).length
             return (
               <label key={r.k} className="flex items-center gap-2.5 py-1 cursor-pointer text-[13px]">
                 <input type="checkbox" checked={roles[r.k]} onChange={(e) => setRoles({ ...roles, [r.k]: e.target.checked })} className="accent-[var(--clay)] size-4" />
@@ -137,6 +153,7 @@ export function MapPage({ atlas, ix, dark, persp, focus, sel, setSel }: {
           ix={ix}
           dark={dark}
           roles={roles}
+          only={only}
           mechs={mechs}
           sel={sel}
           focus={focus}

@@ -39,7 +39,7 @@ export function Problems({ atlas, ix, persp, focusId, sel, setSel }: {
           <div className="grid md:grid-cols-[1fr_320px] gap-8 items-start">
             <div>
               <h1 className="text-[32px] md:text-[40px] leading-[1.05] font-semibold tracking-tight text-balance">
-                {persp ? `What matters most to ${persp.label.toLowerCase()}s` : "Ten problems the system is trying to solve"}
+                {persp ? `What matters most to ${persp.label.toLowerCase()}s` : `${atlas.problems.length} problems the system is trying to solve`}
               </h1>
               <p className="mt-3 text-text-2 max-w-[60ch] text-pretty">
                 Each problem lists who owns it, who feels it, who is working on it and who pays for fixes. Open one to see where the money flows. {persp ? "Order follows the selected perspective." : "Pick a perspective above to reorder by priority."}

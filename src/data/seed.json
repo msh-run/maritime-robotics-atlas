@@ -44,11 +44,12 @@
    "country": "US",
    "lat": 38.879,
    "lng": -77.02,
-   "summary": "Navy program (grew out of the Submarine Industrial Base office) that funds supplier development, workforce and new technology for shipbuilders.",
+   "summary": "Navy enterprise program for the whole maritime industrial base: supplier development, workforce and new technology for shipbuilders. Works alongside the separate Submarine Industrial Base Program Office set up in April 2026.",
    "website": "https://www.secnav.navy.mil/rda/sib",
    "sources": [
     "https://www.secnav.navy.mil/rda/sib/Documents/2025%20Year%20in%20Review%20Report.pdf",
-    "https://www.secnav.navy.mil/rda/sib/Pages/resources.aspx"
+    "https://www.secnav.navy.mil/rda/sib/Pages/resources.aspx",
+    "https://www.secnav.navy.mil/rda/sib/Pages/News/SIB.aspx"
    ]
   },
   {
@@ -234,7 +235,7 @@
    "name": "General Dynamics Electric Boat",
    "short": "Electric Boat",
    "role": "shipyard",
-   "segment": "crewed",
+   "segment": "submarine",
    "city": "Groton, CT",
    "country": "US",
    "lat": 41.3443,
@@ -683,7 +684,7 @@
    "name": "BlueForge Alliance",
    "short": "BlueForge",
    "role": "enabler",
-   "segment": "crewed",
+   "segment": "submarine",
    "city": "Texas",
    "country": "US",
    "lat": 30.628,
@@ -700,7 +701,7 @@
    "name": "Bechtel Plant Machinery, Inc. (BPMI)",
    "short": "BPMI",
    "role": "enabler",
-   "segment": "crewed",
+   "segment": "submarine",
    "city": "Monroeville, PA",
    "country": "US",
    "lat": 40.4212,
@@ -1004,6 +1005,326 @@
    "website": "https://www.wellington.com",
    "sources": [
     "https://www.prnewswire.com/news-releases/graymatter-raises-45m-series-b-to-accelerate-its-unique-ai-powered-robotics-solutions-for-manufacturings-hardest-problems-and-unique-challenges-302177566.html"
+   ]
+  },
+  {
+   "id": "sib",
+   "name": "Submarine Industrial Base (SIB) Program Office",
+   "short": "SIB Program Office",
+   "role": "government",
+   "segment": "submarine",
+   "city": "Washington Navy Yard, DC",
+   "country": "US",
+   "lat": 38.8752,
+   "lng": -76.9925,
+   "summary": "Navy office under the Direct Reporting Portfolio Manager for Submarines that funds submarine suppliers, workforce and advanced manufacturing (robotics, additive manufacturing, automated inspection) toward one Columbia and two Virginia boats a year. Set up in April 2026; the work dates to 2021.",
+   "website": "https://www.secnav.navy.mil/rda/sib",
+   "sources": [
+    "https://www.secnav.navy.mil/rda/sib/Pages/News/SIB.aspx",
+    "https://www.secnav.navy.mil/rda/sib/Pages/AM.aspx",
+    "https://www.secnav.navy.mil/rda/sib/Pages/mission.aspx"
+   ]
+  },
+  {
+   "id": "cpsp",
+   "name": "Canadian Patrol Submarine Project (CPSP)",
+   "short": "CPSP",
+   "role": "government",
+   "segment": "submarine",
+   "city": "Ottawa, ON",
+   "country": "CA",
+   "lat": 45.4215,
+   "lng": -75.6972,
+   "summary": "Canada's program for up to 12 new submarines. TKMS was named preferred supplier in July 2026, with Hanwha Ocean as the fallback; contracting is to close by the end of 2027.",
+   "website": "https://www.canada.ca/en/defence-investment-agency.html",
+   "sources": [
+    "https://www.pm.gc.ca/en/news/news-releases/2026/07/06/prime-minister-carney-announces-preferred-supplier-canadian-patrol",
+    "https://www.canada.ca/en/defence-investment-agency/news/2026/07/government-of-canada-advances-canadian-patrol-submarine-project.html"
+   ]
+  },
+  {
+   "id": "keel",
+   "name": "Keel",
+   "short": "Keel",
+   "role": "enabler",
+   "segment": "submarine",
+   "city": "Charleston, SC",
+   "country": "US",
+   "lat": 32.981,
+   "lng": -80.0326,
+   "summary": "Builds complex steel structures and submarine modules for the nuclear Navy across nine sites in Michigan and South Carolina. Formed from Pegasus Steel, Metal Trades and Merrill Technologies. Pegasus's welding cobots lifted first-time NDT pass rates on Columbia parts from about 70% to 95%.",
+   "website": "https://keelusa.com",
+   "sources": [
+    "https://keelusa.com/keel-a-purpose-built-company/",
+    "https://keelusa.com/keel-supporting-hiis-distributed-shipbuilding-strategy/",
+    "https://www.secnav.navy.mil/rda/sib/Documents/2025%20Year%20in%20Review%20Report.pdf"
+   ]
+  },
+  {
+   "id": "fairlead",
+   "name": "Fairlead",
+   "short": "Fairlead",
+   "role": "enabler",
+   "segment": "crewed",
+   "city": "Portsmouth, VA",
+   "country": "US",
+   "lat": 36.819,
+   "lng": -76.319,
+   "summary": "Ship repair and fabrication company on the Elizabeth River that builds ship and submarine modules to naval specifications. Backs and hosts Radian Forge.",
+   "website": "https://fairlead.com",
+   "sources": [
+    "https://fairlead.com/capabilities/modular-ship-construction/ship-and-submarine-module-construction/",
+    "https://www.wavy.com/news/local-news/portsmouth/new-portsmouth-company-radian-forge-changing-the-shipbuilding-game/"
+   ]
+  },
+  {
+   "id": "fmd",
+   "name": "Fairbanks Morse Defense",
+   "short": "Fairbanks Morse",
+   "role": "enabler",
+   "segment": "submarine",
+   "city": "Beloit, WI",
+   "country": "US",
+   "lat": 42.5083,
+   "lng": -89.0318,
+   "summary": "Propulsion and power supplier to the nuclear Navy. Uses cobots to weld-repair aging submarine diesel generators in place, saving about 10 days per job.",
+   "website": "https://www.fairbanksmorsedefense.com",
+   "sources": [
+    "https://www.secnav.navy.mil/rda/sib/Documents/2025%20Year%20in%20Review%20Report.pdf",
+    "https://www.marinelink.com/news/cobots-grueling-work-536599"
+   ]
+  },
+  {
+   "id": "drs",
+   "name": "Leonardo DRS",
+   "short": "Leonardo DRS",
+   "role": "enabler",
+   "segment": "submarine",
+   "city": "Arlington, VA",
+   "country": "US",
+   "lat": 38.8816,
+   "lng": -77.091,
+   "summary": "Designs and builds the Columbia-class electric drive: permanent-magnet propulsion motor, motor drives, switchgear and controls, chosen by Electric Boat and the Navy.",
+   "website": "https://www.leonardodrs.com",
+   "sources": [
+    "https://usa.leonardo.com/en/press-release-detail/-/detail/leonardo-drs-awarded-contracts-for-us-navy-columbia-class-submarine-program"
+   ]
+  },
+  {
+   "id": "bwxt",
+   "name": "BWX Technologies (BWXT)",
+   "short": "BWXT",
+   "role": "enabler",
+   "segment": "submarine",
+   "city": "Lynchburg, VA",
+   "country": "US",
+   "lat": 37.4138,
+   "lng": -79.1422,
+   "summary": "Builds naval reactor components and cores for submarines and carriers at Barberton, OH and Mount Vernon, IN; more than 420 cores delivered.",
+   "website": "https://www.bwxt.com",
+   "sources": [
+    "https://www.theglobeandmail.com/investing/markets/stocks/BWXT-N/pressreleases/1770438/bwxt-announces-1-4-billion-in-contracts-for-naval-nuclear-propulsion-program/"
+   ]
+  },
+  {
+   "id": "curtiss",
+   "name": "Curtiss-Wright",
+   "short": "Curtiss-Wright",
+   "role": "enabler",
+   "segment": "submarine",
+   "city": "Davidson, NC",
+   "country": "US",
+   "lat": 35.4993,
+   "lng": -80.8487,
+   "summary": "Supplies propulsion valves, pumps and instrumentation and control systems for Navy submarine and carrier reactor plants, through Bechtel Plant Machinery.",
+   "website": "https://www.curtisswright.com",
+   "sources": [
+    "https://curtisswright.com/news/press-releases/news-release-details/2026/Curtiss-Wright-Awarded-Contracts-Valued-in-Excess-of-225-Million-to-Support-Critical-US-Navy-Aircraft-Carrier-and-Submarine-Platforms",
+    "https://curtisswright.com/markets/defense/naval-defense"
+   ]
+  },
+  {
+   "id": "scotforge",
+   "name": "Scot Forge",
+   "short": "Scot Forge",
+   "role": "enabler",
+   "segment": "submarine",
+   "city": "Spring Grove, IL",
+   "country": "US",
+   "lat": 42.4436,
+   "lng": -88.2365,
+   "summary": "Open-die forger. Submarine industrial-base funding paid for new equipment that doubled its large-forging capacity and cut costs about 30%.",
+   "website": "https://www.scotforge.com",
+   "sources": [
+    "https://www.defensenews.com/naval/2023/09/08/the-us-navy-is-spending-billions-to-stabilize-vendors-will-it-work/",
+    "https://sam.gov/workspace/contract/opp/381a09d5c113018553a249767da5a655/view"
+   ]
+  },
+  {
+   "id": "ellwood",
+   "name": "ELLWOOD City Forge",
+   "short": "ELLWOOD",
+   "role": "enabler",
+   "segment": "submarine",
+   "city": "Ellwood City, PA",
+   "country": "US",
+   "lat": 40.8617,
+   "lng": -80.2856,
+   "summary": "Forges HY-80 and HY-100 naval steel and propulsion shafting, including Virginia-class main shafts; qualified to NAVSEA Tech Pub 300.",
+   "website": "https://www.ellwoodcityforge.com",
+   "sources": [
+    "https://www.ellwoodcityforge.com/markets/shipbuilding"
+   ]
+  },
+  {
+   "id": "amcoe",
+   "name": "Navy Additive Manufacturing Center of Excellence (AM CoE)",
+   "short": "AM CoE",
+   "role": "enabler",
+   "segment": "submarine",
+   "city": "Danville, VA",
+   "country": "US",
+   "lat": 36.615,
+   "lng": -79.333,
+   "summary": "NAVSEA project, run by Austal USA's advanced technologies team at IALR, that writes the qualified 'recipes' suppliers use to print cast and forged ship and submarine parts.",
+   "website": "https://navydigitalsea.com",
+   "sources": [
+    "https://navydigitalsea.com/",
+    "https://www.ialr.org/inside-the-navys-additive-manufacturing-center-of-excellence/",
+    "https://www.secnav.navy.mil/rda/sib/Pages/AM.aspx"
+   ]
+  },
+  {
+   "id": "ialr",
+   "name": "Institute for Advanced Learning and Research (IALR)",
+   "short": "IALR",
+   "role": "enabler",
+   "segment": "submarine",
+   "city": "Danville, VA",
+   "country": "US",
+   "lat": 36.611,
+   "lng": -79.34,
+   "summary": "Runs Accelerated Training in Defense Manufacturing: a four-month, 600-hour course in welding, NDT, quality, additive and CNC for submarine suppliers. Hosts the AM CoE.",
+   "website": "https://www.ialr.org",
+   "sources": [
+    "https://www.ialr.org/atdm/",
+    "https://www.secnav.navy.mil/rda/sib/Pages/mission.aspx"
+   ]
+  },
+  {
+   "id": "sibc",
+   "name": "Submarine Industrial Base Council (SIBC)",
+   "short": "SIBC",
+   "role": "enabler",
+   "segment": "submarine",
+   "city": "Washington, DC",
+   "country": "US",
+   "lat": 38.897,
+   "lng": -77.01,
+   "summary": "Trade group since 1992 representing thousands of submarine suppliers; advocates for investment, workforce and policy for the submarine industrial base.",
+   "website": "https://submarinesuppliers.org",
+   "sources": [
+    "https://submarinesuppliers.org/about/"
+   ]
+  },
+  {
+   "id": "radian",
+   "name": "Radian Forge",
+   "short": "Radian Forge",
+   "role": "robotics",
+   "segment": "crewed",
+   "city": "Portsmouth, VA",
+   "country": "US",
+   "lat": 36.829,
+   "lng": -76.299,
+   "summary": "Robot-guided wire arc additive manufacturing (WAAM) of large metal parts inside an active Portsmouth shipyard, as an alternative to castings and forgings for the submarine and surface fleet. Founded 2025; working with ABS on qualifying parts from process data.",
+   "website": "https://radianforge.com",
+   "sources": [
+    "https://radianforge.com/",
+    "https://3dprintingindustry.com/news/radian-forge-closes-2-5m-round-to-support-maritime-industrial-base-255003/",
+    "https://pressreleases.eagle.org/news/abs-and-radian-forge-collaborate-on-digital-qualification-for-additive-manufacturing"
+   ]
+  },
+  {
+   "id": "velo3d",
+   "name": "Velo3D",
+   "short": "Velo3D",
+   "role": "robotics",
+   "segment": "sustainment",
+   "city": "Fremont, CA",
+   "country": "US",
+   "lat": 37.5485,
+   "lng": -121.9886,
+   "summary": "Metal 3D printer maker under Navy contract to qualify copper-nickel for its large-format Sapphire XC printer, to replace hard-to-cast parts for ship repair.",
+   "website": "https://velo3d.com",
+   "sources": [
+    "https://ir.velo3d.com/news-events/press-releases/detail/181/velo3d-partners-with-u-s-navy-to-bolster-maritime",
+    "https://www.defensedaily.com/navy-awards-small-contract-to-3d-printer-supplier-in-support-of-maritime-industrial-base/business-financial"
+   ]
+  },
+  {
+   "id": "phillips",
+   "name": "Phillips Corporation (Phillips Federal)",
+   "short": "Phillips Federal",
+   "role": "robotics",
+   "segment": "cross",
+   "city": "Hanover, MD",
+   "country": "US",
+   "lat": 39.193,
+   "lng": -76.724,
+   "summary": "Machine-tool and additive integrator: lead for additive processes at the Navy AM CoE, sole federal distributor of EOS printers, and maker of the hybrid metal printer installed aboard Navy ships.",
+   "website": "https://www.phillipscorp.com/federal/",
+   "sources": [
+    "https://www.phillipscorp.com/federal/category/us-navy-phillips/",
+    "https://www.ialr.org/inside-the-navys-additive-manufacturing-center-of-excellence/"
+   ]
+  },
+  {
+   "id": "vectis",
+   "name": "Vectis Automation",
+   "short": "Vectis",
+   "role": "robotics",
+   "segment": "cross",
+   "city": "Loveland, CO",
+   "country": "US",
+   "lat": 40.3978,
+   "lng": -105.075,
+   "summary": "Cobot welding and plasma-cutting tools on Universal Robots arms, aimed at job shops and shipyards; has sold a long-arm cobot welding cart to NAVSEA.",
+   "website": "https://vectisautomation.com",
+   "sources": [
+    "https://govtribe.com/vendors/vectis-automation-llc-8dwk6"
+   ]
+  },
+  {
+   "id": "vvc",
+   "name": "Veteran Ventures Capital",
+   "short": "VVC",
+   "role": "capital",
+   "segment": "cross",
+   "city": "McLean, VA",
+   "country": "US",
+   "lat": 38.9339,
+   "lng": -77.1773,
+   "summary": "Led Radian Forge's seed round in September 2026.",
+   "website": "https://www.veteranventurescapital.com",
+   "sources": [
+    "https://finance.yahoo.com/small-business/articles/veteran-ventures-capital-leads-2-123000230.html"
+   ]
+  },
+  {
+   "id": "arlington",
+   "name": "Arlington Capital Partners",
+   "short": "Arlington",
+   "role": "capital",
+   "segment": "cross",
+   "city": "Washington, DC area",
+   "country": "US",
+   "lat": 38.964,
+   "lng": -77.087,
+   "summary": "Private equity firm that formed Keel in 2024 to build a supplier platform for the nuclear Navy.",
+   "website": "https://www.arlingtoncap.com",
+   "sources": [
+    "https://keelusa.com/arlington-capital-partners-announces-the-formation-of-keel-a-new-leader-in-defense-manufacturing-and-its-acquisitions-of-merrill-technologies-group-and-metal-trades-llc/"
    ]
   }
  ],
@@ -1979,6 +2300,270 @@
    "date_label": "2024-06",
    "evidence": "reported",
    "source_url": "https://www.prnewswire.com/news-releases/graymatter-raises-45m-series-b-to-accelerate-its-unique-ai-powered-robotics-solutions-for-manufacturings-hardest-problems-and-unique-challenges-302177566.html"
+  },
+  {
+   "id": "5067eddc-2d75-5431-96aa-f1bf6be70b47",
+   "source": "navy",
+   "target": "sib",
+   "kind": "oversight",
+   "label": "DRPM Submarines",
+   "detail": "The Direct Reporting Portfolio Manager for Submarines (Vice Adm. Gaucher) set up the SIB Program Office under Rear Adm. Todd Weeks.",
+   "amount_usd": null,
+   "date_label": "2026-04",
+   "evidence": "reported",
+   "source_url": "https://www.secnav.navy.mil/rda/sib/Pages/News/SIB.aspx"
+  },
+  {
+   "id": "7dcccdcd-54a5-5678-b0bf-f0e05f44c096",
+   "source": "sib",
+   "target": "mib",
+   "kind": "partnership",
+   "label": "Coordinated programs",
+   "detail": "SIB builds on MIB work and stays coupled with the maritime and defense industrial-base programs to share resources and lessons.",
+   "amount_usd": null,
+   "date_label": "2026-04",
+   "evidence": "reported",
+   "source_url": "https://www.secnav.navy.mil/rda/sib/Pages/News/SIB.aspx"
+  },
+  {
+   "id": "8ef7fb3f-1494-56c6-ab32-4bb5324f92c4",
+   "source": "sib",
+   "target": "amcoe",
+   "kind": "funding",
+   "label": "Additive manufacturing",
+   "detail": "SIB works with the AM CoE, NAVSEA and Carderock to move printed parts into approved production; 101 approved AM parts installed.",
+   "amount_usd": null,
+   "date_label": "2026",
+   "evidence": "reported",
+   "source_url": "https://www.secnav.navy.mil/rda/sib/Pages/AM.aspx"
+  },
+  {
+   "id": "625619e6-040b-5138-b96a-93486a7087e9",
+   "source": "sib",
+   "target": "ialr",
+   "kind": "funding",
+   "label": "ATDM training",
+   "detail": "SIB-backed ATDM program can now graduate 1,000 skilled workers a year.",
+   "amount_usd": null,
+   "date_label": "2026",
+   "evidence": "reported",
+   "source_url": "https://www.secnav.navy.mil/rda/sib/Pages/mission.aspx"
+  },
+  {
+   "id": "a3955bfe-ea2a-5e7d-8a11-312c2cf6e747",
+   "source": "sib",
+   "target": "scotforge",
+   "kind": "funding",
+   "label": "Forging capacity",
+   "detail": "More than $20M bought production equipment; large-forging capacity up 100%, costs down 30%.",
+   "amount_usd": 20000000.0,
+   "date_label": "FY2018–23",
+   "evidence": "reported",
+   "source_url": "https://www.defensenews.com/naval/2023/09/08/the-us-navy-is-spending-billions-to-stabilize-vendors-will-it-work/"
+  },
+  {
+   "id": "447d0994-dbd4-5ee1-bb94-0e1368133eb2",
+   "source": "mib",
+   "target": "keel",
+   "kind": "funding",
+   "label": "Robotic welding (Pegasus Steel)",
+   "detail": "Dual welding cobots on Columbia parts lifted first-time NDT pass rates from ~70% to 95%.",
+   "amount_usd": null,
+   "date_label": "2025",
+   "evidence": "reported",
+   "source_url": "https://www.secnav.navy.mil/rda/sib/Documents/2025%20Year%20in%20Review%20Report.pdf"
+  },
+  {
+   "id": "4e2a3625-fe81-5251-8d2c-a217575fff14",
+   "source": "mib",
+   "target": "fmd",
+   "kind": "funding",
+   "label": "In-situ robotic weld repair",
+   "detail": "Cobot weld repair of diesel generators aboard USS Hampton and USS Florida, saving 10 days.",
+   "amount_usd": null,
+   "date_label": "2025",
+   "evidence": "reported",
+   "source_url": "https://www.secnav.navy.mil/rda/sib/Documents/2025%20Year%20in%20Review%20Report.pdf"
+  },
+  {
+   "id": "6c498724-2919-5952-ba4f-abdb196d5cbf",
+   "source": "mib",
+   "target": "velo3d",
+   "kind": "contract",
+   "label": "CuNi qualification",
+   "detail": "Sales and service agreements to qualify copper-nickel on Sapphire printers for ship repair.",
+   "amount_usd": 6000000.0,
+   "date_label": "2025",
+   "evidence": "reported",
+   "source_url": "https://www.defensedaily.com/navy-awards-small-contract-to-3d-printer-supplier-in-support-of-maritime-industrial-base/business-financial"
+  },
+  {
+   "id": "464feafc-6b11-5d32-bb35-840a7bc1d51d",
+   "source": "austal",
+   "target": "amcoe",
+   "kind": "deployment",
+   "label": "Operates AM CoE",
+   "detail": "Austal USA's advanced technologies team leads the NAVSEA AM CoE in Danville.",
+   "amount_usd": null,
+   "date_label": "",
+   "evidence": "reported",
+   "source_url": "https://navydigitalsea.com/"
+  },
+  {
+   "id": "7f0e0f17-04b5-5892-a3f6-180814ebe615",
+   "source": "ialr",
+   "target": "amcoe",
+   "kind": "partnership",
+   "label": "Hosts AM CoE",
+   "detail": "The AM CoE sits in IALR's Center for Manufacturing Advancement.",
+   "amount_usd": null,
+   "date_label": "",
+   "evidence": "reported",
+   "source_url": "https://www.ialr.org/inside-the-navys-additive-manufacturing-center-of-excellence/"
+  },
+  {
+   "id": "5359ed2a-c661-5f2a-860f-e69387c72ffb",
+   "source": "phillips",
+   "target": "amcoe",
+   "kind": "supply",
+   "label": "Additive process lead",
+   "detail": "Phillips is principal for the AM CoE's additive processes.",
+   "amount_usd": null,
+   "date_label": "",
+   "evidence": "reported",
+   "source_url": "https://www.ialr.org/inside-the-navys-additive-manufacturing-center-of-excellence/"
+  },
+  {
+   "id": "8feab549-4fb2-5ec3-9575-6b2653f180d5",
+   "source": "hii_nns",
+   "target": "keel",
+   "kind": "contract",
+   "label": "Submarine modules",
+   "detail": "Keel builds submarine modules and carrier units for Newport News under HII's distributed shipbuilding strategy.",
+   "amount_usd": null,
+   "date_label": "2026",
+   "evidence": "reported",
+   "source_url": "https://keelusa.com/keel-supporting-hiis-distributed-shipbuilding-strategy/"
+  },
+  {
+   "id": "3a51229f-dcbe-5fe8-8e89-617daad4e816",
+   "source": "palantir",
+   "target": "keel",
+   "kind": "deployment",
+   "label": "ShipOS",
+   "detail": "Keel joined the Navy and Palantir ShipOS initiative for submarine production.",
+   "amount_usd": null,
+   "date_label": "2026",
+   "evidence": "announced",
+   "source_url": "https://keelusa.com/keel_section/markets/"
+  },
+  {
+   "id": "6003e60f-9fdc-5fa7-b6ba-a2d49a3ef870",
+   "source": "arlington",
+   "target": "keel",
+   "kind": "investment",
+   "label": "Formed platform",
+   "detail": "Merged Pegasus Steel with Metal Trades and Merrill Technologies.",
+   "amount_usd": null,
+   "date_label": "2024-02",
+   "evidence": "reported",
+   "source_url": "https://keelusa.com/arlington-capital-partners-announces-the-formation-of-keel-a-new-leader-in-defense-manufacturing-and-its-acquisitions-of-merrill-technologies-group-and-metal-trades-llc/"
+  },
+  {
+   "id": "42868418-c1b3-5566-b8c4-8ea05f397533",
+   "source": "fairlead",
+   "target": "radian",
+   "kind": "investment",
+   "label": "Backer and host",
+   "detail": "Fairlead backs Radian Forge and houses it at its Portsmouth site.",
+   "amount_usd": null,
+   "date_label": "2026",
+   "evidence": "reported",
+   "source_url": "https://www.wavy.com/news/local-news/portsmouth/new-portsmouth-company-radian-forge-changing-the-shipbuilding-game/"
+  },
+  {
+   "id": "df5e2773-bc71-58f6-b80b-d3ad5b8f332f",
+   "source": "vvc",
+   "target": "radian",
+   "kind": "investment",
+   "label": "Led seed ($2.5M)",
+   "detail": "With the Virginia Innovation Partnership Corporation and existing investors.",
+   "amount_usd": 2500000.0,
+   "date_label": "2026-09",
+   "evidence": "reported",
+   "source_url": "https://finance.yahoo.com/small-business/articles/veteran-ventures-capital-leads-2-123000230.html"
+  },
+  {
+   "id": "4b1e9613-8668-54db-a918-ab668263aee7",
+   "source": "eb",
+   "target": "drs",
+   "kind": "contract",
+   "label": "Columbia electric drive",
+   "detail": "Propulsion motor, drives, switchgear and controls; over $3B when fully funded.",
+   "amount_usd": 3000000000.0,
+   "date_label": "",
+   "evidence": "reported",
+   "source_url": "https://usa.leonardo.com/en/press-release-detail/-/detail/leonardo-drs-awarded-contracts-for-us-navy-columbia-class-submarine-program"
+  },
+  {
+   "id": "2b3233fe-5b67-55ea-9f54-e75e540ec70a",
+   "source": "navy",
+   "target": "bwxt",
+   "kind": "contract",
+   "label": "Naval nuclear propulsion",
+   "detail": "Over $1.4B in reactor component and long-lead material contracts.",
+   "amount_usd": 1400000000.0,
+   "date_label": "2026-05",
+   "evidence": "reported",
+   "source_url": "https://www.theglobeandmail.com/investing/markets/stocks/BWXT-N/pressreleases/1770438/bwxt-announces-1-4-billion-in-contracts-for-naval-nuclear-propulsion-program/"
+  },
+  {
+   "id": "3c45e121-7d69-5802-861c-d32aa0fc12da",
+   "source": "bpmi",
+   "target": "curtiss",
+   "kind": "contract",
+   "label": "Propulsion valves and pumps",
+   "detail": "Over $225M for valves, pumps and I&C systems for carrier and submarine plants.",
+   "amount_usd": 225000000.0,
+   "date_label": "2026-11",
+   "evidence": "reported",
+   "source_url": "https://curtisswright.com/news/press-releases/news-release-details/2026/Curtiss-Wright-Awarded-Contracts-Valued-in-Excess-of-225-Million-to-Support-Critical-US-Navy-Aircraft-Carrier-and-Submarine-Platforms"
+  },
+  {
+   "id": "6eb237c7-38ab-5d9e-8ad6-56af01afb7c3",
+   "source": "navsea",
+   "target": "vectis",
+   "kind": "contract",
+   "label": "Cobot welding cart",
+   "detail": "Long-arm water-cooled cobot welding cart purchase order.",
+   "amount_usd": null,
+   "date_label": "2023-06",
+   "evidence": "reported",
+   "source_url": "https://govtribe.com/vendors/vectis-automation-llc-8dwk6"
+  },
+  {
+   "id": "2278fbce-707a-5e43-83e0-a7d2fa8390d8",
+   "source": "cpsp",
+   "target": "hanwha_philly",
+   "kind": "bid",
+   "label": "Fallback bidder (Hanwha Ocean)",
+   "detail": "Hanwha Ocean, part owner of Hanwha Philly, is Canada's fallback if TKMS talks fail.",
+   "amount_usd": null,
+   "date_label": "2026-07",
+   "evidence": "reported",
+   "source_url": "https://www.pm.gc.ca/en/news/news-releases/2026/07/06/prime-minister-carney-announces-preferred-supplier-canadian-patrol"
+  },
+  {
+   "id": "5f64779f-59c0-507b-ad74-847e3e9152a9",
+   "source": "eb",
+   "target": "sib",
+   "kind": "partnership",
+   "label": "Focus Factory outsourcing",
+   "detail": "EB plans 4M+ fabrication hours of outsourcing in 2026 under its Focus Factory model, supported by SIB supply-chain investment.",
+   "amount_usd": null,
+   "date_label": "2026",
+   "evidence": "reported",
+   "source_url": "https://www.secnav.navy.mil/rda/sib/Pages/Supply.aspx"
   }
  ],
  "problems": [
@@ -2081,6 +2666,46 @@
    "metric_label": "Arsenal-2 total",
    "source_url": "https://insidedefense.com/share/229043",
    "sort": 10
+  },
+  {
+   "id": "castings",
+   "title": "Castings and forgings bottleneck",
+   "short": "Only a handful of U.S. plants can pour and forge naval-grade steel.",
+   "summary": "Hadrian says only three or four U.S. facilities can support Navy programs and is spending $300M to quadruple Kutztown's output. SIB money doubled Scot Forge's large-forging capacity; printed parts (WAAM, CuNi) are the alternative path.",
+   "metric": "3–4",
+   "metric_label": "U.S. plants for Navy castings",
+   "source_url": "https://insidedefense.com/share/229360",
+   "sort": 11
+  },
+  {
+   "id": "outsourcing",
+   "title": "Moving work to outsourced builders",
+   "short": "Primes must push millions of hours to module builders and suppliers.",
+   "summary": "SIB counts 3.8M outsourced hours awarded in 2025 toward a 14M-hour annual target. EB's Focus Factory, Austal's MMF3, Keel and Arsenal-2 absorb the work.",
+   "metric": "3.8M of 14M",
+   "metric_label": "Outsourced hours a year",
+   "source_url": "https://www.secnav.navy.mil/rda/sib/Pages/Supply.aspx",
+   "sort": 12
+  },
+  {
+   "id": "sub_qualify",
+   "title": "Qualifying new parts and methods",
+   "short": "SUBSAFE and Level I rules make every new part or process slow to approve.",
+   "summary": "SIB moved 101 approved printed parts onto ships and submarines and placed the first Level I/SUBSAFE AM contract. Each new method still needs NAVSEA acceptance and data.",
+   "metric": "101",
+   "metric_label": "Approved AM parts installed",
+   "source_url": "https://www.secnav.navy.mil/rda/sib/Pages/AM.aspx",
+   "sort": 13
+  },
+  {
+   "id": "sub_maint",
+   "title": "Attack submarine maintenance delays",
+   "short": "Boats wait for and overrun depot maintenance.",
+   "summary": "GAO counts more than 15,000 lost operational days and about $3.4B in costs over 10 years from attack-submarine maintenance delays and idle time.",
+   "metric": "15,000+",
+   "metric_label": "Lost operational days, 10 yrs",
+   "source_url": "https://www.gao.gov/products/gao-26-109256",
+   "sort": 14
   }
  ],
  "problem_orgs": [
@@ -2601,6 +3226,314 @@
    "stance": "affected",
    "note": "Raising to fund Port Alpha.",
    "source_url": "https://insidedefense.com/insider/saronic-raises-175b-expand-production-latest-financing-round"
+  },
+  {
+   "problem_id": "sub_rate",
+   "org_id": "sib",
+   "stance": "owner",
+   "note": "Office set up to hit one Columbia and two Virginia a year.",
+   "source_url": "https://www.secnav.navy.mil/rda/sib/Pages/News/SIB.aspx"
+  },
+  {
+   "problem_id": "sub_rate",
+   "org_id": "keel",
+   "stance": "addressing",
+   "note": "Committed to the 2+1 objective with robotic welding on submarine parts.",
+   "source_url": "https://keelusa.com/keel-a-purpose-built-company/"
+  },
+  {
+   "problem_id": "sub_rate",
+   "org_id": "drs",
+   "stance": "affected",
+   "note": "Columbia electric drive is on the critical path for the lead boat.",
+   "source_url": "https://usa.leonardo.com/en/press-release-detail/-/detail/leonardo-drs-awarded-contracts-for-us-navy-columbia-class-submarine-program"
+  },
+  {
+   "problem_id": "sub_rate",
+   "org_id": "gecko",
+   "stance": "addressing",
+   "note": "Robotic NDT inside Anduril's submarine component plants.",
+   "source_url": "https://breakingdefense.com/2026/10/gecko-robotics-anduril-team-up-for-new-baltimore-county-shipyard/"
+  },
+  {
+   "problem_id": "castings",
+   "org_id": "sib",
+   "stance": "owner",
+   "note": "Supply-chain line of effort targets castings and forgings.",
+   "source_url": "https://www.secnav.navy.mil/rda/sib/Pages/Supply.aspx"
+  },
+  {
+   "problem_id": "castings",
+   "org_id": "eb",
+   "stance": "affected",
+   "note": "Late castings and forgings hold up module work.",
+   "source_url": "https://insidedefense.com/share/229360"
+  },
+  {
+   "problem_id": "castings",
+   "org_id": "hii_nns",
+   "stance": "affected",
+   "note": "Same naval-steel supply base as EB.",
+   "source_url": "https://insidedefense.com/share/229360"
+  },
+  {
+   "problem_id": "castings",
+   "org_id": "hadrian",
+   "stance": "addressing",
+   "note": "$300M to expand Kutztown foundry for Virginia and Columbia steel.",
+   "source_url": "https://insidedefense.com/share/229360"
+  },
+  {
+   "problem_id": "castings",
+   "org_id": "scotforge",
+   "stance": "addressing",
+   "note": "Doubled large-forging capacity with SIB money.",
+   "source_url": "https://www.defensenews.com/naval/2023/09/08/the-us-navy-is-spending-billions-to-stabilize-vendors-will-it-work/"
+  },
+  {
+   "problem_id": "castings",
+   "org_id": "ellwood",
+   "stance": "addressing",
+   "note": "HY-80/HY-100 forgings and Virginia shafting.",
+   "source_url": "https://www.ellwoodcityforge.com/markets/shipbuilding"
+  },
+  {
+   "problem_id": "castings",
+   "org_id": "radian",
+   "stance": "addressing",
+   "note": "WAAM parts with properties between castings and forgings; 40–80% shorter lead times claimed.",
+   "source_url": "https://3dprintingindustry.com/news/radian-forge-closes-2-5m-round-to-support-maritime-industrial-base-255003/"
+  },
+  {
+   "problem_id": "castings",
+   "org_id": "velo3d",
+   "stance": "addressing",
+   "note": "Printed CuNi to replace castings that need heavy rework.",
+   "source_url": "https://www.defensedaily.com/navy-awards-small-contract-to-3d-printer-supplier-in-support-of-maritime-industrial-base/business-financial"
+  },
+  {
+   "problem_id": "castings",
+   "org_id": "amcoe",
+   "stance": "addressing",
+   "note": "Converts cast and forged parts to qualified printed parts.",
+   "source_url": "https://www.ialr.org/inside-the-navys-additive-manufacturing-center-of-excellence/"
+  },
+  {
+   "problem_id": "castings",
+   "org_id": "sib",
+   "stance": "funding",
+   "note": "Supplier capacity investments.",
+   "source_url": "https://www.defensenews.com/naval/2023/09/08/the-us-navy-is-spending-billions-to-stabilize-vendors-will-it-work/"
+  },
+  {
+   "problem_id": "outsourcing",
+   "org_id": "eb",
+   "stance": "owner",
+   "note": "Focus Factory model outsources nearly 2M hours to strategic partners.",
+   "source_url": "https://www.secnav.navy.mil/rda/sib/Pages/Supply.aspx"
+  },
+  {
+   "problem_id": "outsourcing",
+   "org_id": "hii_nns",
+   "stance": "affected",
+   "note": "Distributed shipbuilding moves modules to partner yards.",
+   "source_url": "https://keelusa.com/keel-supporting-hiis-distributed-shipbuilding-strategy/"
+  },
+  {
+   "problem_id": "outsourcing",
+   "org_id": "austal",
+   "stance": "addressing",
+   "note": "MMF3 in Mobile is dedicated to submarine modules for EB.",
+   "source_url": "https://www.al.com/business/2026/06/alabama-shipyard-celebrates-opening-of-massive-submarine-facility.html"
+  },
+  {
+   "problem_id": "outsourcing",
+   "org_id": "keel",
+   "stance": "addressing",
+   "note": "Builds submarine modules for Newport News.",
+   "source_url": "https://keelusa.com/keel-supporting-hiis-distributed-shipbuilding-strategy/"
+  },
+  {
+   "problem_id": "outsourcing",
+   "org_id": "fairlead",
+   "stance": "addressing",
+   "note": "Ship and submarine module construction.",
+   "source_url": "https://fairlead.com/capabilities/modular-ship-construction/ship-and-submarine-module-construction/"
+  },
+  {
+   "problem_id": "outsourcing",
+   "org_id": "anduril",
+   "stance": "addressing",
+   "note": "Arsenal-2 to build Virginia components and, later, modules.",
+   "source_url": "https://breakingdefense.com/2026/10/anduril-establishes-new-shipyard-to-manufacture-components-for-virginia-class-subs/"
+  },
+  {
+   "problem_id": "outsourcing",
+   "org_id": "sib",
+   "stance": "funding",
+   "note": "Invests so strategic partners can absorb outsourced work.",
+   "source_url": "https://www.secnav.navy.mil/rda/sib/Pages/Supply.aspx"
+  },
+  {
+   "problem_id": "sub_qualify",
+   "org_id": "navsea",
+   "stance": "owner",
+   "note": "Technical authority for SUBSAFE and Level I acceptance.",
+   "source_url": "https://www.secnav.navy.mil/rda/sib/Pages/AM.aspx"
+  },
+  {
+   "problem_id": "sub_qualify",
+   "org_id": "amcoe",
+   "stance": "addressing",
+   "note": "Writes qualified technical data packages for printed parts.",
+   "source_url": "https://www.ialr.org/cma/additive-manufacturing-center-of-excellence/"
+  },
+  {
+   "problem_id": "sub_qualify",
+   "org_id": "radian",
+   "stance": "addressing",
+   "note": "ABS joint project on qualifying WAAM parts from process data.",
+   "source_url": "https://pressreleases.eagle.org/news/abs-and-radian-forge-collaborate-on-digital-qualification-for-additive-manufacturing"
+  },
+  {
+   "problem_id": "sub_qualify",
+   "org_id": "keel",
+   "stance": "addressing",
+   "note": "NAVSEA-capable cobot setup and procedures other suppliers can copy.",
+   "source_url": "https://www.secnav.navy.mil/rda/sib/Documents/2025%20Year%20in%20Review%20Report.pdf"
+  },
+  {
+   "problem_id": "sub_qualify",
+   "org_id": "velo3d",
+   "stance": "addressing",
+   "note": "Qualifying CuNi for Navy use.",
+   "source_url": "https://ir.velo3d.com/news-events/press-releases/detail/181/velo3d-partners-with-u-s-navy-to-bolster-maritime"
+  },
+  {
+   "problem_id": "sub_qualify",
+   "org_id": "gecko",
+   "stance": "addressing",
+   "note": "Robotic inspection of nuclear components at BPMI suppliers.",
+   "source_url": "https://www.geckorobotics.com/news/gecko-robotics-bpmi"
+  },
+  {
+   "problem_id": "sub_qualify",
+   "org_id": "sib",
+   "stance": "funding",
+   "note": "Funds AM qualification with NAVSEA and Carderock.",
+   "source_url": "https://www.secnav.navy.mil/rda/sib/Pages/AM.aspx"
+  },
+  {
+   "problem_id": "sub_maint",
+   "org_id": "navy",
+   "stance": "owner",
+   "note": "GAO: two open recommendations to the Navy.",
+   "source_url": "https://www.gao.gov/products/gao-26-109256"
+  },
+  {
+   "problem_id": "sub_maint",
+   "org_id": "pnsy",
+   "stance": "affected",
+   "note": "Public yards carry attack-submarine depot work.",
+   "source_url": "https://www.gao.gov/products/gao-26-109256"
+  },
+  {
+   "problem_id": "sub_maint",
+   "org_id": "nnsy",
+   "stance": "affected",
+   "note": "Public yards carry attack-submarine depot work.",
+   "source_url": "https://www.gao.gov/products/gao-26-109256"
+  },
+  {
+   "problem_id": "sub_maint",
+   "org_id": "psnsy",
+   "stance": "affected",
+   "note": "Public yards carry attack-submarine depot work.",
+   "source_url": "https://www.gao.gov/products/gao-26-109256"
+  },
+  {
+   "problem_id": "sub_maint",
+   "org_id": "phnsy",
+   "stance": "affected",
+   "note": "Public yards carry attack-submarine depot work.",
+   "source_url": "https://www.gao.gov/products/gao-26-109256"
+  },
+  {
+   "problem_id": "sub_maint",
+   "org_id": "fmd",
+   "stance": "addressing",
+   "note": "In-place cobot repair of submarine diesel generators.",
+   "source_url": "https://www.secnav.navy.mil/rda/sib/Documents/2025%20Year%20in%20Review%20Report.pdf"
+  },
+  {
+   "problem_id": "sub_maint",
+   "org_id": "phillips",
+   "stance": "addressing",
+   "note": "Hybrid metal printer installed aboard Navy ships.",
+   "source_url": "https://www.phillipscorp.com/federal/category/us-navy-phillips/"
+  },
+  {
+   "problem_id": "sub_maint",
+   "org_id": "siop",
+   "stance": "funding",
+   "note": "Recapitalizing the four public yards.",
+   "source_url": "https://www.navfac.navy.mil/PEO-Infrastructure-and-Expeditionary/PMO-555-SIOP/"
+  },
+  {
+   "problem_id": "workforce",
+   "org_id": "ialr",
+   "stance": "addressing",
+   "note": "ATDM graduates go straight to submarine suppliers.",
+   "source_url": "https://www.ialr.org/atdm/"
+  },
+  {
+   "problem_id": "workforce",
+   "org_id": "sib",
+   "stance": "funding",
+   "note": "Workforce development line of effort.",
+   "source_url": "https://www.secnav.navy.mil/rda/sib/Pages/mission.aspx"
+  },
+  {
+   "problem_id": "supplier",
+   "org_id": "sibc",
+   "stance": "addressing",
+   "note": "Advocates for sustained submarine supplier investment.",
+   "source_url": "https://submarinesuppliers.org/about/"
+  },
+  {
+   "problem_id": "supplier",
+   "org_id": "sib",
+   "stance": "funding",
+   "note": "Strategic sourcing and supplier investments.",
+   "source_url": "https://www.secnav.navy.mil/rda/sib/Pages/Supply.aspx"
+  },
+  {
+   "problem_id": "weld",
+   "org_id": "keel",
+   "stance": "addressing",
+   "note": "Welding cobots on Columbia parts.",
+   "source_url": "https://www.secnav.navy.mil/rda/sib/Documents/2025%20Year%20in%20Review%20Report.pdf"
+  },
+  {
+   "problem_id": "weld",
+   "org_id": "fmd",
+   "stance": "addressing",
+   "note": "Cobot welding in confined engine spaces.",
+   "source_url": "https://www.marinelink.com/news/cobots-grueling-work-536599"
+  },
+  {
+   "problem_id": "weld",
+   "org_id": "vectis",
+   "stance": "addressing",
+   "note": "Teach-at-the-part cobot welding tools.",
+   "source_url": "https://govtribe.com/vendors/vectis-automation-llc-8dwk6"
+  },
+  {
+   "problem_id": "quality",
+   "org_id": "keel",
+   "stance": "addressing",
+   "note": "First-time NDT pass rate up 25 points.",
+   "source_url": "https://www.secnav.navy.mil/rda/sib/Documents/2025%20Year%20in%20Review%20Report.pdf"
   }
  ],
  "perspectives": [
@@ -2631,7 +3564,11 @@
     "infra",
     "capital",
     "weld",
-    "adoption"
+    "adoption",
+    "sub_maint",
+    "outsourcing",
+    "castings",
+    "sub_qualify"
    ],
    "kinds": [
     "contract",
@@ -2667,7 +3604,11 @@
     "sub_rate",
     "infra",
     "capital",
-    "usv_scale"
+    "usv_scale",
+    "outsourcing",
+    "castings",
+    "sub_qualify",
+    "sub_maint"
    ],
    "kinds": [
     "contract",
@@ -2704,7 +3645,11 @@
     "quality",
     "visibility",
     "adoption",
-    "sub_rate"
+    "sub_rate",
+    "outsourcing",
+    "castings",
+    "sub_qualify",
+    "sub_maint"
    ],
    "kinds": [
     "contract",
@@ -2741,7 +3686,11 @@
     "sub_rate",
     "usv_scale",
     "infra",
-    "capital"
+    "capital",
+    "sub_qualify",
+    "castings",
+    "sub_maint",
+    "outsourcing"
    ],
    "kinds": [
     "deployment",
@@ -2778,7 +3727,11 @@
     "adoption",
     "infra",
     "capital",
-    "usv_scale"
+    "usv_scale",
+    "sub_qualify",
+    "castings",
+    "outsourcing",
+    "sub_maint"
    ],
    "kinds": [
     "funding",
@@ -2815,7 +3768,11 @@
     "workforce",
     "quality",
     "visibility",
-    "adoption"
+    "adoption",
+    "castings",
+    "outsourcing",
+    "sub_qualify",
+    "sub_maint"
    ],
    "kinds": [
     "investment",
@@ -3881,6 +4838,294 @@
    "source_url": "https://www.prnewswire.com/news-releases/graymatter-raises-45m-series-b-to-accelerate-its-unique-ai-powered-robotics-solutions-for-manufacturings-hardest-problems-and-unique-challenges-302177566.html",
    "page_url": "https://www.wellington.com",
    "sort": 87
+  },
+  {
+   "id": "sib_1",
+   "org_id": "sib",
+   "title": "Advanced manufacturing projects",
+   "kind": "program",
+   "status": "Open program",
+   "summary": "Funds robotics, additive manufacturing, robotic NDT and Industry 4.0 at submarine suppliers and shipyards; more than 70 active projects.",
+   "for_whom": "Robotics, AM and inspection vendors; suppliers",
+   "source_url": "https://www.secnav.navy.mil/rda/sib/Pages/AM.aspx",
+   "page_url": "https://www.secnav.navy.mil/rda/sib/Pages/AM.aspx",
+   "sort": 88
+  },
+  {
+   "id": "sib_2",
+   "org_id": "sib",
+   "title": "Strategic sourcing investments",
+   "kind": "program",
+   "status": "Active",
+   "summary": "Equips module builders and suppliers to take on work outsourced by Electric Boat and Newport News.",
+   "for_whom": "Module builders, fabricators",
+   "source_url": "https://www.secnav.navy.mil/rda/sib/Pages/Supply.aspx",
+   "page_url": "https://www.secnav.navy.mil/rda/sib/Pages/Supply.aspx",
+   "sort": 89
+  },
+  {
+   "id": "sib_3",
+   "org_id": "sib",
+   "title": "Workforce development",
+   "kind": "training",
+   "status": "Active",
+   "summary": "Talent pipeline programs and accelerated training for submarine trades.",
+   "for_whom": "Training providers, suppliers",
+   "source_url": "https://www.secnav.navy.mil/rda/sib/Pages/mission.aspx",
+   "page_url": null,
+   "sort": 90
+  },
+  {
+   "id": "cpsp_1",
+   "org_id": "cpsp",
+   "title": "New submarine fleet and support base",
+   "kind": "program",
+   "status": "Announced",
+   "summary": "Up to 12 submarines with Canadian support infrastructure and supply-chain roles for Canadian firms.",
+   "for_whom": "Canadian suppliers, integrators",
+   "source_url": "https://www.canada.ca/en/defence-investment-agency/news/2026/07/government-of-canada-advances-canadian-patrol-submarine-project.html",
+   "page_url": null,
+   "sort": 91
+  },
+  {
+   "id": "keel_1",
+   "org_id": "keel",
+   "title": "Submarine modules and structures",
+   "kind": "capacity",
+   "status": "In production",
+   "summary": "Fabrication, machining and outfitting of submarine modules and complex structures.",
+   "for_whom": "Electric Boat, Newport News",
+   "source_url": "https://keelusa.com/keel-supporting-hiis-distributed-shipbuilding-strategy/",
+   "page_url": "https://keelusa.com",
+   "sort": 92
+  },
+  {
+   "id": "keel_2",
+   "org_id": "keel",
+   "title": "Cobot welding cell for submarine parts",
+   "kind": "capacity",
+   "status": "In service",
+   "summary": "Repeatable automated welding setup proven on Columbia parts.",
+   "for_whom": "Primes, other suppliers",
+   "source_url": "https://www.secnav.navy.mil/rda/sib/Documents/2025%20Year%20in%20Review%20Report.pdf",
+   "page_url": null,
+   "sort": 93
+  },
+  {
+   "id": "fairlead_1",
+   "org_id": "fairlead",
+   "title": "Ship and submarine module construction",
+   "kind": "capacity",
+   "status": "In service",
+   "summary": "Modular hull sections and structural units built to naval specifications.",
+   "for_whom": "Shipbuilders",
+   "source_url": "https://fairlead.com/capabilities/modular-ship-construction/ship-and-submarine-module-construction/",
+   "page_url": "https://fairlead.com",
+   "sort": 94
+  },
+  {
+   "id": "fmd_1",
+   "org_id": "fmd",
+   "title": "In-situ cobot weld repair",
+   "kind": "service",
+   "status": "In service",
+   "summary": "Robotic weld repair of submarine diesel generator blocks without removing them.",
+   "for_whom": "Navy fleet maintenance",
+   "source_url": "https://www.marinelink.com/news/cobots-grueling-work-536599",
+   "page_url": null,
+   "sort": 95
+  },
+  {
+   "id": "drs_1",
+   "org_id": "drs",
+   "title": "Columbia electric drive",
+   "kind": "product",
+   "status": "In production",
+   "summary": "Permanent-magnet propulsion motor, drives, switchgear and controls.",
+   "for_whom": "Electric Boat",
+   "source_url": "https://usa.leonardo.com/en/press-release-detail/-/detail/leonardo-drs-awarded-contracts-for-us-navy-columbia-class-submarine-program",
+   "page_url": null,
+   "sort": 96
+  },
+  {
+   "id": "bwxt_1",
+   "org_id": "bwxt",
+   "title": "Naval reactor components and cores",
+   "kind": "product",
+   "status": "In production",
+   "summary": "Reactor systems for submarines and carriers.",
+   "for_whom": "Naval Nuclear Propulsion Program",
+   "source_url": "https://www.theglobeandmail.com/investing/markets/stocks/BWXT-N/pressreleases/1770438/bwxt-announces-1-4-billion-in-contracts-for-naval-nuclear-propulsion-program/",
+   "page_url": null,
+   "sort": 97
+  },
+  {
+   "id": "curtiss_1",
+   "org_id": "curtiss",
+   "title": "Reactor plant pumps and valves",
+   "kind": "product",
+   "status": "In production",
+   "summary": "Propulsion valves, pumps and I&C systems for nuclear plants.",
+   "for_whom": "BPMI, shipbuilders",
+   "source_url": "https://curtisswright.com/news/press-releases/news-release-details/2026/Curtiss-Wright-Awarded-Contracts-Valued-in-Excess-of-225-Million-to-Support-Critical-US-Navy-Aircraft-Carrier-and-Submarine-Platforms",
+   "page_url": null,
+   "sort": 98
+  },
+  {
+   "id": "scotforge_1",
+   "org_id": "scotforge",
+   "title": "Large open-die forgings",
+   "kind": "capacity",
+   "status": "In production",
+   "summary": "Large forgings for naval programs, including nickel-aluminum-bronze prototypes.",
+   "for_whom": "Shipbuilders, Navy warfare centers",
+   "source_url": "https://sam.gov/workspace/contract/opp/381a09d5c113018553a249767da5a655/view",
+   "page_url": "https://www.scotforge.com",
+   "sort": 99
+  },
+  {
+   "id": "ellwood_1",
+   "org_id": "ellwood",
+   "title": "HY-80/HY-100 forgings and shafting",
+   "kind": "capacity",
+   "status": "In production",
+   "summary": "Naval steel forgings and propulsion shafts qualified to NAVSEA Tech Pub 300.",
+   "for_whom": "Shipbuilders",
+   "source_url": "https://www.ellwoodcityforge.com/markets/shipbuilding",
+   "page_url": null,
+   "sort": 100
+  },
+  {
+   "id": "amcoe_1",
+   "org_id": "amcoe",
+   "title": "AM technical data packages",
+   "kind": "service",
+   "status": "Active",
+   "summary": "Qualified printing recipes that let suppliers make approved parts.",
+   "for_whom": "Suppliers, NAVSEA",
+   "source_url": "https://www.ialr.org/cma/additive-manufacturing-center-of-excellence/",
+   "page_url": "https://navydigitalsea.com",
+   "sort": 101
+  },
+  {
+   "id": "ialr_1",
+   "org_id": "ialr",
+   "title": "Accelerated Training in Defense Manufacturing",
+   "kind": "training",
+   "status": "Active",
+   "summary": "Four-month, 600-hour training in welding, NDT, quality, additive and CNC.",
+   "for_whom": "Career changers, submarine suppliers",
+   "source_url": "https://www.ialr.org/atdm/",
+   "page_url": "https://www.ialr.org/atdm/",
+   "sort": 102
+  },
+  {
+   "id": "sibc_1",
+   "org_id": "sibc",
+   "title": "Supplier advocacy and economic impact maps",
+   "kind": "program",
+   "status": "Active",
+   "summary": "Industry voice on submarine funding, with state-by-state supplier impact data.",
+   "for_whom": "Suppliers, policymakers",
+   "source_url": "https://submarinesuppliers.org/about/",
+   "page_url": "https://submarinesuppliers.org",
+   "sort": 103
+  },
+  {
+   "id": "radian_1",
+   "org_id": "radian",
+   "title": "WAAM metal parts",
+   "kind": "capacity",
+   "status": "In production",
+   "summary": "Large printed metal parts as an alternative to castings and forgings, made next to the fleet.",
+   "for_whom": "Shipyards, Navy maintenance",
+   "source_url": "https://radianforge.com/",
+   "page_url": "https://radianforge.com",
+   "sort": 104
+  },
+  {
+   "id": "radian_2",
+   "org_id": "radian",
+   "title": "Deployable print-and-machine cell",
+   "kind": "product",
+   "status": "In development",
+   "summary": "A cell that prints and finishes a part on the same machine, with Navy, Army and Marine variants.",
+   "for_whom": "Forward and depot maintenance",
+   "source_url": "https://radianforge.com/",
+   "page_url": null,
+   "sort": 105
+  },
+  {
+   "id": "velo3d_1",
+   "org_id": "velo3d",
+   "title": "CuNi printing on Sapphire XC",
+   "kind": "product",
+   "status": "In development",
+   "summary": "Large-format printing of seawater-resistant copper-nickel parts.",
+   "for_whom": "Navy ship repair",
+   "source_url": "https://ir.velo3d.com/news-events/press-releases/detail/181/velo3d-partners-with-u-s-navy-to-bolster-maritime",
+   "page_url": null,
+   "sort": 106
+  },
+  {
+   "id": "phillips_1",
+   "org_id": "phillips",
+   "title": "Hybrid metal printer for ships",
+   "kind": "product",
+   "status": "In service",
+   "summary": "Phillips Additive Hybrid, built with Meltio and Haas, installed aboard Navy ships.",
+   "for_whom": "Fleet maintenance",
+   "source_url": "https://www.phillipscorp.com/federal/category/us-navy-phillips/",
+   "page_url": "https://www.phillipscorp.com/federal/",
+   "sort": 107
+  },
+  {
+   "id": "vectis_1",
+   "org_id": "vectis",
+   "title": "Cobot welding tools",
+   "kind": "product",
+   "status": "In production",
+   "summary": "Teach-at-the-part cobot welding and plasma cutting on Universal Robots arms.",
+   "for_whom": "Fabricators, shipyards",
+   "source_url": "https://govtribe.com/vendors/vectis-automation-llc-8dwk6",
+   "page_url": "https://vectisautomation.com",
+   "sort": 108
+  },
+  {
+   "id": "eb_3",
+   "org_id": "eb",
+   "title": "Robotic tank-welding cell",
+   "kind": "capacity",
+   "status": "In service",
+   "summary": "Quonset Point cell completed its first tank closure head interior weld with 100% satisfactory volumetric inspection.",
+   "for_whom": "EB production",
+   "source_url": "https://s3.amazonaws.com/WJ-www.aws.org/teaser/WJ-202606.pdf",
+   "page_url": null,
+   "sort": 109
+  },
+  {
+   "id": "austal_3",
+   "org_id": "austal",
+   "title": "Submarine module facility (MMF3)",
+   "kind": "capacity",
+   "status": "In service",
+   "summary": "390,000 square feet of indoor space dedicated to submarine modules for EB; Phase 1 opened June 2026.",
+   "for_whom": "Electric Boat",
+   "source_url": "https://www.al.com/business/2026/06/alabama-shipyard-celebrates-opening-of-massive-submarine-facility.html",
+   "page_url": null,
+   "sort": 110
+  },
+  {
+   "id": "hadrian_2",
+   "org_id": "hadrian",
+   "title": "Naval steel castings and forgings (Kutztown)",
+   "kind": "capacity",
+   "status": "Under construction",
+   "summary": "Expanding an existing naval-steel foundry and adding a greenfield plant for Virginia and Columbia work.",
+   "for_whom": "Submarine primes",
+   "source_url": "https://insidedefense.com/share/229360",
+   "page_url": null,
+   "sort": 111
   }
  ],
  "publications": [
@@ -5003,6 +6248,140 @@
    "why": "The Canadian entry point for robotics and autonomy prototypes.",
    "url": "https://www.canada.ca/en/department-national-defence/programs/grants-contributions/funding-programs/innovation-defence-excellence-and-security.html",
    "sort": 54
+  },
+  {
+   "id": "sib_est",
+   "title": "Submarine Industrial Base Program Office Established Under DRPM Submarines",
+   "issuer": "Department of the Navy",
+   "type": "directive",
+   "date": "2026-04-06",
+   "jurisdiction": "US",
+   "status": "In effect",
+   "objectives": [
+    "sell",
+    "capacity"
+   ],
+   "problems": [
+    "sub_rate",
+    "supplier"
+   ],
+   "tldr": "Creates the SIB Program Office under the Direct Reporting Portfolio Manager for Submarines, with five lines of effort: supply chain, advanced manufacturing, workforce, shipbuilder infrastructure and strategic outsourcing.",
+   "why": "Tells a vendor which Navy office now holds submarine industrial-base money and who runs it.",
+   "url": "https://www.secnav.navy.mil/rda/sib/Pages/News/SIB.aspx",
+   "sort": 55
+  },
+  {
+   "id": "sib_am",
+   "title": "SIB Program Office: Advanced Manufacturing",
+   "issuer": "SIB Program Office",
+   "type": "guide",
+   "date": "2026",
+   "jurisdiction": "US",
+   "status": "Open",
+   "objectives": [
+    "fund",
+    "qualify",
+    "sell"
+   ],
+   "problems": [
+    "sub_qualify",
+    "quality",
+    "weld",
+    "castings"
+   ],
+   "tldr": "Describes how the office funds additive manufacturing, robotic NDT and Industry 4.0 (cobots, AR, data tools) and the results so far: 101 approved AM parts installed, 70–95% first-time weld quality gains.",
+   "why": "The clearest public statement of which robotics and inspection work the submarine program will pay for.",
+   "url": "https://www.secnav.navy.mil/rda/sib/Pages/AM.aspx",
+   "sort": 56
+  },
+  {
+   "id": "sib_supply",
+   "title": "SIB Program Office: Supply Chain and Strategic Sourcing",
+   "issuer": "SIB Program Office",
+   "type": "guide",
+   "date": "2026",
+   "jurisdiction": "US",
+   "status": "Open",
+   "objectives": [
+    "capacity",
+    "fund",
+    "sell"
+   ],
+   "problems": [
+    "outsourcing",
+    "supplier",
+    "castings"
+   ],
+   "tldr": "Explains strategic sourcing: moving fabrication, outfitting and module work to qualified suppliers, toward a 14M-hour annual outsourcing target, and EB's Focus Factory model.",
+   "why": "Shows where new module and fabrication work is going, and so where automation can find a buyer.",
+   "url": "https://www.secnav.navy.mil/rda/sib/Pages/Supply.aspx",
+   "sort": 57
+  },
+  {
+   "id": "gao_109256",
+   "title": "GAO-26-109256: Navy Readiness — Actions Needed to Address Costly Attack Submarine Maintenance Challenges",
+   "issuer": "U.S. Government Accountability Office",
+   "type": "oversight",
+   "date": "2026-08-27",
+   "jurisdiction": "US",
+   "status": "Published",
+   "objectives": [
+    "demand",
+    "capacity"
+   ],
+   "problems": [
+    "sub_maint",
+    "infra"
+   ],
+   "tldr": "Over 10 years, attack-submarine maintenance delays and idle time cost more than 15,000 operational days and about 3.4 billion dollars in costs; 15 more boats face inactive idle time through FY2030.",
+   "why": "Sizes the sustainment problem that in-place repair, printed parts and faster inspection are meant to shrink.",
+   "url": "https://www.gao.gov/products/gao-26-109256",
+   "sort": 58
+  },
+  {
+   "id": "crs_rl32418",
+   "title": "CRS RL32418: Navy Virginia-Class Submarine Program and AUKUS Submarine (Pillar 1) Project",
+   "issuer": "Congressional Research Service",
+   "type": "oversight",
+   "date": "2024-07-24",
+   "jurisdiction": "US",
+   "status": "Published",
+   "objectives": [
+    "demand",
+    "capacity",
+    "fund"
+   ],
+   "problems": [
+    "sub_rate",
+    "supplier",
+    "workforce"
+   ],
+   "tldr": "Background on Virginia-class production (about 1.2–1.4 boats a year since 2022), SIB funding since FY2018, and Australia's contribution to the U.S. submarine industrial base under AUKUS.",
+   "why": "The reference for how much SIB money exists, where it has gone and why the build rate lags.",
+   "url": "https://www.congress.gov/crs_external_products/RL/PDF/RL32418/RL32418.280.pdf",
+   "sort": 59
+  },
+  {
+   "id": "crs_r41129",
+   "title": "CRS R41129: Navy Columbia (SSBN-826) Class Ballistic Missile Submarine Program",
+   "issuer": "Congressional Research Service",
+   "type": "oversight",
+   "date": "2024-08-05",
+   "jurisdiction": "US",
+   "status": "Published",
+   "objectives": [
+    "demand",
+    "capacity"
+   ],
+   "problems": [
+    "sub_rate",
+    "supplier",
+    "castings"
+   ],
+   "tldr": "Background on the Columbia program, including the Navy's estimated 12- to 16-month delay for the lead boat from workforce and supply-chain problems.",
+   "why": "Columbia is the Navy's top priority, so its schedule drives where industrial-base money goes first.",
+   "url": "https://www.congress.gov/crs_external_products/R/PDF/R41129/R41129.273.pdf",
+   "sort": 60
   }
  ]
 }

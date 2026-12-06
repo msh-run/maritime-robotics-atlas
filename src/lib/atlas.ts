@@ -296,6 +296,15 @@ export function chain(ix: Index, from: string, to: string, skip: (l: Link) => bo
   return null
 }
 
+/** Submarine industrial base view: submarine-segment orgs plus anyone tied to a submarine problem. */
+export const SUB_PROBLEMS = ["sub_rate", "castings", "outsourcing", "sub_qualify", "sub_maint"]
+export const SEGMENT_LABEL: Record<string, string> = { crewed: "Crewed", uncrewed: "Uncrewed", both: "Crewed and uncrewed", sustainment: "Sustainment", cross: "Cross-cutting", submarine: "Submarine industrial base" }
+export function subOrgs(a: Atlas) {
+  const s = new Set(a.orgs.filter((o) => o.segment === "submarine").map((o) => o.id))
+  for (const p of a.problem_orgs) if (SUB_PROBLEMS.includes(p.problem_id)) s.add(p.org_id)
+  return s
+}
+
 /** Which orgs a perspective lights up: its own role plus everyone one connection away. */
 export function lens(ix: Index, p: Perspective | null) {
   if (!p) return null

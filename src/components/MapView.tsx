@@ -22,6 +22,7 @@ interface Props {
   ix: Index
   dark: boolean
   roles: Record<Role, boolean>
+  only?: Set<string> | null
   mechs: Record<Mech, boolean>
   sel: string | null
   focus: { core: Set<string>; near: Set<string> } | null
@@ -59,6 +60,7 @@ function lineGeo(p: Props) {
     const b = ix.org[l.target]
     if (a.lat == null || b.lat == null || a.lng == null || b.lng == null) continue
     if (!roles[a.role] || !roles[b.role]) continue
+    if (p.only && (!p.only.has(a.id) || !p.only.has(b.id))) continue
     const mech = KIND[l.kind].group
     if (!mechs[mech] && !(path && path.has(l.id))) continue
     if (a.lat === b.lat && a.lng === b.lng) continue
@@ -264,7 +266,7 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(p, ref) {
     if (p.path) for (const l of p.ix.links) if (p.path.has(l.id)) (pathOrgs.add(l.source), pathOrgs.add(l.target))
     for (const [id, { el }] of Object.entries(markers.current)) {
       const o = p.ix.org[id]
-      const shown = !!o && p.roles[o.role]
+      const shown = !!o && p.roles[o.role] && (!p.only || p.only.has(id))
       el.style.display = shown ? "" : "none"
       let dim = false
       if (p.path) dim = !pathOrgs.has(id)

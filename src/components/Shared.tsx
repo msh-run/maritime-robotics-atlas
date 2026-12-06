@@ -2,7 +2,7 @@ import { useMemo } from "react"
 import { X, ArrowUpRight, ArrowRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import {
-  KIND, MECH, MECHS, OFFER_KIND, ROLE, statusTone, STANCES, chain, host, logoUrl, safeUrl, usd,
+  KIND, MECH, MECHS, OFFER_KIND, ROLE, SEGMENT_LABEL, statusTone, STANCES, chain, host, logoUrl, safeUrl, usd,
   type Atlas, type Index, type Link, type Org, type Perspective, type Role,
 } from "@/lib/atlas"
 
@@ -161,7 +161,7 @@ export function OrgDrawer({ atlas, ix, id, onSelect, onClose, onPath, pathOn }: 
     >
       <div className="flex items-start justify-between gap-3 p-4 border-b border-border">
         <div className="min-w-0">
-          <div className="mono-xs text-text-3 flex items-center gap-2"><Swatch role={o.role} />{ROLE[o.role].label}{o.segment ? ` · ${o.segment}` : ""}</div>
+          <div className="mono-xs text-text-3 flex items-center gap-2"><Swatch role={o.role} />{ROLE[o.role].label}{o.segment ? ` · ${SEGMENT_LABEL[o.segment] ?? o.segment}` : ""}</div>
           <h2 className="mt-1.5 flex items-center gap-2.5 text-[22px] leading-tight font-semibold text-balance">
             {logoUrl(o.id) && <img src={logoUrl(o.id)!} alt="" className="size-8 flex-none rounded-full bg-white p-0.5 object-contain" style={{ border: `2px solid var(--r-${o.role})` }} />}
             {o.name}

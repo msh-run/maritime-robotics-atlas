@@ -30,7 +30,7 @@ const TOOLS = [
     description: "Full text of one atlas item by id from search (e.g. org:saronic, problem:workforce, doc:eo14269) or by its atlas page URL.",
     inputSchema: obj({ id: str("Item id from search, or an atlas page URL") }, ["id"]) },
   { name: "atlas_overview", title: "Atlas overview",
-    description: "What the atlas covers: counts, the six stakeholder perspectives, the ten problems, organization roles, connection kinds and library objectives, with ids for every follow-up tool.",
+    description: "What the atlas covers: counts, the six stakeholder perspectives, the sourced problems, organization roles, connection kinds and library objectives, with ids for every follow-up tool.",
     inputSchema: obj({}) },
   { name: "list_organizations", title: "List organizations",
     description: "Filter the organizations by role, segment, country, or by a problem and stance (who owns it, feels it, is working on it, pays for fixes).",

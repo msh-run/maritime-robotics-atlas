@@ -32,7 +32,7 @@ const json = (data, status = 200) =>
 const bad = (msg, status = 400) => json({ error: msg }, status)
 
 const ROLES = ["government", "shipyard", "autonomy", "robotics", "enabler", "capital"]
-const SEGMENTS = ["crewed", "uncrewed", "both", "sustainment", "cross"]
+const SEGMENTS = ["crewed", "uncrewed", "both", "sustainment", "cross", "submarine"]
 const KINDS = ["contract", "funding", "investment", "partnership", "supply", "deployment", "workforce", "oversight", "bid"]
 const EVIDENCE = ["reported", "announced", "assessment"]
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i

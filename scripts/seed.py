@@ -88,7 +88,7 @@ S = dict(
 )
 
 # role: government | shipyard | autonomy | robotics | enabler | capital
-# segment: crewed | uncrewed | both | sustainment | cross
+# segment: crewed | uncrewed | both | sustainment | cross | submarine
 ORGS = [
     # ---- Government and program buyers
     ("navy", "U.S. Department of the Navy", "Navy", "government", "both", "Washington, DC", "US", 38.8719, -77.0563,
@@ -477,6 +477,28 @@ PERSPECTIVES = [
          kinds=["investment", "funding", "contract"],
          moves="Follow appropriated money: Arsenal-2, Hadrian F4 and HYPR show public dollars and private rounds landing on the same bottleneck. Assessment."),
 ]
+
+
+# ---- Submarine industrial base layer (scripts/submarine.py)
+import submarine as SUB
+ORGS = [(o[0], o[1], o[2], o[3], SUB.SEGMENT_EDITS.get(o[0], o[4]), *o[5:9],
+         SUB.SUMMARY_EDITS[o[0]][0] if o[0] in SUB.SUMMARY_EDITS else o[9], o[10],
+         o[11] + SUB.SUMMARY_EDITS[o[0]][1] if o[0] in SUB.SUMMARY_EDITS else o[11]) for o in ORGS] + SUB.ORGS
+L = L + SUB.LINKS
+PROBLEMS = PROBLEMS + SUB.PROBLEMS
+PO = PO + SUB.PO
+OFFERINGS = OFFERINGS + SUB.OFFERINGS
+PUBS = PUBS + SUB.PUBS
+_order = {
+    "buyer": ["sub_maint", "outsourcing", "castings", "sub_qualify"],
+    "shipyard": ["outsourcing", "castings", "sub_qualify", "sub_maint"],
+    "newbuilder": ["outsourcing", "castings", "sub_qualify", "sub_maint"],
+    "robotics": ["sub_qualify", "castings", "sub_maint", "outsourcing"],
+    "enabler": ["sub_qualify", "castings", "outsourcing", "sub_maint"],
+    "investor": ["castings", "outsourcing", "sub_qualify", "sub_maint"],
+}
+for _p in PERSPECTIVES:
+    _p["problems"] = _p["problems"] + [x for x in _order[_p["id"]] if x not in _p["problems"]]
 
 
 def main():

@@ -4,7 +4,7 @@ import { Check, Plus, Search, Trash2, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Segmented } from "./Segmented"
 import { Evidence, Ext, OrgDrawer, OrgIcon, Swatch } from "./Shared"
-import { KINDS, KIND, ROLES, ROLE, addLink, addOrg, delLink, delOrg, usd, type Atlas, type Index, type Link, type Org, type Role } from "@/lib/atlas"
+import { KINDS, KIND, ROLES, ROLE, subOrgs, addLink, addOrg, delLink, delOrg, usd, type Atlas, type Index, type Link, type Org, type Role } from "@/lib/atlas"
 
 const field = "w-full h-10 px-3 bg-background border border-border text-[16px] md:text-[13px] placeholder:text-text-3 focus:outline-none focus:border-clay"
 
@@ -15,6 +15,8 @@ export function Directory({ nav, sub, atlas, ix, live, owner, sel, setSel, onCha
   const [tab, setTab] = useState<"orgs" | "links">("orgs")
   const [role, setRole] = useState<Role | "all">("all")
   const [q, setQ] = useState("")
+  const [scope, setScope] = useState<"all" | "sub">("all")
+  const subSet = useMemo(() => subOrgs(atlas), [atlas])
   const [form, setForm] = useState(false)
   const [err, setErr] = useState<string | null>(null)
   const [ok, setOk] = useState<string | null>(null)
@@ -37,16 +39,18 @@ export function Directory({ nav, sub, atlas, ix, live, owner, sel, setSel, onCha
     const s = q.trim().toLowerCase()
     return atlas.orgs
       .filter((o) => role === "all" || o.role === role)
+      .filter((o) => scope === "all" || subSet.has(o.id))
       .filter((o) => !s || `${o.name} ${o.short ?? ""} ${o.city ?? ""} ${o.summary ?? ""}`.toLowerCase().includes(s))
       .sort((a, b) => a.name.localeCompare(b.name))
-  }, [atlas.orgs, role, q])
+  }, [atlas.orgs, role, q, scope, subSet])
   const links = useMemo(() => {
     const s = q.trim().toLowerCase()
     return ix.links.filter((l) => {
       if (role !== "all" && ix.org[l.source].role !== role && ix.org[l.target].role !== role) return false
+      if (scope === "sub" && !(subSet.has(l.source) && subSet.has(l.target))) return false
       return !s || `${ix.org[l.source].name} ${ix.org[l.target].name} ${l.label} ${l.detail ?? ""}`.toLowerCase().includes(s)
     })
-  }, [ix, role, q])
+  }, [ix, role, q, scope, subSet])
 
   const removeOrg = async (o: Org) => {
     if (!confirm(`Delete ${o.name} and its ${ix.deg(o.id)} connections? This can't be undone.`)) return
@@ -92,6 +96,10 @@ export function Directory({ nav, sub, atlas, ix, live, owner, sel, setSel, onCha
                 <option value="all">All roles</option>
                 {ROLES.map((r) => <option key={r.k} value={r.k}>{r.plural}</option>)}
               </select>
+              <select value={scope} onChange={(e) => setScope(e.target.value as "all" | "sub")} aria-label="Filter by program" className={cn(field, "md:w-[210px]")}>
+                <option value="all">All maritime</option>
+                <option value="sub">Submarine industrial base</option>
+              </select>
               <label className="relative flex-1 md:w-[260px]">
                 <span className="sr-only">Search</span>
                 <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-4 text-text-3" aria-hidden />
@@ -104,7 +112,7 @@ export function Directory({ nav, sub, atlas, ix, live, owner, sel, setSel, onCha
             <div className="mt-4 border border-border px-4 py-10 text-center">
               <p className="text-text-2">No {tab === "orgs" ? "organizations" : "connections"} match{q.trim() ? ` “${q.trim()}”` : ""}{role !== "all" ? ` in ${ROLE[role].plural.toLowerCase()}` : ""}.</p>
               <div className="mt-4 flex flex-wrap justify-center gap-2">
-                <button type="button" onClick={() => (setQ(""), setRole("all"))} className="press h-9 px-3 border border-border text-[13px] hover:border-text-3">Clear filters</button>
+                <button type="button" onClick={() => (setQ(""), setRole("all"), setScope("all"))} className="press h-9 px-3 border border-border text-[13px] hover:border-text-3">Clear filters</button>
                 {live && <button type="button" onClick={() => (setForm(true), setOk(null))} className="press inline-flex items-center gap-1.5 h-9 px-3 border border-border text-[13px] hover:border-clay"><Plus className="size-3.5 text-clay" aria-hidden />{tab === "orgs" ? "Add it" : "Add a connection"}</button>}
               </div>
             </div>
