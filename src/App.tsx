@@ -14,9 +14,10 @@ import { Directory } from "@/components/Directory"
 import { Marketplace } from "@/components/Marketplace"
 import { Library } from "@/components/Library"
 import { Thesis } from "@/components/Thesis"
+import { Landing } from "@/components/Landing"
 import { OWNER_KEY, SEED, checkOwner, index, lens, loadAtlas, ownerKey, type Atlas } from "@/lib/atlas"
 
-type Tab = "thesis" | "map" | "network" | "problems" | "directory" | "marketplace" | "library"
+type Tab = "home" | "thesis" | "map" | "network" | "problems" | "directory" | "marketplace" | "library"
 const TABS: { v: Tab; label: string }[] = [
   { v: "thesis", label: "Thesis" },
   { v: "map", label: "System map" },
@@ -30,7 +31,8 @@ const TABS: { v: Tab; label: string }[] = [
 let navSeq = 0
 function readHash(): { tab: Tab; sub: string | null; n: number } {
   const [t, sub] = window.location.hash.replace(/^#\/?/, "").split("/")
-  const tab = TABS.some((x) => x.v === t) ? (t as Tab) : "thesis"
+  // the bare address (or #home) is the landing page; any named section opens straight into the atlas
+  const tab = TABS.some((x) => x.v === t) ? (t as Tab) : t && t !== "home" ? "thesis" : "home"
   // n changes on every visit, so following the same link again still opens its target
   return { tab, sub: sub ? decodeURIComponent(sub) : null, n: ++navSeq }
 }
@@ -98,14 +100,22 @@ export default function App() {
   }, [])
 
   const { tab, sub, n: nav } = route
+  // #map/persp=buyer opens a lens directly, so a perspective can be shared as a link
+  useEffect(() => {
+    const id = sub?.startsWith("persp=") ? sub.slice(6) : null
+    if (id && atlas.perspectives.some((x) => x.id === id)) setPersp(id)
+  }, [sub, nav, atlas])
   const withLens = tab === "map" || tab === "network" || tab === "problems"
 
   return (
     <MotionConfig reducedMotion="user">
+    {tab === "home" ? (
+      <Landing atlas={atlas} go={go} live={live} dark={dark} setDark={setDark} onAi={() => setAi(true)} onPersp={(id) => go(`map/persp=${id}`)} />
+    ) : (
     <div className="h-dvh flex flex-col bg-background text-foreground">
       <header className="flex-none border-b border-border bg-background">
         <div className="flex items-center gap-2 sm:gap-4 md:gap-8 xl:gap-5 2xl:gap-8 px-3 sm:px-4 md:px-6 h-14">
-          <a href="#thesis" className="flex items-center gap-2.5 flex-none" aria-label="Maritime Robotics Atlas, home">
+          <a href="#home" className="flex items-center gap-2.5 flex-none" aria-label="Maritime Robotics Atlas, home">
             <svg viewBox="0 0 64 64" className="size-6" aria-hidden>
               <circle cx="20" cy="22" r="6" fill="currentColor" />
               <circle cx="44" cy="20" r="6" fill="var(--clay)" />
@@ -163,9 +173,10 @@ export default function App() {
         </BlurFade>
       </main>
       <FindDialog atlas={atlas} ix={ix} open={find} onClose={() => setFind(false)} go={go} onAi={() => (setFind(false), setAi(true))} />
-      {ai && <AiDialog onClose={() => setAi(false)} />}
       {ownerOpen && <OwnerDialog onClose={() => setOwnerOpen(false)} onOk={() => (setOwner(true), setOwnerOpen(false))} />}
     </div>
+    )}
+    {ai && <AiDialog onClose={() => setAi(false)} />}
     </MotionConfig>
   )
 }
