@@ -104,7 +104,7 @@ export const SEED = seed as unknown as Atlas
 
 /** Favicons downloaded by scripts/fetch-logos.py; orgs without one keep their role shape. */
 const LOGOS = logos as Record<string, string>
-export const logoUrl = (id: string) => (LOGOS[id] ? `/logos/${id}.png` : null)
+export const logoUrl = (id: string) => (LOGOS[id] ? `logos/${id}.png` : null)
 
 export const ROLES: { k: Role; label: string; plural: string; blurb: string }[] = [
   { k: "government", label: "Government", plural: "Navy & government", blurb: "Buyers, program offices and funders" },
@@ -215,7 +215,7 @@ export const safeUrl = (u: string | null | undefined) => (u && /^https?:\/\//i.t
 
 export async function loadAtlas(): Promise<{ data: Atlas; live: boolean }> {
   try {
-    const r = await fetch("/api/atlas", { headers: { accept: "application/json" } })
+    const r = await fetch("api/atlas", { headers: { accept: "application/json" } })
     if (!r.ok) throw new Error(String(r.status))
     const data = (await r.json()) as Atlas
     if (!Array.isArray(data.orgs)) throw new Error("bad shape")
@@ -240,17 +240,17 @@ async function send(method: string, path: string, body?: unknown) {
   return j
 }
 export async function checkOwner(key: string) {
-  const r = await fetch("/api/atlas", { method: "POST", headers: { "content-type": "application/json", "x-owner-key": key }, body: JSON.stringify({ type: "owner_check" }) })
+  const r = await fetch("api/atlas", { method: "POST", headers: { "content-type": "application/json", "x-owner-key": key }, body: JSON.stringify({ type: "owner_check" }) })
   return r.ok
 }
-export const addOrg = (o: Record<string, unknown>) => send("POST", "/api/atlas", { type: "org", ...o }) as Promise<Org>
-export const addLink = (l: Record<string, unknown>) => send("POST", "/api/atlas", { type: "link", ...l }) as Promise<Link>
-export const delOrg = (id: string) => send("DELETE", `/api/atlas?type=org&id=${encodeURIComponent(id)}`)
-export const addOffering = (o: Record<string, unknown>) => send("POST", "/api/atlas", { ...o, type: "offering" }) as Promise<Offering>
-export const delOffering = (id: string) => send("DELETE", `/api/atlas?type=offering&id=${encodeURIComponent(id)}`)
-export const addPublication = (o: Record<string, unknown>) => send("POST", "/api/atlas", { ...o, type: "publication" }) as Promise<Publication>
-export const delPublication = (id: string) => send("DELETE", `/api/atlas?type=publication&id=${encodeURIComponent(id)}`)
-export const delLink = (id: string) => send("DELETE", `/api/atlas?type=link&id=${encodeURIComponent(id)}`)
+export const addOrg = (o: Record<string, unknown>) => send("POST", "api/atlas", { type: "org", ...o }) as Promise<Org>
+export const addLink = (l: Record<string, unknown>) => send("POST", "api/atlas", { type: "link", ...l }) as Promise<Link>
+export const delOrg = (id: string) => send("DELETE", `api/atlas?type=org&id=${encodeURIComponent(id)}`)
+export const addOffering = (o: Record<string, unknown>) => send("POST", "api/atlas", { ...o, type: "offering" }) as Promise<Offering>
+export const delOffering = (id: string) => send("DELETE", `api/atlas?type=offering&id=${encodeURIComponent(id)}`)
+export const addPublication = (o: Record<string, unknown>) => send("POST", "api/atlas", { ...o, type: "publication" }) as Promise<Publication>
+export const delPublication = (id: string) => send("DELETE", `api/atlas?type=publication&id=${encodeURIComponent(id)}`)
+export const delLink = (id: string) => send("DELETE", `api/atlas?type=link&id=${encodeURIComponent(id)}`)
 
 /** Graph helpers shared by the map, the network and the drawer. */
 export function index(a: Atlas) {

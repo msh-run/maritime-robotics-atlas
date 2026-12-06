@@ -22,7 +22,7 @@ function readCookie(req, name) {
 const page = (wrong) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#0c0a08"><title>Maritime Robotics Atlas</title>
-<link rel="icon" href="/icon.svg">
+<link rel="icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600&family=Roboto+Mono&display=swap" rel="stylesheet">
 <style>
@@ -79,7 +79,7 @@ export default async function middleware(req) {
       return new Response(null, {
         status: 303,
         headers: {
-          location: url.pathname + url.search,
+          location: "./" + url.search,
           "set-cookie": `${COOKIE}=${good}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=2592000`,
           "x-robots-tag": "noindex, nofollow",
         },
