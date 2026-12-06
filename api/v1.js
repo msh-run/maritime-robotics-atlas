@@ -30,7 +30,7 @@ export async function GET(req) {
   const has = (row, needle) => !needle || JSON.stringify(row).toLowerCase().includes(needle.toLowerCase())
 
   if (r === "" || r === "index")
-    return json({ name: NAME, about: ABOUT, counts: counts(ix), docs: `${BASE}/developers`, openapi: `${BASE}/api/openapi.json`, mcp: `${BASE}/mcp`, license: "CC BY 4.0" })
+    return json({ name: NAME, about: ABOUT, counts: counts(ix), docs: `${BASE}/developers`, openapi: `${BASE}/api/openapi.json`, mcp: `${BASE}/mcp`, license: "MIT" })
   if (r === "csv") {
     const t = q.get("t")
     const rows = { orgs: d.orgs, links: d.links, problems: d.problems, problem_orgs: d.problem_orgs, perspectives: d.perspectives, offerings: d.offerings, publications: d.publications }[t]
@@ -118,8 +118,8 @@ function openapi() {
     openapi: "3.1.0",
     info: {
       title: `${NAME} API`, version: "1.0.0",
-      description: `${ABOUT}\n\nRead-only, no key, CORS enabled. Every item carries a source link. Items with added_by_visitor=true are unverified. Responses are cached for up to 5 minutes. Data license CC BY 4.0.`,
-      license: { name: "CC BY 4.0 (data)", url: "https://creativecommons.org/licenses/by/4.0/" },
+      description: `${ABOUT}\n\nRead-only, no key, CORS enabled. Every item carries a source link. Items with added_by_visitor=true are unverified. Responses are cached for up to 5 minutes. License MIT; linked source documents belong to their publishers.`,
+      license: { name: "MIT", identifier: "MIT" },
     },
     servers: [{ url: BASE }],
     paths: {
