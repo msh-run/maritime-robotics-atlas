@@ -1,5 +1,6 @@
 // Atlas API. Runs on the server only; the passcode middleware gates every /api request.
-// DATABASE_URL uses the restricted atlas_app role: read everything; add or delete organizations and connections; add or delete visitor-added listings and library documents.
+// DATABASE_URL uses the restricted atlas_app role: read everything and add organizations, connections, listings and documents. It cannot delete.
+// Deleting is owner-only: the request must carry the OWNER_KEY in an x-owner-key header, and runs on OWNER_DATABASE_URL (atlas_owner role).
 import postgres from "postgres"
 
 let sql
@@ -10,6 +11,21 @@ const seq = async (fns) => {
   return out
 }
 const db = () => (sql ??= postgres(process.env.DATABASE_URL, { ssl: "require", prepare: false, max: 1, idle_timeout: 20, connect_timeout: 10 }))
+let ownerSql
+const ownerDb = () => (ownerSql ??= postgres(process.env.OWNER_DATABASE_URL, { ssl: "require", prepare: false, max: 1, idle_timeout: 20, connect_timeout: 10 }))
+
+// constant-time comparison of the owner key
+async function isOwner(req) {
+  const want = process.env.OWNER_KEY
+  const got = req.headers.get("x-owner-key") || ""
+  if (!want || !got) return false
+  const enc = new TextEncoder()
+  const [a, b] = await Promise.all([crypto.subtle.digest("SHA-256", enc.encode(want)), crypto.subtle.digest("SHA-256", enc.encode(got))])
+  const x = new Uint8Array(a), y = new Uint8Array(b)
+  let d = 0
+  for (let i = 0; i < x.length; i++) d |= x[i] ^ y[i]
+  return d === 0
+}
 
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } })
@@ -108,6 +124,7 @@ export async function POST(req) {
   } catch {
     return bad("expected JSON")
   }
+  if (body.type === "owner_check") return (await isOwner(req)) ? json({ owner: true }) : bad("That owner key is not right.", 403)
   const s = db()
   try {
     if (body.type === "org") {
@@ -179,9 +196,10 @@ export async function POST(req) {
 }
 
 export async function DELETE(req) {
-  if (!process.env.DATABASE_URL) return bad("database not configured", 503)
+  if (!(await isOwner(req))) return bad("Only the site owner can delete.", 403)
+  if (!process.env.OWNER_DATABASE_URL) return bad("owner database not configured", 503)
   const q = new URL(req.url).searchParams
-  const s = db()
+  const s = ownerDb()
   try {
     if (q.get("type") === "org") {
       const id = q.get("id") || ""
@@ -201,9 +219,9 @@ export async function DELETE(req) {
       if (!RID.test(id)) return bad("invalid id")
       const r =
         t === "offering"
-          ? await s`delete from offerings where id = ${id} and added_on_site returning id`
-          : await s`delete from publications where id = ${id} and added_on_site returning id`
-      return r.length ? json({ ok: true }) : bad("only items added on this site can be removed", 404)
+          ? await s`delete from offerings where id = ${id} returning id`
+          : await s`delete from publications where id = ${id} returning id`
+      return r.length ? json({ ok: true }) : bad("not found", 404)
     }
     return bad("unknown type")
   } catch (e) {

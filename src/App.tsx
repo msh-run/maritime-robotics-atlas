@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react"
-import { Moon, Sun } from "lucide-react"
+import { OwnerDialog } from "@/components/OwnerDialog"
+import { Lock, LockOpen, Moon, Sun } from "lucide-react"
 import { Segmented } from "@/components/Segmented"
 import { PerspectiveBar } from "@/components/Shared"
 import { MapPage } from "@/components/MapPage"
@@ -9,7 +10,7 @@ import { Directory } from "@/components/Directory"
 import { Marketplace } from "@/components/Marketplace"
 import { Library } from "@/components/Library"
 import { Thesis } from "@/components/Thesis"
-import { SEED, index, lens, loadAtlas, type Atlas } from "@/lib/atlas"
+import { OWNER_KEY, SEED, checkOwner, index, lens, loadAtlas, ownerKey, type Atlas } from "@/lib/atlas"
 
 type Tab = "thesis" | "map" | "network" | "problems" | "directory" | "marketplace" | "library"
 const TABS: { v: Tab; label: string }[] = [
@@ -36,6 +37,11 @@ export default function App() {
   const [persp, setPersp] = useState(() => sessionStorage.getItem("atlas-persp") || "all")
   const [sel, setSel] = useState<string | null>(null)
   const [mapKey, setMapKey] = useState(0)
+  const [owner, setOwner] = useState(false)
+  const [ownerOpen, setOwnerOpen] = useState(false)
+  useEffect(() => {
+    if (ownerKey()) checkOwner(ownerKey()).then((ok) => (ok ? setOwner(true) : localStorage.removeItem(OWNER_KEY))).catch(() => {})
+  }, [])
 
   useEffect(() => {
     loadAtlas().then(({ data, live }) => {
@@ -97,6 +103,11 @@ export default function App() {
             <span className="hidden lg:inline mono-xs text-text-3" title={live ? "Reading the shared database" : "Showing the bundled copy"}>
               <span className={live ? "text-clay" : "text-watch"}>●</span> {live ? "Live data" : "Offline copy"}
             </span>
+            <button type="button" onClick={() => (owner ? (localStorage.removeItem(OWNER_KEY), setOwner(false)) : setOwnerOpen(true))}
+              aria-label={owner ? "Leave owner mode" : "Owner sign-in"} title={owner ? "Owner mode is on. Click to leave." : "Owner sign-in"}
+              className={owner ? "press inline-flex items-center gap-1.5 h-10 px-2 text-clay" : "press grid place-items-center size-10 text-text-3 hover:text-foreground"}>
+              {owner ? <><LockOpen className="size-4" /><span className="mono-xs hidden sm:inline">Owner</span></> : <Lock className="size-4" />}
+            </button>
             <button type="button" onClick={() => setDark(!dark)} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} className="press grid place-items-center size-10 text-text-2 hover:text-foreground">
               {dark ? <Sun className="size-5" /> : <Moon className="size-5" />}
             </button>
@@ -112,10 +123,11 @@ export default function App() {
         {tab === "map" && <MapPage key={mapKey} atlas={atlas} ix={ix} dark={dark} persp={p} focus={focus} sel={sel} setSel={setSel} />}
         {tab === "network" && <Network atlas={atlas} ix={ix} persp={p} focus={focus} sel={sel} setSel={setSel} />}
         {tab === "problems" && <Problems atlas={atlas} ix={ix} persp={p} focusId={sub} sel={sel} setSel={setSel} />}
-        {tab === "directory" && <Directory atlas={atlas} ix={ix} live={live} sel={sel} setSel={setSel} onChange={change} />}
-        {tab === "marketplace" && <Marketplace atlas={atlas} ix={ix} live={live} sel={sel} setSel={setSel} onChange={change} />}
-        {tab === "library" && <Library atlas={atlas} live={live} persp={persp} setPersp={setPersp} sub={sub} onChange={change} />}
+        {tab === "directory" && <Directory atlas={atlas} ix={ix} live={live} owner={owner} sel={sel} setSel={setSel} onChange={change} />}
+        {tab === "marketplace" && <Marketplace atlas={atlas} ix={ix} live={live} owner={owner} sel={sel} setSel={setSel} onChange={change} />}
+        {tab === "library" && <Library atlas={atlas} live={live} owner={owner} persp={persp} setPersp={setPersp} sub={sub} onChange={change} />}
       </main>
+      {ownerOpen && <OwnerDialog onClose={() => setOwnerOpen(false)} onOk={() => (setOwner(true), setOwnerOpen(false))} />}
     </div>
   )
 }

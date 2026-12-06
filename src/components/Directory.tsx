@@ -7,8 +7,8 @@ import { KINDS, KIND, ROLES, ROLE, addLink, addOrg, delLink, delOrg, usd, type A
 
 const field = "w-full h-10 px-3 bg-background border border-border text-[16px] md:text-[13px] placeholder:text-text-3 focus:outline-none focus:border-clay"
 
-export function Directory({ atlas, ix, live, sel, setSel, onChange }: {
-  atlas: Atlas; ix: Index; live: boolean; sel: string | null; setSel: (id: string | null) => void
+export function Directory({ atlas, ix, live, owner, sel, setSel, onChange }: {
+  atlas: Atlas; ix: Index; live: boolean; owner: boolean; sel: string | null; setSel: (id: string | null) => void
   onChange: (fn: (a: Atlas) => Atlas) => void
 }) {
   const [tab, setTab] = useState<"orgs" | "links">("orgs")
@@ -56,7 +56,7 @@ export function Directory({ atlas, ix, live, sel, setSel, onChange }: {
             <div>
               <div className="mono-xs text-clay">Directory</div>
               <h1 className="mt-2 text-[32px] leading-tight font-semibold tracking-tight">{atlas.orgs.length} organizations, {ix.links.length} connections</h1>
-              <p className="mt-1 text-text-2 text-[13px]">Every entry carries a public source. {live ? "Changes save to the shared database." : "Offline copy: editing is unavailable."}</p>
+              <p className="mt-1 text-text-2 text-[13px]">Every entry carries a public source. {live ? (owner ? "Owner mode: you can delete entries." : "Anyone with the passcode can add entries; only the owner can delete.") : "Offline copy: editing is unavailable."}</p>
             </div>
             <button type="button" disabled={!live} onClick={() => (setForm(!form), setErr(null))} className="press inline-flex items-center gap-2 h-10 px-4 bg-clay text-white text-[13px] font-medium disabled:opacity-40">
               <Plus className="size-4" aria-hidden /> {tab === "orgs" ? "Add organization" : "Add connection"}
@@ -86,7 +86,7 @@ export function Directory({ atlas, ix, live, sel, setSel, onChange }: {
             <div className="mt-4 overflow-x-auto border border-border">
               <table className="w-full text-[13px] min-w-[720px]">
                 <thead className="bg-soft text-left"><tr className="mono-xs text-text-3">
-                  <th className="px-3 py-2.5 font-normal">Organization</th><th className="px-3 py-2.5 font-normal">Role</th><th className="px-3 py-2.5 font-normal">Location</th><th className="px-3 py-2.5 font-normal text-right">Links</th><th className="px-3 py-2.5 font-normal">Source</th><th className="w-10" />
+                  <th className="px-3 py-2.5 font-normal">Organization</th><th className="px-3 py-2.5 font-normal">Role</th><th className="px-3 py-2.5 font-normal">Location</th><th className="px-3 py-2.5 font-normal text-right">Links</th><th className="px-3 py-2.5 font-normal">Source</th>{owner && <th className="w-10" />}
                 </tr></thead>
                 <tbody>
                   {orgs.map((o) => (
@@ -96,7 +96,7 @@ export function Directory({ atlas, ix, live, sel, setSel, onChange }: {
                       <td className="px-3 py-2.5 text-text-2">{o.city ?? "—"}</td>
                       <td className="px-3 py-2.5 text-right tnum">{ix.deg(o.id)}</td>
                       <td className="px-3 py-2.5"><Ext href={o.sources[0]} /></td>
-                      <td className="px-2"><button type="button" disabled={!live} onClick={() => removeOrg(o)} aria-label={`Delete ${o.name}`} className="press p-2 text-text-3 hover:text-bad disabled:opacity-30"><Trash2 className="size-4" /></button></td>
+                      {owner && <td className="px-2"><button type="button" disabled={!live} onClick={() => removeOrg(o)} aria-label={`Delete ${o.name}`} className="press p-2 text-text-3 hover:text-bad disabled:opacity-30"><Trash2 className="size-4" /></button></td>}
                     </tr>
                   ))}
                 </tbody>
@@ -106,7 +106,7 @@ export function Directory({ atlas, ix, live, sel, setSel, onChange }: {
             <div className="mt-4 overflow-x-auto border border-border">
               <table className="w-full text-[13px] min-w-[860px]">
                 <thead className="bg-soft text-left"><tr className="mono-xs text-text-3">
-                  <th className="px-3 py-2.5 font-normal">From</th><th className="px-3 py-2.5 font-normal">To</th><th className="px-3 py-2.5 font-normal">Kind</th><th className="px-3 py-2.5 font-normal">What</th><th className="px-3 py-2.5 font-normal text-right">Amount</th><th className="px-3 py-2.5 font-normal">Evidence</th><th className="w-10" />
+                  <th className="px-3 py-2.5 font-normal">From</th><th className="px-3 py-2.5 font-normal">To</th><th className="px-3 py-2.5 font-normal">Kind</th><th className="px-3 py-2.5 font-normal">What</th><th className="px-3 py-2.5 font-normal text-right">Amount</th><th className="px-3 py-2.5 font-normal">Evidence</th>{owner && <th className="w-10" />}
                 </tr></thead>
                 <tbody>
                   {links.map((l) => (
@@ -117,7 +117,7 @@ export function Directory({ atlas, ix, live, sel, setSel, onChange }: {
                       <td className="px-3 py-2.5">{l.label}{l.date_label ? <span className="text-text-3"> · {l.date_label}</span> : null}</td>
                       <td className="px-3 py-2.5 text-right tnum whitespace-nowrap">{usd(l.amount_usd) || "—"}</td>
                       <td className="px-3 py-2.5"><span className="inline-flex items-center gap-2"><Evidence e={l.evidence} /><Ext href={l.source_url}>{""}</Ext></span></td>
-                      <td className="px-2"><button type="button" disabled={!live} onClick={() => removeLink(l)} aria-label={`Delete connection ${l.label}`} className="press p-2 text-text-3 hover:text-bad disabled:opacity-30"><Trash2 className="size-4" /></button></td>
+                      {owner && <td className="px-2"><button type="button" disabled={!live} onClick={() => removeLink(l)} aria-label={`Delete connection ${l.label}`} className="press p-2 text-text-3 hover:text-bad disabled:opacity-30"><Trash2 className="size-4" /></button></td>}
                     </tr>
                   ))}
                 </tbody>

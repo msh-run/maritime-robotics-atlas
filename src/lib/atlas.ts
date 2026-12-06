@@ -227,11 +227,21 @@ export async function loadAtlas(): Promise<{ data: Atlas; live: boolean }> {
   }
 }
 
+/** Owner key, kept only in this browser. Deleting anything requires it; the server checks it. */
+export const OWNER_KEY = "atlas-owner-key"
+export const ownerKey = () => localStorage.getItem(OWNER_KEY) || ""
 async function send(method: string, path: string, body?: unknown) {
-  const r = await fetch(path, { method, headers: body ? { "content-type": "application/json" } : undefined, body: body ? JSON.stringify(body) : undefined })
+  const headers: Record<string, string> = {}
+  if (body) headers["content-type"] = "application/json"
+  if (method === "DELETE" && ownerKey()) headers["x-owner-key"] = ownerKey()
+  const r = await fetch(path, { method, headers, body: body ? JSON.stringify(body) : undefined })
   const j = await r.json().catch(() => ({}))
   if (!r.ok) throw new Error(j.error || `Request failed (${r.status})`)
   return j
+}
+export async function checkOwner(key: string) {
+  const r = await fetch("/api/atlas", { method: "POST", headers: { "content-type": "application/json", "x-owner-key": key }, body: JSON.stringify({ type: "owner_check" }) })
+  return r.ok
 }
 export const addOrg = (o: Record<string, unknown>) => send("POST", "/api/atlas", { type: "org", ...o }) as Promise<Org>
 export const addLink = (l: Record<string, unknown>) => send("POST", "/api/atlas", { type: "link", ...l }) as Promise<Link>

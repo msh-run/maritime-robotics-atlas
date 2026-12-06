@@ -41,8 +41,8 @@ function StatusPill({ s }: { s: string }) {
  * and by what the reader is trying to do (objective). Objectives map back to the atlas perspectives.
  * Pattern inspired by operatic-ai/corl-explorer: task chips, TL;DRs, grid or stack view, and a shareable reading list.
  */
-export function Library({ atlas, live, persp, setPersp, sub, onChange }: {
-  atlas: Atlas; live: boolean; persp: string; setPersp: (v: string) => void; sub: string | null
+export function Library({ atlas, live, owner, persp, setPersp, sub, onChange }: {
+  atlas: Atlas; live: boolean; owner: boolean; persp: string; setPersp: (v: string) => void; sub: string | null
   onChange: (fn: (a: Atlas) => Atlas) => void
 }) {
   const docs = atlas.publications ?? []
@@ -314,7 +314,7 @@ export function Library({ atlas, live, persp, setPersp, sub, onChange }: {
                 <div className={cn("mt-5", view === "grid" ? "grid gap-3 grid-cols-[minmax(0,1fr)] md:grid-cols-2" : "flex flex-col border-t border-border")}>
                   {shown.map((d) => (
                     <Doc key={d.id} d={d} stack={view === "stack"} saved={mine.includes(d.id)} onSave={() => toggle(d.id)} goals={goals}
-                      problem={problem} onObj={toggleGoal} onRemove={live && d.added_on_site ? () => remove(d) : undefined} />
+                      problem={problem} onObj={toggleGoal} onRemove={live && owner ? () => remove(d) : undefined} />
                   ))}
                 </div>
               )}
@@ -442,7 +442,7 @@ function PubForm({ atlas, onDone, onErr }: { atlas: Atlas; onDone: (d: Publicati
   }
   return (
     <form onSubmit={submit} className="mt-5 border border-border bg-card p-4 grid md:grid-cols-4 gap-3" aria-label="Add a document">
-      <p className="md:col-span-4 text-[13px] text-text-2">Add an official or authoritative document: an order, law, directive, plan, standard, oversight report or funding guide. A link to the document or its official page is required. No prices or dollar figures.</p>
+      <p className="md:col-span-4 text-[13px] text-text-2">Add an official or authoritative document: an order, law, directive, plan, standard, oversight report or funding guide. A link to the document or its official page is required. No prices or dollar figures. Only the site owner can remove documents.</p>
       <label className="md:col-span-4 text-[13px]">Title<input name="title" required maxLength={300} className={cn(field, "mt-1")} /></label>
       <label className="md:col-span-2 text-[13px]">Issuer<input name="issuer" required maxLength={160} placeholder="e.g. Naval Sea Systems Command" className={cn(field, "mt-1")} /></label>
       <label className="text-[13px]">Type<select name="type_of" required className={cn(field, "mt-1")}>{PUB_TYPES.map((t) => <option key={t.k} value={t.k}>{t.label}</option>)}</select></label>

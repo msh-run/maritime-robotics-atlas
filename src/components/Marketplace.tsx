@@ -11,8 +11,8 @@ const chip = "press inline-flex items-center gap-2 h-9 px-3 border text-[13px] w
  * A browsable catalog of what each organization offers, funds, sets or buys.
  * Grouped by role and listing type; every listing links to its public source. Prices are never shown.
  */
-export function Marketplace({ atlas, ix, live, sel, setSel, onChange }: {
-  atlas: Atlas; ix: Index; live: boolean; sel: string | null; setSel: (id: string | null) => void
+export function Marketplace({ atlas, ix, live, owner, sel, setSel, onChange }: {
+  atlas: Atlas; ix: Index; live: boolean; owner: boolean; sel: string | null; setSel: (id: string | null) => void
   onChange: (fn: (a: Atlas) => Atlas) => void
 }) {
   const [form, setForm] = useState(false)
@@ -171,7 +171,7 @@ export function Marketplace({ atlas, ix, live, sel, setSel, onChange }: {
                 )}
               </div>
               <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {items.map((x) => <Card key={x.id} x={x} ix={ix} onOrg={setSel} onRemove={live && x.added_on_site ? () => remove(x) : undefined} onStore={(id) => (setStore(id), window.scrollTo?.(0, 0))} />)}
+                {items.map((x) => <Card key={x.id} x={x} ix={ix} onOrg={setSel} onRemove={live && owner ? () => remove(x) : undefined} onStore={(id) => (setStore(id), window.scrollTo?.(0, 0))} />)}
               </div>
             </section>
           ))}
@@ -232,7 +232,7 @@ function OfferForm({ atlas, defaultOrg, onDone, onErr }: { atlas: Atlas; default
   }
   return (
     <form onSubmit={submit} className="mt-5 border border-border bg-card p-4 grid md:grid-cols-3 gap-3" aria-label="Add a listing">
-      <p className="md:col-span-3 text-[13px] text-text-2">Add something an organization offers, funds, sets or buys. A public source link is required, and prices or dollar figures are not allowed. The organization must already be in the Directory.</p>
+      <p className="md:col-span-3 text-[13px] text-text-2">Add something an organization offers, funds, sets or buys. A public source link is required, and prices or dollar figures are not allowed. The organization must already be in the Directory. Only the site owner can remove listings.</p>
       <label className="text-[13px]">Organization<select name="org_id" required defaultValue={defaultOrg ?? undefined} className={cn(field, "mt-1")}>{opts.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}</select></label>
       <label className="text-[13px]">Type<select name="kind" required className={cn(field, "mt-1")}>{OFFER_KINDS.map((k) => <option key={k.k} value={k.k}>{k.label}</option>)}</select></label>
       <label className="text-[13px]">Status<select name="status" required className={cn(field, "mt-1")}>{OFFER_STATUSES.map((s) => <option key={s}>{s}</option>)}</select></label>
