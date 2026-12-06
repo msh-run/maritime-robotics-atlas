@@ -103,7 +103,7 @@ ${f.documents.length ? `<h2>Related documents</h2><ul>${f.documents.map((d) => `
 function perspectivePage(ix, id) {
   const f = perspectiveFacts(ix, id)
   if (!f) return null
-  const body = `<p class="meta">Perspective</p><h1>${esc(f.label)}</h1><p class="lede">${esc(f.question)}</p>
+  const body = `<p class="meta">Perspective</p><h1>${esc(f.label)}</h1><p class="lede">${esc(f.question)}</p>${appBtn(ix, "perspective", id).replace("Open in the interactive atlas", "Open the map from this perspective")}
 <h2>Goals</h2><ul>${f.goals.map((g) => `<li>${esc(g)}</li>`).join("")}</ul>
 <h2>What to watch</h2><ul>${f.watch.map((g) => `<li>${esc(g)}</li>`).join("")}</ul>
 <h2>Moves</h2><p>${esc(f.moves)}</p>
