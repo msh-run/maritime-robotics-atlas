@@ -1,6 +1,8 @@
-import { useMemo, useState } from "react"
+import { Count } from "./Count"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { ArrowRight, Plus, Search, Store, Trash2, X } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { FormFoot, Saved } from "./Directory"
 import { Ext, OrgDrawer, OrgIcon, StatusTag, Swatch } from "./Shared"
 import { OFFER_KINDS, OFFER_KIND, OFFER_STATUSES, ROLES, ROLE, addOffering, delOffering, type Atlas, type Index, type Offering, type OfferingKind, type Role } from "@/lib/atlas"
 
@@ -11,12 +13,14 @@ const chip = "press inline-flex items-center gap-2 h-9 px-3 border text-[13px] w
  * A browsable catalog of what each organization offers, funds, sets or buys.
  * Grouped by role and listing type; every listing links to its public source. Prices are never shown.
  */
-export function Marketplace({ atlas, ix, live, owner, sel, setSel, onChange }: {
-  atlas: Atlas; ix: Index; live: boolean; owner: boolean; sel: string | null; setSel: (id: string | null) => void
+export function Marketplace({ nav, sub, atlas, ix, live, owner, sel, setSel, onChange }: {
+  nav?: number; sub: string | null; atlas: Atlas; ix: Index; live: boolean; owner: boolean; sel: string | null; setSel: (id: string | null) => void
   onChange: (fn: (a: Atlas) => Atlas) => void
 }) {
   const [form, setForm] = useState(false)
   const [err, setErr] = useState<string | null>(null)
+  const [ok, setOk] = useState<string | null>(null)
+  const formBox = useRef<HTMLDivElement>(null)
   const remove = async (x: Offering) => {
     if (!confirm(`Remove the listing "${x.title}"?`)) return
     try {
@@ -28,6 +32,17 @@ export function Marketplace({ atlas, ix, live, owner, sel, setSel, onChange }: {
   const [kind, setKind] = useState<OfferingKind | "all">("all")
   const [store, setStore] = useState<string | null>(null)
   const [q, setQ] = useState("")
+  // links from search and the Contribute menu: #marketplace/add, /org=<id>
+  useEffect(() => {
+    if (sub === "add") {
+      setForm(true); setErr(null); setOk(null)
+      // wait one commit so the form exists before moving focus into it
+      setTimeout(() => {
+        formBox.current?.scrollIntoView({ block: "center", behavior: "smooth" })
+        formBox.current?.querySelector<HTMLElement>("input, select")?.focus({ preventScroll: true })
+      }, 50)
+    } else if (sub?.startsWith("org=")) (setRole("all"), setKind("all"), setQ(""), setStore(sub.slice(4)))
+  }, [sub, nav])
 
   const all = useMemo(() => (atlas.offerings ?? []).filter((x) => ix.org[x.org_id]), [atlas.offerings, ix])
   const inRole = useMemo(() => all.filter((x) => role === "all" || ix.org[x.org_id].role === role), [all, role, ix])
@@ -60,23 +75,25 @@ export function Marketplace({ atlas, ix, live, owner, sel, setSel, onChange }: {
         <div className="max-w-[1200px] mx-auto px-4 md:px-6 py-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <div className="mono-xs text-clay">Marketplace</div>
-              <h1 className="mt-2 text-[32px] leading-tight font-semibold tracking-tight text-balance">What's in play across the maritime industrial base</h1>
-              <p className="mt-2 max-w-[72ch] text-text-2 text-[16px] text-pretty">
-                {all.length} listings from {new Set(all.map((x) => x.org_id)).size} organizations: products, software, services, shipyard capacity, programs, policy and capital.
+              <h1 className="text-[32px] leading-tight font-semibold tracking-tight text-balance">What's in play across the maritime industrial base</h1>
+              <p className="mt-2 max-w-[60ch] text-text-2 text-[16px] text-pretty">
+                <Count v={all.length} /> listings from <Count v={new Set(all.map((x) => x.org_id)).size} /> organizations: products, software, services, shipyard capacity, programs, policy and capital.
                 Each listing links to its public source. No prices are listed.
               </p>
             </div>
-            <button type="button" disabled={!live} onClick={() => (setForm(!form), setErr(null))} title={live ? undefined : "Offline copy: adding is unavailable"}
-              className="press inline-flex items-center gap-2 h-10 px-4 bg-clay text-white text-[13px] font-medium disabled:opacity-40">
+            <button type="button" disabled={!live} onClick={() => (setForm(!form), setErr(null), setOk(null))} title={live ? undefined : "Offline copy: adding is unavailable"}
+              className="press inline-flex items-center gap-2 h-10 px-4 bg-clay text-on-clay hover:bg-clay-strong text-[13px] font-medium disabled:opacity-40">
               <Plus className="size-4" aria-hidden /> Add a listing
             </button>
           </div>
           {err && <p role="alert" className="mt-4 text-[13px] text-bad bg-bad-bg px-3 py-2">{err}</p>}
+          {ok && <Saved msg={ok} onClose={() => setOk(null)} />}
+          <div ref={formBox}>
           {form && live && (
-            <OfferForm atlas={atlas} defaultOrg={store} onErr={setErr}
-              onDone={(o) => (onChange((a) => ({ ...a, offerings: [...a.offerings, o] })), setForm(false), setStore(o.org_id), setKind("all"), setRole("all"))} />
+            <OfferForm atlas={atlas} defaultOrg={store} onErr={setErr} onCancel={() => setForm(false)}
+              onDone={(o) => (onChange((a) => ({ ...a, offerings: [...a.offerings, o] })), setForm(false), setStore(o.org_id), setKind("all"), setRole("all"), setOk(`“${o.title}” is now listed.`))} />
           )}
+          </div>
 
           {/* role storefront tabs */}
           <div role="tablist" aria-label="Filter by role" className="mt-6 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
@@ -100,7 +117,7 @@ export function Marketplace({ atlas, ix, live, owner, sel, setSel, onChange }: {
               <h2 className="mono-xs text-text-3">{role === "all" ? "Organizations" : ROLE[role].plural} · pick one to see its storefront</h2>
               {store && <button type="button" onClick={() => setStore(null)} className="press mono-xs text-clay hover:underline">Show all</button>}
             </div>
-            <div className="mt-2 flex gap-2 overflow-x-auto pb-2 [scrollbar-width:thin]">
+            <div className="mt-2 -mx-1 flex gap-2 overflow-x-auto px-1 pt-1 pb-2 scroll-px-1 [scrollbar-width:thin]">
               {sellers.map(({ o, c }) => {
                 const on = store === o.id
                 return (
@@ -124,7 +141,7 @@ export function Marketplace({ atlas, ix, live, owner, sel, setSel, onChange }: {
                 <p className="mt-1 text-[13px] text-text-2">{all.filter((x) => x.org_id === storeOrg.id).length} listings{storeOrg.city ? ` · ${storeOrg.city}` : ""}. <Ext href={storeOrg.website}>Website</Ext></p>
               </div>
               <div className="flex items-center gap-2">
-                <button type="button" onClick={() => setSel(storeOrg.id)} className="press inline-flex items-center gap-2 h-9 px-3 bg-clay text-white text-[13px] font-medium">
+                <button type="button" onClick={() => setSel(storeOrg.id)} className="press inline-flex items-center gap-2 h-9 px-3 bg-clay text-on-clay hover:bg-clay-strong text-[13px] font-medium">
                   Connections <ArrowRight className="size-4" aria-hidden />
                 </button>
                 <button type="button" onClick={() => setStore(null)} aria-label="Close storefront" className="press grid place-items-center size-9 border border-border text-text-3 hover:text-foreground"><X className="size-4" /></button>
@@ -151,7 +168,7 @@ export function Marketplace({ atlas, ix, live, owner, sel, setSel, onChange }: {
             <label className="relative w-full md:w-[280px]">
               <span className="sr-only">Search listings</span>
               <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-4 text-text-3" aria-hidden />
-              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search listings" className={cn(field, "pl-8")} />
+              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search listings, organizations or buyers" className={cn(field, "pl-8")} />
             </label>
           </div>
 
@@ -176,7 +193,7 @@ export function Marketplace({ atlas, ix, live, owner, sel, setSel, onChange }: {
             </section>
           ))}
 
-          <p className="mt-12 text-[13px] text-text-3 max-w-[80ch]">
+          <p className="mt-12 text-[13px] text-text-3 max-w-[58ch]">
             Listings describe what each organization publicly offers, funds, sets or buys, drawn from the cited sources. Statuses reflect those sources and may lag.
             The catalog deliberately leaves out prices and contract values; see each source for terms.
           </p>
@@ -220,7 +237,7 @@ function Card({ x, ix, onOrg, onStore, onRemove }: { x: Offering; ix: Index; onO
   )
 }
 
-function OfferForm({ atlas, defaultOrg, onDone, onErr }: { atlas: Atlas; defaultOrg: string | null; onDone: (o: Offering) => void; onErr: (e: string | null) => void }) {
+function OfferForm({ atlas, defaultOrg, onDone, onErr, onCancel }: { atlas: Atlas; defaultOrg: string | null; onDone: (o: Offering) => void; onErr: (e: string | null) => void; onCancel: () => void }) {
   const [busy, setBusy] = useState(false)
   const opts = [...atlas.orgs].sort((a, b) => a.name.localeCompare(b.name))
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -241,7 +258,7 @@ function OfferForm({ atlas, defaultOrg, onDone, onErr }: { atlas: Atlas; default
       <label className="text-[13px]">Who it's for<input name="for_whom" maxLength={200} placeholder="e.g. Repair yards" className={cn(field, "mt-1")} /></label>
       <label className="md:col-span-2 text-[13px]">Source URL (required)<input name="source_url" type="url" required placeholder="https://" className={cn(field, "mt-1")} /></label>
       <label className="text-[13px]">Official page<input name="page_url" type="url" placeholder="https://" className={cn(field, "mt-1")} /></label>
-      <div className="md:col-span-3"><button disabled={busy} className="press h-10 px-4 bg-clay text-white text-[13px] font-medium disabled:opacity-50">{busy ? "Saving…" : "Save listing"}</button></div>
+      <FormFoot busy={busy} label="Save listing" onCancel={onCancel} />
     </form>
   )
 }

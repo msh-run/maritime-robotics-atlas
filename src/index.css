@@ -47,6 +47,7 @@
   --color-clay: var(--clay);
   --color-clay-strong: var(--clay-strong);
   --color-clay-bg: var(--clay-bg);
+  --color-on-clay: var(--on-clay);
   --color-good: var(--good);
   --color-good-bg: var(--good-bg);
   --color-bad: var(--bad);
@@ -94,7 +95,8 @@
   --line: #d9d0bf;
   --shadow: 0 0 0 transparent;
   --clay: #1f5fbf;
-  --clay-strong: #1f5fbf;
+  --clay-strong: #194f9f;
+  --on-clay: #ffffff;
   --clay-bg: color-mix(in srgb, #1f5fbf 12%, transparent);
   --good: #1f5fbf;
   --good-bg: color-mix(in srgb, #1f5fbf 12%, transparent);
@@ -142,7 +144,8 @@
   --text-3: #968c7f;
   --line: #2a231a;
   --clay: #4c9bff;
-  --clay-strong: #4c9bff;
+  --clay-strong: #73b1ff;
+  --on-clay: #0c0a08;
   --clay-bg: color-mix(in srgb, #4c9bff 14%, transparent);
   --good: #4c9bff;
   --good-bg: color-mix(in srgb, #4c9bff 14%, transparent);
@@ -181,6 +184,7 @@
     height: 100dvh;
     overflow: hidden;
   }
+  p { text-wrap: pretty; }
   h1, h2, h3 {
     font-family: var(--font-sans);
     font-weight: 600;
@@ -279,3 +283,6 @@ input[type="number"] { -moz-appearance: textfield; }
 @media (hover: hover) and (pointer: fine) { .om:hover { transform: scale(1.3); } }
 .sw { width: 12px; height: 12px; flex: none; display: inline-grid; place-items: center; }
 .sw.om { width: 14px; height: 14px; position: relative; }
+
+/* sideways tab rows fade at the edge so a cut-off label reads as "more this way" */
+.fade-x { mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }

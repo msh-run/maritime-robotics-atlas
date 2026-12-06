@@ -36,7 +36,7 @@ export function OwnerDialog({ onClose, onOk }: { onClose: () => void; onOk: () =
             className="mt-1 w-full h-11 px-3 bg-background border border-border text-[16px] focus:outline-none focus:border-clay" />
         </label>
         {err && <p role="alert" className="mt-3 text-[13px] text-bad bg-bad-bg px-3 py-2">{err}</p>}
-        <button disabled={busy || !key} className="press mt-4 w-full h-11 bg-clay text-white text-[13px] font-medium disabled:opacity-50">{busy ? "Checking…" : "Unlock owner mode"}</button>
+        <button disabled={busy || !key} className="press mt-4 w-full h-11 bg-clay text-on-clay hover:bg-clay-strong text-[13px] font-medium disabled:opacity-50">{busy ? "Checking…" : "Unlock owner mode"}</button>
       </form>
     </div>
   )

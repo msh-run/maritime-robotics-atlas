@@ -1,6 +1,9 @@
+import { MotionConfig } from "motion/react"
+import { BlurFade } from "@/components/ui/blur-fade"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { OwnerDialog } from "@/components/OwnerDialog"
-import { Lock, LockOpen, Moon, Sun } from "lucide-react"
+import { Lock, LockOpen, Moon, Search, Sun } from "lucide-react"
+import { ContributeMenu, FindDialog } from "@/components/Find"
 import { Segmented } from "@/components/Segmented"
 import { PerspectiveBar } from "@/components/Shared"
 import { MapPage } from "@/components/MapPage"
@@ -23,10 +26,12 @@ const TABS: { v: Tab; label: string }[] = [
   { v: "library", label: "Library" },
 ]
 
-function readHash(): { tab: Tab; sub: string | null } {
+let navSeq = 0
+function readHash(): { tab: Tab; sub: string | null; n: number } {
   const [t, sub] = window.location.hash.replace(/^#\/?/, "").split("/")
   const tab = TABS.some((x) => x.v === t) ? (t as Tab) : "thesis"
-  return { tab, sub: sub ? decodeURIComponent(sub) : null }
+  // n changes on every visit, so following the same link again still opens its target
+  return { tab, sub: sub ? decodeURIComponent(sub) : null, n: ++navSeq }
 }
 
 export default function App() {
@@ -67,8 +72,20 @@ export default function App() {
   }, [dark])
   useEffect(() => void sessionStorage.setItem("atlas-persp", persp), [persp])
 
+  // the same link twice still opens its target (e.g. "Add a listing" after closing that form)
   const go = useCallback((h: string) => {
+    if (window.location.hash === `#${h}`) history.replaceState(null, "", `#${h.split("/")[0]}`)
     window.location.hash = h
+  }, [])
+  const [find, setFind] = useState(false)
+  useEffect(() => {
+    const on = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement
+      const typing = t.closest("input, textarea, select, [contenteditable]")
+      if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) { e.preventDefault(); setFind(true) }
+    }
+    window.addEventListener("keydown", on)
+    return () => window.removeEventListener("keydown", on)
   }, [])
   const ix = useMemo(() => index(atlas), [atlas])
   const p = atlas.perspectives.find((x) => x.id === persp) ?? null
@@ -78,10 +95,11 @@ export default function App() {
     setMapKey((k) => k + 1)
   }, [])
 
-  const { tab, sub } = route
+  const { tab, sub, n: nav } = route
   const withLens = tab === "map" || tab === "network" || tab === "problems"
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="h-dvh flex flex-col bg-background text-foreground">
       <header className="flex-none border-b border-border bg-background">
         <div className="flex items-center gap-4 md:gap-8 px-4 md:px-6 h-14">
@@ -99,9 +117,16 @@ export default function App() {
           <nav aria-label="Sections" className="hidden md:block flex-1 min-w-0 overflow-x-auto self-end">
             <Segmented id="nav" label="Sections" value={tab} onChange={(v) => go(v)} options={TABS} className="border-b-0" />
           </nav>
-          <div className="ml-auto flex items-center gap-3">
-            <span className="hidden lg:inline mono-xs text-text-3" title={live ? "Reading the shared database" : "Showing the bundled copy"}>
-              <span className={live ? "text-clay" : "text-watch"}>●</span> {live ? "Live data" : "Offline copy"}
+          <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+            <button type="button" onClick={() => setFind(true)} aria-label="Search the atlas" aria-keyshortcuts="/ Control+K Meta+K"
+              className="press inline-flex items-center gap-2 h-9 px-2.5 lg:pr-2 border border-border text-text-3 hover:text-foreground hover:border-text-3 text-[13px]">
+              <Search className="size-4" aria-hidden />
+              <span className="hidden lg:inline">Search</span>
+              <kbd className="hidden lg:grid place-items-center mono-xs h-5 min-w-5 px-1 border border-border text-text-3">/</kbd>
+            </button>
+            <ContributeMenu go={go} live={live} />
+            <span className="hidden xl:inline mono-xs text-text-3 ml-1" title={live ? "Reading the shared database" : "Showing the bundled copy"}>
+              <span aria-hidden className={live ? "inline-block size-1.5 rounded-full bg-good align-middle mr-1" : "inline-block size-1.5 rounded-full bg-watch align-middle mr-1"} /> {live ? "Live data" : "Offline copy"}
             </span>
             <button type="button" onClick={() => (owner ? (localStorage.removeItem(OWNER_KEY), setOwner(false)) : setOwnerOpen(true))}
               aria-label={owner ? "Leave owner mode" : "Owner sign-in"} title={owner ? "Owner mode is on. Click to leave." : "Owner sign-in"}
@@ -113,21 +138,25 @@ export default function App() {
             </button>
           </div>
         </div>
-        <nav aria-label="Sections" className="md:hidden overflow-x-auto px-2 [scrollbar-width:none]">
+        <nav aria-label="Sections" className="md:hidden overflow-x-auto px-2 [scrollbar-width:none] fade-x">
           <Segmented id="navm" label="Sections" value={tab} onChange={(v) => go(v)} options={TABS} className="border-b-0" />
         </nav>
       </header>
       {withLens && <PerspectiveBar atlas={atlas} value={persp} onChange={setPersp} />}
       <main className="flex-1 min-h-0 flex flex-col">
+        <BlurFade key={tab} duration={0.24} offset={4} blur="4px" direction="up" className="flex-1 min-h-0 flex flex-col">
         {tab === "thesis" && <Thesis go={go} />}
         {tab === "map" && <MapPage key={mapKey} atlas={atlas} ix={ix} dark={dark} persp={p} focus={focus} sel={sel} setSel={setSel} />}
         {tab === "network" && <Network atlas={atlas} ix={ix} persp={p} focus={focus} sel={sel} setSel={setSel} />}
         {tab === "problems" && <Problems atlas={atlas} ix={ix} persp={p} focusId={sub} sel={sel} setSel={setSel} />}
-        {tab === "directory" && <Directory atlas={atlas} ix={ix} live={live} owner={owner} sel={sel} setSel={setSel} onChange={change} />}
-        {tab === "marketplace" && <Marketplace atlas={atlas} ix={ix} live={live} owner={owner} sel={sel} setSel={setSel} onChange={change} />}
-        {tab === "library" && <Library atlas={atlas} live={live} owner={owner} persp={persp} setPersp={setPersp} sub={sub} onChange={change} />}
+        {tab === "directory" && <Directory nav={nav} sub={sub} atlas={atlas} ix={ix} live={live} owner={owner} sel={sel} setSel={setSel} onChange={change} />}
+        {tab === "marketplace" && <Marketplace nav={nav} sub={sub} atlas={atlas} ix={ix} live={live} owner={owner} sel={sel} setSel={setSel} onChange={change} />}
+        {tab === "library" && <Library nav={nav} atlas={atlas} live={live} owner={owner} persp={persp} setPersp={setPersp} sub={sub} onChange={change} />}
+        </BlurFade>
       </main>
+      <FindDialog atlas={atlas} ix={ix} open={find} onClose={() => setFind(false)} go={go} />
       {ownerOpen && <OwnerDialog onClose={() => setOwnerOpen(false)} onOk={() => (setOwner(true), setOwnerOpen(false))} />}
     </div>
+    </MotionConfig>
   )
 }

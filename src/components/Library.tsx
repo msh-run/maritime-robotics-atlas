@@ -1,6 +1,8 @@
-import { useEffect, useMemo, useState } from "react"
+import { Count } from "./Count"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { ArrowRight, Bookmark, BookmarkCheck, Check, Copy, LayoutGrid, List, Plus, Search, SlidersHorizontal, Trash2, X } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { FormFoot, Saved } from "./Directory"
 import { Ext } from "./Shared"
 import {
   OBJECTIVES, OBJECTIVE, PUB_STATUSES, PUB_TYPES, PUB_TYPE, addPublication, delPublication, pubDate, pubTone,
@@ -41,8 +43,8 @@ function StatusPill({ s }: { s: string }) {
  * and by what the reader is trying to do (objective). Objectives map back to the atlas perspectives.
  * Pattern inspired by operatic-ai/corl-explorer: task chips, TL;DRs, grid or stack view, and a shareable reading list.
  */
-export function Library({ atlas, live, owner, persp, setPersp, sub, onChange }: {
-  atlas: Atlas; live: boolean; owner: boolean; persp: string; setPersp: (v: string) => void; sub: string | null
+export function Library({ nav, atlas, live, owner, persp, setPersp, sub, onChange }: {
+  nav?: number; atlas: Atlas; live: boolean; owner: boolean; persp: string; setPersp: (v: string) => void; sub: string | null
   onChange: (fn: (a: Atlas) => Atlas) => void
 }) {
   const docs = atlas.publications ?? []
@@ -64,6 +66,8 @@ export function Library({ atlas, live, owner, persp, setPersp, sub, onChange }: 
   const [filtersOpen, setFiltersOpen] = useState(false)
   const [form, setForm] = useState(false)
   const [err, setErr] = useState<string | null>(null)
+  const [ok, setOk] = useState<string | null>(null)
+  const formBox = useRef<HTMLDivElement>(null)
   const shared = useMemo(() => (sub?.startsWith("list=") ? dec(sub.slice(5)) : null), [sub])
 
   useEffect(() => void localStorage.setItem(LIST_KEY, JSON.stringify(mine)), [mine])
@@ -78,6 +82,17 @@ export function Library({ atlas, live, owner, persp, setPersp, sub, onChange }: 
     const h = goals.length ? `#library/obj=${goals.join(",")}` : "#library"
     if (window.location.hash !== h) history.replaceState(null, "", h)
   }, [goals, shared])
+  // links from search and the Contribute menu: #library/add, /q=<text>
+  useEffect(() => {
+    if (sub === "add") {
+      setForm(true); setErr(null); setOk(null)
+      // wait one commit so the form exists before moving focus into it
+      setTimeout(() => {
+        formBox.current?.scrollIntoView({ block: "center", behavior: "smooth" })
+        formBox.current?.querySelector<HTMLElement>("input, select")?.focus({ preventScroll: true })
+      }, 50)
+    } else if (sub?.startsWith("q=")) (setGoals([]), setTypes(new Set()), setJur(null), setYr(null), setOnlyList(false), setQ(decodeURIComponent(sub.slice(2))))
+  }, [sub, nav]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (sub?.startsWith("obj=")) setGoals(sub.slice(4).split(",").filter((k) => OBJECTIVE[k])) }, [sub])
 
   const problem = useMemo(() => Object.fromEntries(atlas.problems.map((x) => [x.id, x])), [atlas.problems])
@@ -170,10 +185,9 @@ export function Library({ atlas, live, owner, persp, setPersp, sub, onChange }: 
         <div className="max-w-[1280px] mx-auto px-4 md:px-6 py-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <div className="mono-xs text-clay">Library</div>
-              <h1 className="mt-2 text-[32px] leading-tight font-semibold tracking-tight text-balance">The documents that set the rules</h1>
-              <p className="mt-2 max-w-[76ch] text-text-2 text-[16px] text-pretty">
-                {docs.length} executive actions, laws, directives, strategies, standards, oversight reports and funding guides for maritime production in North America.
+              <h1 className="text-[32px] leading-tight font-semibold tracking-tight text-balance">The documents that set the rules</h1>
+              <p className="mt-2 max-w-[60ch] text-text-2 text-[16px] text-pretty">
+                <Count v={docs.length} /> executive actions, laws, directives, strategies, standards, oversight reports and funding guides for maritime production in North America.
                 Pick what you are trying to do, and each document says why it matters to you.
               </p>
             </div>
@@ -181,20 +195,23 @@ export function Library({ atlas, live, owner, persp, setPersp, sub, onChange }: 
               <button type="button" onClick={() => setShowList(true)} className="press inline-flex items-center gap-2 h-10 px-3 border border-border text-[13px] hover:border-text-3">
                 <BookmarkCheck className="size-4 text-clay" aria-hidden /> Reading list <span className="mono-xs tnum text-text-3">{mine.length}</span>
               </button>
-              <button type="button" disabled={!live} onClick={() => (setForm(!form), setErr(null))} title={live ? undefined : "Offline copy: adding is unavailable"}
-                className="press inline-flex items-center gap-2 h-10 px-4 bg-clay text-white text-[13px] font-medium disabled:opacity-40">
+              <button type="button" disabled={!live} onClick={() => (setForm(!form), setErr(null), setOk(null))} title={live ? undefined : "Offline copy: adding is unavailable"}
+                className="press inline-flex items-center gap-2 h-10 px-4 bg-clay text-on-clay hover:bg-clay-strong text-[13px] font-medium disabled:opacity-40">
                 <Plus className="size-4" aria-hidden /> Add a document
               </button>
             </div>
           </div>
           {err && <p role="alert" className="mt-4 text-[13px] text-bad bg-bad-bg px-3 py-2">{err}</p>}
-          {form && live && <PubForm atlas={atlas} onErr={setErr} onDone={(d) => (onChange((a) => ({ ...a, publications: [...a.publications, d] })), setForm(false), clear())} />}
+          {ok && <Saved msg={ok} onClose={() => setOk(null)} />}
+          <div ref={formBox}>
+          {form && live && <PubForm atlas={atlas} onErr={setErr} onCancel={() => setForm(false)} onDone={(d) => (onChange((a) => ({ ...a, publications: [...a.publications, d] })), setForm(false), clear(), setOk(`“${d.title}” is now in the library.`))} />}
+          </div>
 
           {shared && (
             <div className="mt-5 border border-clay bg-clay-bg p-3 flex flex-wrap items-center justify-between gap-3 text-[13px]">
               <span>Viewing a shared reading list with {base.length} {base.length === 1 ? "document" : "documents"}.</span>
               <span className="flex gap-2">
-                <button type="button" onClick={() => setMine((m) => [...new Set([...m, ...shared])])} className="press h-8 px-3 bg-clay text-white font-medium">Add to my list</button>
+                <button type="button" onClick={() => setMine((m) => [...new Set([...m, ...shared])])} className="press h-8 px-3 bg-clay text-on-clay hover:bg-clay-strong font-medium">Add to my list</button>
                 <button type="button" onClick={() => (window.location.hash = "library")} className="press h-8 px-3 border border-border bg-background">Show whole library</button>
               </span>
             </div>
@@ -283,7 +300,7 @@ export function Library({ atlas, live, owner, persp, setPersp, sub, onChange }: 
                   <button type="button" onClick={() => setFiltersOpen(!filtersOpen)} aria-expanded={filtersOpen}
                     className="press lg:hidden flex-none inline-flex items-center gap-2 h-10 px-3 border border-border text-[13px]">
                     <SlidersHorizontal className="size-4" aria-hidden /> Filters
-                    {types.size + (jur ? 1 : 0) + (persp !== "all" ? 1 : 0) > 0 && <span className="mono-xs tnum grid place-items-center min-w-5 h-5 px-1 bg-clay text-white">{types.size + (jur ? 1 : 0) + (persp !== "all" ? 1 : 0)}</span>}
+                    {types.size + (jur ? 1 : 0) + (persp !== "all" ? 1 : 0) > 0 && <span className="mono-xs tnum grid place-items-center min-w-5 h-5 px-1 bg-clay text-on-clay hover:bg-clay-strong">{types.size + (jur ? 1 : 0) + (persp !== "all" ? 1 : 0)}</span>}
                   </button>
                 </div>
                 <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
@@ -319,7 +336,7 @@ export function Library({ atlas, live, owner, persp, setPersp, sub, onChange }: 
                 </div>
               )}
 
-              <p className="mt-12 text-[13px] text-text-3 max-w-[80ch]">
+              <p className="mt-12 text-[13px] text-text-3 max-w-[58ch]">
                 Summaries are plain-language readings of public documents, not legal advice; check each source for exact text and current status.
                 Dollar figures are left out on purpose. Library structure inspired by <Ext href="https://github.com/operatic-ai/corl-explorer">corl-explorer</Ext>.
               </p>
@@ -416,7 +433,7 @@ function ReadingList({ docs, ids, setIds, onClose }: { docs: Publication[]; ids:
         </div>
         {items.length > 0 && (
           <div className="border-t border-border p-5 space-y-2">
-            <button type="button" onClick={copy} className="press w-full inline-flex items-center justify-center gap-2 h-10 bg-clay text-white text-[13px] font-medium">
+            <button type="button" onClick={copy} className="press w-full inline-flex items-center justify-center gap-2 h-10 bg-clay text-on-clay hover:bg-clay-strong text-[13px] font-medium">
               {copied ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />} {copied ? "Link copied" : "Copy share link"}
             </button>
             <p className="text-[12px] text-text-3">Anyone with this link can open it to see your list.</p>
@@ -428,7 +445,7 @@ function ReadingList({ docs, ids, setIds, onClose }: { docs: Publication[]; ids:
   )
 }
 
-function PubForm({ atlas, onDone, onErr }: { atlas: Atlas; onDone: (d: Publication) => void; onErr: (e: string | null) => void }) {
+function PubForm({ atlas, onDone, onErr, onCancel }: { atlas: Atlas; onDone: (d: Publication) => void; onErr: (e: string | null) => void; onCancel: () => void }) {
   const [busy, setBusy] = useState(false)
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -464,7 +481,7 @@ function PubForm({ atlas, onDone, onErr }: { atlas: Atlas; onDone: (d: Publicati
       </fieldset>
       <label className="md:col-span-4 text-[13px]">TL;DR<textarea name="tldr" maxLength={800} rows={2} placeholder="What the document does, in one or two sentences" className={cn(field, "mt-1 h-auto py-2")} /></label>
       <label className="md:col-span-4 text-[13px]">Why it matters<input name="why" maxLength={400} placeholder="What it means for someone working in this space" className={cn(field, "mt-1")} /></label>
-      <div className="md:col-span-4"><button disabled={busy} className="press h-10 px-4 bg-clay text-white text-[13px] font-medium disabled:opacity-50">{busy ? "Saving…" : "Save document"}</button></div>
+      <FormFoot busy={busy} label="Save document" onCancel={onCancel} span="md:col-span-4" />
     </form>
   )
 }

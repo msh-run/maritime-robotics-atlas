@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from "react"
+import { AnimatePresence, motion } from "motion/react"
+import { Count } from "./Count"
 import { cn } from "@/lib/utils"
 import { Ext, LensCard, OrgDrawer, OrgIcon } from "./Shared"
 import { KIND, usd, type Atlas, type Index, type Perspective, type Problem, type Stance } from "@/lib/atlas"
@@ -36,8 +38,7 @@ export function Problems({ atlas, ix, persp, focusId, sel, setSel }: {
         <div className="max-w-[1100px] mx-auto px-4 md:px-6 py-8 md:py-10">
           <div className="grid md:grid-cols-[1fr_320px] gap-8 items-start">
             <div>
-              <div className="mono-xs text-clay">Problem space</div>
-              <h1 className="mt-2 text-[32px] md:text-[40px] leading-[1.05] font-semibold tracking-tight text-balance">
+              <h1 className="text-[32px] md:text-[40px] leading-[1.05] font-semibold tracking-tight text-balance">
                 {persp ? `What matters most to ${persp.label.toLowerCase()}s` : "Ten problems the system is trying to solve"}
               </h1>
               <p className="mt-3 text-text-2 max-w-[60ch] text-pretty">
@@ -76,11 +77,15 @@ function ProblemRow({ n, p, atlas, ix, open, toggle, onOrg }: {
           <span className="block mt-1 text-text-2 text-pretty">{p.short}</span>
         </span>
         <span className="text-right">
-          <span className="block text-[22px] md:text-[32px] leading-none font-semibold tnum text-clay">{p.metric}</span>
+          <span className="block text-[22px] md:text-[32px] leading-none font-semibold tnum text-clay"><Count v={p.metric} /></span>
           <span className="block mt-1 text-[13px] text-text-3 text-balance">{p.metric_label}</span>
         </span>
       </button>
+      <AnimatePresence initial={false}>
       {open && (
+        <motion.div key="body" className="overflow-hidden"
+          initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}
+          transition={{ height: { duration: 0.26, ease: [0.23, 1, 0.32, 1] }, opacity: { duration: 0.18 } }}>
         <div className="pb-6 md:pl-[72px] space-y-5">
           <p className="text-text-2 max-w-[70ch] text-pretty">{p.summary} <Ext href={p.source_url} className="text-[13px]" /></p>
           <div className="grid md:grid-cols-3 gap-4">
@@ -123,7 +128,9 @@ function ProblemRow({ n, p, atlas, ix, open, toggle, onOrg }: {
             </div>
           )}
         </div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </li>
   )
 }

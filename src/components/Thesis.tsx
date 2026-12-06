@@ -1,3 +1,4 @@
+import { Count } from "./Count"
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { ArrowDown, ArrowRight, ArrowUp, ChevronDown, ChevronUp, Maximize2, Minimize2 } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -39,11 +40,12 @@ function Slide({ n, eyebrow, title, children, className }: { n: number; eyebrow:
         className,
       )}
     >
-      <div className="mono mb-6 flex items-center gap-3 text-text-3 min-[861px]:mb-8">
+      {/* slides speak through their headings; only the cover keeps its label */}
+      {n === 1 && <div className="mono mb-6 flex items-center gap-3 text-text-3 min-[861px]:mb-8">
         <span className="text-clay">{String(n).padStart(2, "0")}</span>
         <span className="h-px w-8 bg-border" />
         <span>{eyebrow}</span>
-      </div>
+      </div>}
       {title && <h2 className="max-w-[22ch] text-[clamp(34px,4.6vw,68px)] leading-[1.02]">{title}</h2>}
       {children && <div className="mt-8 flex min-h-0 flex-1 flex-col min-[861px]:mt-12">{children}</div>}
     </section>
@@ -104,7 +106,7 @@ function Gap() {
       <div className="mt-auto grid gap-px border bg-border min-[861px]:grid-cols-3">
         {stats.map((x) => (
           <div key={x.v} className="flex flex-col gap-3 bg-background p-5 min-[861px]:p-7">
-            <div className="text-[clamp(48px,6vw,88px)] leading-none font-semibold tracking-[-0.04em] tnum">{x.v}</div>
+            <div className="text-[clamp(48px,6vw,88px)] leading-none font-semibold tracking-[-0.04em] tnum"><Count v={x.v} /></div>
             <div className="text-xl leading-snug">{x.l}</div>
             <div className="text-text-2">{x.s}</div>
             <div className="mt-auto pt-3">
@@ -138,7 +140,7 @@ function Loop() {
           </div>
         ))}
       </div>
-      <p className="mono mt-8 text-text-3">
+      <p className="mt-8 max-w-[65ch] text-[13px] text-text-3">
         Program money (MIB, ManTech, ShipOS) and outcome contracts flow back to whoever can show results. The System Map and Network tabs trace each link.
       </p>
     </Slide>
@@ -166,7 +168,7 @@ function ThesisSlide() {
           </div>
         ))}
       </div>
-      <p className="mono mt-8 text-text-3">The same loop works for welding, inspection, machining or software. The product changes; the evidence doesn't.</p>
+      <p className="mt-8 max-w-[65ch] text-[13px] text-text-3">The same loop works for welding, inspection, machining or software. The product changes; the evidence doesn't.</p>
     </Slide>
   )
 }
@@ -313,7 +315,7 @@ function Journey() {
           </li>
         ))}
       </ol>
-      <p className="mono mt-6 text-text-3">Qualify is the long pole in naval production: welding, NDT and quality records all need sign-off.</p>
+      <p className="mt-6 max-w-[65ch] text-[13px] text-text-3">Qualify is the long pole in naval production: welding, NDT and quality records all need sign-off.</p>
     </Slide>
   )
 }
@@ -345,7 +347,7 @@ function FirstDeployment() {
             <div key={r} className="border-t pt-3 text-text-2 min-[861px]:border-t-0 min-[861px]:border-l min-[861px]:pt-0 min-[861px]:pl-4">{r}</div>
           ))}
         </div>
-        <p className="mono text-text-3">Week counts are a starting plan to adjust per account.</p>
+        <p className="text-[13px] text-text-3">Week counts are a starting plan to adjust per account.</p>
       </div>
     </Slide>
   )

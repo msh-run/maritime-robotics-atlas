@@ -20,7 +20,8 @@ export function Segmented<T extends string>({ id, value, options, onChange, clas
     const el = box.current?.querySelector<HTMLElement>('[aria-selected="true"]')
     const row = el?.closest("nav")
     if (!el || !row || row.scrollWidth <= row.clientWidth) return
-    row.scrollTo({ left: Math.max(0, el.offsetLeft - 12), behavior: "smooth" })
+    // center the active tab so its neighbors on both sides stay readable
+    row.scrollTo({ left: Math.max(0, el.offsetLeft - (row.clientWidth - el.offsetWidth) / 2), behavior: "smooth" })
   }, [value])
   return (
     <div ref={box} role="tablist" aria-label={label} className={cn("inline-flex gap-1 border-b border-border", className)}>

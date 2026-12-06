@@ -1,5 +1,6 @@
-import { useMemo, useState } from "react"
-import { Plus, Search, Trash2 } from "lucide-react"
+import { Count } from "./Count"
+import { useEffect, useMemo, useRef, useState } from "react"
+import { Check, Plus, Search, Trash2, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Segmented } from "./Segmented"
 import { Evidence, Ext, OrgDrawer, OrgIcon, Swatch } from "./Shared"
@@ -7,8 +8,8 @@ import { KINDS, KIND, ROLES, ROLE, addLink, addOrg, delLink, delOrg, usd, type A
 
 const field = "w-full h-10 px-3 bg-background border border-border text-[16px] md:text-[13px] placeholder:text-text-3 focus:outline-none focus:border-clay"
 
-export function Directory({ atlas, ix, live, owner, sel, setSel, onChange }: {
-  atlas: Atlas; ix: Index; live: boolean; owner: boolean; sel: string | null; setSel: (id: string | null) => void
+export function Directory({ nav, sub, atlas, ix, live, owner, sel, setSel, onChange }: {
+  nav?: number; sub: string | null; atlas: Atlas; ix: Index; live: boolean; owner: boolean; sel: string | null; setSel: (id: string | null) => void
   onChange: (fn: (a: Atlas) => Atlas) => void
 }) {
   const [tab, setTab] = useState<"orgs" | "links">("orgs")
@@ -16,6 +17,21 @@ export function Directory({ atlas, ix, live, owner, sel, setSel, onChange }: {
   const [q, setQ] = useState("")
   const [form, setForm] = useState(false)
   const [err, setErr] = useState<string | null>(null)
+  const [ok, setOk] = useState<string | null>(null)
+  const formBox = useRef<HTMLDivElement>(null)
+  // links from search and the Contribute menu: #directory/add, /add-link, /org=<id>, /q=<text>
+  useEffect(() => {
+    if (!sub) return
+    if (sub === "add" || sub === "add-link") {
+      setTab(sub === "add" ? "orgs" : "links"); setForm(true); setErr(null); setOk(null)
+      // wait one commit so the form exists before moving focus into it
+      setTimeout(() => {
+        formBox.current?.scrollIntoView({ block: "center", behavior: "smooth" })
+        formBox.current?.querySelector<HTMLElement>("input, select")?.focus({ preventScroll: true })
+      }, 50)
+    } else if (sub.startsWith("org=")) setSel(sub.slice(4))
+    else if (sub.startsWith("q=")) (setTab("orgs"), setRole("all"), setQ(sub.slice(2)))
+  }, [sub, nav]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const orgs = useMemo(() => {
     const s = q.trim().toLowerCase()
@@ -54,18 +70,20 @@ export function Directory({ atlas, ix, live, owner, sel, setSel, onChange }: {
         <div className="max-w-[1200px] mx-auto px-4 md:px-6 py-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <div className="mono-xs text-clay">Directory</div>
-              <h1 className="mt-2 text-[32px] leading-tight font-semibold tracking-tight">{atlas.orgs.length} organizations, {ix.links.length} connections</h1>
+              <h1 className="text-[32px] leading-tight font-semibold tracking-tight"><Count v={atlas.orgs.length} /> organizations, <Count v={ix.links.length} /> connections</h1>
               <p className="mt-1 text-text-2 text-[13px]">Every entry carries a public source. {live ? (owner ? "Owner mode: you can delete entries." : "Anyone can add entries; only the owner can delete.") : "Offline copy: editing is unavailable."}</p>
             </div>
-            <button type="button" disabled={!live} onClick={() => (setForm(!form), setErr(null))} className="press inline-flex items-center gap-2 h-10 px-4 bg-clay text-white text-[13px] font-medium disabled:opacity-40">
+            <button type="button" disabled={!live} onClick={() => (setForm(!form), setErr(null), setOk(null))} className="press inline-flex items-center gap-2 h-10 px-4 bg-clay text-on-clay hover:bg-clay-strong text-[13px] font-medium disabled:opacity-40">
               <Plus className="size-4" aria-hidden /> {tab === "orgs" ? "Add organization" : "Add connection"}
             </button>
           </div>
           {err && <p role="alert" className="mt-4 text-[13px] text-bad bg-bad-bg px-3 py-2">{err}</p>}
+          {ok && <Saved msg={ok} onClose={() => setOk(null)} />}
+          <div ref={formBox}>
           {form && live && (tab === "orgs"
-            ? <OrgForm onDone={(o) => (onChange((a) => ({ ...a, orgs: [...a.orgs, o] })), setForm(false))} onErr={setErr} />
-            : <LinkForm atlas={atlas} onDone={(l) => (onChange((a) => ({ ...a, links: [...a.links, l] })), setForm(false))} onErr={setErr} />)}
+            ? <OrgForm onCancel={() => setForm(false)} onDone={(o) => (onChange((a) => ({ ...a, orgs: [...a.orgs, o] })), setForm(false), setOk(`${o.name} is now in the directory.`), setSel(o.id))} onErr={setErr} />
+            : <LinkForm atlas={atlas} onCancel={() => setForm(false)} onDone={(l) => (onChange((a) => ({ ...a, links: [...a.links, l] })), setForm(false), setOk(`Connection saved: ${l.label}.`))} onErr={setErr} />)}
+          </div>
 
           <div className="mt-6 flex flex-wrap items-center gap-4 justify-between">
             <Segmented id="dirtab" label="Table" value={tab} onChange={(v) => (setTab(v), setForm(false))} options={[{ v: "orgs", label: "Organizations" }, { v: "links", label: "Connections" }]} />
@@ -77,13 +95,37 @@ export function Directory({ atlas, ix, live, owner, sel, setSel, onChange }: {
               <label className="relative flex-1 md:w-[260px]">
                 <span className="sr-only">Search</span>
                 <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-4 text-text-3" aria-hidden />
-                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search" className={cn(field, "pl-8")} />
+                <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tab === "orgs" ? "Search name, city or summary" : "Search connections"} className={cn(field, "pl-8")} />
               </label>
             </div>
           </div>
 
-          {tab === "orgs" ? (
-            <div className="mt-4 overflow-x-auto border border-border">
+          {(tab === "orgs" ? orgs.length : links.length) === 0 ? (
+            <div className="mt-4 border border-border px-4 py-10 text-center">
+              <p className="text-text-2">No {tab === "orgs" ? "organizations" : "connections"} match{q.trim() ? ` “${q.trim()}”` : ""}{role !== "all" ? ` in ${ROLE[role].plural.toLowerCase()}` : ""}.</p>
+              <div className="mt-4 flex flex-wrap justify-center gap-2">
+                <button type="button" onClick={() => (setQ(""), setRole("all"))} className="press h-9 px-3 border border-border text-[13px] hover:border-text-3">Clear filters</button>
+                {live && <button type="button" onClick={() => (setForm(true), setOk(null))} className="press inline-flex items-center gap-1.5 h-9 px-3 border border-border text-[13px] hover:border-clay"><Plus className="size-3.5 text-clay" aria-hidden />{tab === "orgs" ? "Add it" : "Add a connection"}</button>}
+              </div>
+            </div>
+          ) : tab === "orgs" ? (<>
+            {/* phones get one tappable row per organization instead of a sideways table */}
+            <ul className="mt-4 md:hidden border border-border divide-y divide-border">
+              {orgs.map((o) => (
+                <li key={o.id} className="flex items-center">
+                  <button type="button" onClick={() => setSel(o.id)} className="press flex-1 min-w-0 flex items-center gap-3 px-3 py-3 text-left">
+                    <OrgIcon org={o} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-medium truncate">{o.name}</span>
+                      <span className="flex items-center gap-1.5 text-[13px] text-text-3 truncate"><Swatch role={o.role} />{ROLE[o.role].label}{o.city ? ` · ${o.city}` : ""}</span>
+                    </span>
+                    <span className="text-[13px] text-text-3 tnum flex-none">{ix.deg(o.id)} links</span>
+                  </button>
+                  {owner && <button type="button" disabled={!live} onClick={() => removeOrg(o)} aria-label={`Delete ${o.name}`} className="press grid place-items-center size-11 text-text-3 hover:text-bad disabled:opacity-30"><Trash2 className="size-4" /></button>}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-4 overflow-x-auto border border-border max-md:hidden">
               <table className="w-full text-[13px] min-w-[720px]">
                 <thead className="bg-soft text-left"><tr className="mono-xs text-text-3">
                   <th className="px-3 py-2.5 font-normal">Organization</th><th className="px-3 py-2.5 font-normal">Role</th><th className="px-3 py-2.5 font-normal">Location</th><th className="px-3 py-2.5 font-normal text-right">Links</th><th className="px-3 py-2.5 font-normal">Source</th>{owner && <th className="w-10" />}
@@ -102,7 +144,7 @@ export function Directory({ atlas, ix, live, owner, sel, setSel, onChange }: {
                 </tbody>
               </table>
             </div>
-          ) : (
+          </>) : (
             <div className="mt-4 overflow-x-auto border border-border">
               <table className="w-full text-[13px] min-w-[860px]">
                 <thead className="bg-soft text-left"><tr className="mono-xs text-text-3">
@@ -131,7 +173,7 @@ export function Directory({ atlas, ix, live, owner, sel, setSel, onChange }: {
   )
 }
 
-function OrgForm({ onDone, onErr }: { onDone: (o: Org) => void; onErr: (e: string | null) => void }) {
+function OrgForm({ onDone, onErr, onCancel }: { onDone: (o: Org) => void; onErr: (e: string | null) => void; onCancel: () => void }) {
   const [busy, setBusy] = useState(false)
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -151,12 +193,12 @@ function OrgForm({ onDone, onErr }: { onDone: (o: Org) => void; onErr: (e: strin
       <label className="md:col-span-3 text-[13px]">Summary<input name="summary" maxLength={600} className={cn(field, "mt-1")} /></label>
       <label className="md:col-span-2 text-[13px]">Source URL (required)<input name="source" type="url" required placeholder="https://" className={cn(field, "mt-1")} /></label>
       <label className="text-[13px]">Website<input name="website" type="url" placeholder="https://" className={cn(field, "mt-1")} /></label>
-      <div className="md:col-span-3"><button disabled={busy} className="press h-10 px-4 bg-clay text-white text-[13px] font-medium disabled:opacity-50">{busy ? "Saving…" : "Save organization"}</button></div>
+      <FormFoot busy={busy} label="Save organization" onCancel={onCancel} />
     </form>
   )
 }
 
-function LinkForm({ atlas, onDone, onErr }: { atlas: Atlas; onDone: (l: Link) => void; onErr: (e: string | null) => void }) {
+function LinkForm({ atlas, onDone, onErr, onCancel }: { atlas: Atlas; onDone: (l: Link) => void; onErr: (e: string | null) => void; onCancel: () => void }) {
   const [busy, setBusy] = useState(false)
   const opts = [...atlas.orgs].sort((a, b) => a.name.localeCompare(b.name))
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -176,7 +218,26 @@ function LinkForm({ atlas, onDone, onErr }: { atlas: Atlas; onDone: (l: Link) =>
       <label className="text-[13px]">Amount ($M, optional)<input name="amount_usd" inputMode="decimal" className={cn(field, "mt-1")} /></label>
       <label className="md:col-span-2 text-[13px]">Source URL<input name="source_url" type="url" placeholder="https://" className={cn(field, "mt-1")} /></label>
       <label className="text-[13px]">Evidence<select name="evidence" className={cn(field, "mt-1")}><option value="reported">Reported</option><option value="announced">Announced</option><option value="assessment">Assessment</option></select></label>
-      <div className="md:col-span-3"><button disabled={busy} className="press h-10 px-4 bg-clay text-white text-[13px] font-medium disabled:opacity-50">{busy ? "Saving…" : "Save connection"}</button></div>
+      <FormFoot busy={busy} label="Save connection" onCancel={onCancel} />
     </form>
+  )
+}
+
+export function FormFoot({ busy, label, onCancel, span = "md:col-span-3" }: { busy: boolean; label: string; onCancel: () => void; span?: string }) {
+  return (
+    <div className={cn(span, "flex flex-wrap items-center gap-3 pt-1")}>
+      <button disabled={busy} className="press h-10 px-4 bg-clay text-on-clay hover:bg-clay-strong text-[13px] font-medium disabled:opacity-50">{busy ? "Saving…" : label}</button>
+      <button type="button" onClick={onCancel} className="press h-10 px-3 text-[13px] text-text-2 hover:text-foreground">Cancel</button>
+      <span className="text-[13px] text-text-3">Anyone can add. Only the owner can delete.</span>
+    </div>
+  )
+}
+
+export function Saved({ msg, onClose }: { msg: string; onClose: () => void }) {
+  return (
+    <p role="status" className="mt-4 flex items-center gap-2 text-[13px] text-good bg-good-bg px-3 py-2">
+      <Check className="size-4 flex-none" aria-hidden /><span className="flex-1">{msg} Thank you.</span>
+      <button type="button" onClick={onClose} aria-label="Dismiss" className="press grid place-items-center size-7 -mr-1 hover:text-foreground"><X className="size-4" /></button>
+    </p>
   )
 }
