@@ -17,8 +17,8 @@ const ADD: { label: string; hash: string }[] = [
 const has = (s: string, words: string[]) => words.every((w) => s.includes(w))
 
 /** One search box for the whole atlas: organizations, listings, documents and problems, plus the ways to contribute. */
-export function FindDialog({ atlas, ix, open, onClose, go }: {
-  atlas: Atlas; ix: Index; open: boolean; onClose: () => void; go: (h: string) => void
+export function FindDialog({ atlas, ix, open, onClose, go, onAi }: {
+  atlas: Atlas; ix: Index; open: boolean; onClose: () => void; go: (h: string) => void; onAi: () => void
 }) {
   const [q, setQ] = useState("")
   const [at, setAt] = useState(0)
@@ -144,7 +144,7 @@ export function FindDialog({ atlas, ix, open, onClose, go }: {
               <span className="max-md:hidden"><kbd className="mono-xs">↑ ↓</kbd> to move</span>
               <span className="max-md:hidden"><kbd className="mono-xs">Enter</kbd> to open</span>
               <span className="max-md:hidden"><kbd className="mono-xs">Esc</kbd> to close</span>
-              <a href="developers" className="md:ml-auto inline-flex items-center gap-1 text-clay hover:underline">Ask Claude, ChatGPT or Perplexity instead <ArrowRight className="size-3.5" aria-hidden /></a>
+              <button type="button" onClick={onAi} className="press md:ml-auto inline-flex items-center gap-1 h-9 text-clay hover:underline">Ask Claude, ChatGPT or Perplexity instead <ArrowRight className="size-3.5" aria-hidden /></button>
             </div>
           </motion.div>
         </div>

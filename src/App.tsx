@@ -2,7 +2,8 @@ import { MotionConfig } from "motion/react"
 import { BlurFade } from "@/components/ui/blur-fade"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { OwnerDialog } from "@/components/OwnerDialog"
-import { Lock, LockOpen, Moon, Search, Sun } from "lucide-react"
+import { Bot, Lock, LockOpen, Moon, Search, Sun } from "lucide-react"
+import { AiDialog } from "@/components/AiDialog"
 import { ContributeMenu, FindDialog } from "@/components/Find"
 import { Segmented } from "@/components/Segmented"
 import { PerspectiveBar } from "@/components/Shared"
@@ -78,6 +79,7 @@ export default function App() {
     window.location.hash = h
   }, [])
   const [find, setFind] = useState(false)
+  const [ai, setAi] = useState(false)
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement
@@ -102,7 +104,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
     <div className="h-dvh flex flex-col bg-background text-foreground">
       <header className="flex-none border-b border-border bg-background">
-        <div className="flex items-center gap-2 sm:gap-4 md:gap-8 px-3 sm:px-4 md:px-6 h-14">
+        <div className="flex items-center gap-2 sm:gap-4 md:gap-8 xl:gap-5 2xl:gap-8 px-3 sm:px-4 md:px-6 h-14">
           <a href="#thesis" className="flex items-center gap-2.5 flex-none" aria-label="Maritime Robotics Atlas, home">
             <svg viewBox="0 0 64 64" className="size-6" aria-hidden>
               <circle cx="20" cy="22" r="6" fill="currentColor" />
@@ -120,10 +122,15 @@ export default function App() {
           </nav>
           <div className="ml-auto flex items-center gap-1 sm:gap-2">
             <button type="button" onClick={() => setFind(true)} aria-label="Search the atlas" aria-keyshortcuts="/ Control+K Meta+K"
-              className="press inline-flex items-center gap-2 h-9 px-2.5 min-[1340px]:pr-2 border border-border text-text-3 hover:text-foreground hover:border-text-3 text-[13px]">
+              className="press inline-flex items-center gap-2 h-9 px-2.5 min-[1440px]:pr-2 border border-border text-text-3 hover:text-foreground hover:border-text-3 text-[13px]">
               <Search className="size-4" aria-hidden />
-              <span className="hidden min-[1340px]:inline">Search</span>
-              <kbd className="hidden min-[1340px]:grid place-items-center mono-xs h-5 min-w-5 px-1 border border-border text-text-3">/</kbd>
+              <span className="hidden min-[1440px]:inline">Search</span>
+              <kbd className="hidden min-[1440px]:grid place-items-center mono-xs h-5 min-w-5 px-1 border border-border text-text-3">/</kbd>
+            </button>
+            <button type="button" onClick={() => setAi(true)} aria-label="Use the atlas with Claude, ChatGPT or Perplexity" title="Use with AI"
+              className="press inline-flex items-center gap-2 h-9 px-2.5 border border-border text-text-3 hover:text-foreground hover:border-text-3 text-[13px]">
+              <Bot className="size-4" aria-hidden />
+              <span className="hidden min-[1720px]:inline">Use with AI</span>
             </button>
             <ContributeMenu go={go} live={live} />
             <span className="hidden min-[1500px]:inline mono-xs text-text-3 ml-1" title={live ? "Reading the shared database" : "Showing the bundled copy"}>
@@ -155,7 +162,8 @@ export default function App() {
         {tab === "library" && <Library nav={nav} atlas={atlas} live={live} owner={owner} persp={persp} setPersp={setPersp} sub={sub} onChange={change} />}
         </BlurFade>
       </main>
-      <FindDialog atlas={atlas} ix={ix} open={find} onClose={() => setFind(false)} go={go} />
+      <FindDialog atlas={atlas} ix={ix} open={find} onClose={() => setFind(false)} go={go} onAi={() => (setFind(false), setAi(true))} />
+      {ai && <AiDialog onClose={() => setAi(false)} />}
       {ownerOpen && <OwnerDialog onClose={() => setOwnerOpen(false)} onOk={() => (setOwner(true), setOwnerOpen(false))} />}
     </div>
     </MotionConfig>
