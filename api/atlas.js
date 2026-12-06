@@ -126,6 +126,8 @@ export async function POST(req) {
   }
   if (body.type === "owner_check") return (await isOwner(req)) ? json({ owner: true }) : bad("That owner key is not right.", 403)
   const s = db()
+  // entries added with the owner key (the weekly refresh) are curated, not visitor submissions
+  const site = !(await isOwner(req))
   try {
     if (body.type === "org") {
       const name = str(body.name, 140, true)
@@ -139,7 +141,7 @@ export async function POST(req) {
       const lng = coord(body.lng, 180)
       const [row] = await s`insert into orgs (id, name, short, role, segment, city, country, lat, lng, summary, website, sources, added_on_site)
         values (${id}, ${name}, ${str(body.short, 40) || name}, ${pick(body.role, ROLES, true)}, ${pick(body.segment, SEGMENTS)}, ${str(body.city, 120)},
-                ${str(body.country, 4) || "US"}, ${lat}, ${lng}, ${str(body.summary, 600)}, ${url(body.website)}, ${sources}, true)
+                ${str(body.country, 4) || "US"}, ${lat}, ${lng}, ${str(body.summary, 600)}, ${url(body.website)}, ${sources}, ${site})
         returning id, name, short, role, segment, city, country, lat, lng, summary, website, sources, added_on_site`
       return json(row, 201)
     }
@@ -149,7 +151,7 @@ export async function POST(req) {
       if (source === target) throw new Error("pick two different organizations")
       const [row] = await s`insert into links (source, target, kind, label, detail, amount_usd, date_label, evidence, source_url, added_on_site)
         values (${source}, ${target}, ${pick(body.kind, KINDS, true)}, ${str(body.label, 140, true)}, ${str(body.detail, 600)}, ${money(body.amount_usd)},
-                ${str(body.date_label, 40)}, ${pick(body.evidence, EVIDENCE) || "reported"}, ${url(body.source_url)}, true)
+                ${str(body.date_label, 40)}, ${pick(body.evidence, EVIDENCE) || "reported"}, ${url(body.source_url)}, ${site})
         returning id, source, target, kind, label, detail, amount_usd::float8 as amount_usd, date_label, evidence, source_url, added_on_site`
       return json(row, 201)
     }
@@ -166,7 +168,7 @@ export async function POST(req) {
       const id = `${org_id}_${n[0].n + 1}_${Math.random().toString(36).slice(2, 6)}`
       const [row] = await s`insert into offerings (id, org_id, title, kind, status, summary, for_whom, source_url, page_url, sort, added_on_site)
         values (${id}, ${org_id}, ${title}, ${pick(body.kind, OFFER_KINDS, true)}, ${pick(body.status, OFFER_STATUS, true)}, ${summary}, ${for_whom},
-                ${source_url}, ${url(body.page_url)}, 10000, true)
+                ${source_url}, ${url(body.page_url)}, 10000, ${site})
         returning id, org_id, title, kind, status, summary, for_whom, source_url, page_url, added_on_site`
       return json(row, 201)
     }
@@ -181,7 +183,7 @@ export async function POST(req) {
       const [row] = await s`insert into publications (id, title, issuer, type, date, jurisdiction, status, objectives, problems, tldr, why, url, sort, added_on_site)
         values (${id}, ${title}, ${str(body.issuer, 160, true)}, ${pick(body.type_of, PUB_TYPES, true)}, ${pubDate(body.date)},
                 ${pick(body.jurisdiction, ["US", "CA", "Intl"]) || "US"}, ${pick(body.status, PUB_STATUS) || "Published"},
-                ${list(body.objectives, PUB_OBJ)}, ${list(body.problems, PROBLEM_IDS)}, ${tldr}, ${why}, ${link}, 10000, true)
+                ${list(body.objectives, PUB_OBJ)}, ${list(body.problems, PROBLEM_IDS)}, ${tldr}, ${why}, ${link}, 10000, ${site})
         returning id, title, issuer, type, date, jurisdiction, status, objectives, problems, tldr, why, url, added_on_site`
       return json(row, 201)
     }
@@ -192,6 +194,57 @@ export async function POST(req) {
     if (/missing|invalid|too long|source|coordinates|amount|pick two|add a/.test(m)) return bad(m)
     console.error(e)
     return bad("could not save", 502)
+  }
+}
+
+// Owner-only edits for the weekly refresh: move a status, fix a date, summary or source. Ids, names and roles never change.
+const EDITABLE = {
+  org: { table: "orgs", fields: { summary: (v) => str(v, 600), website: (v) => url(v), city: (v) => str(v, 120) } },
+  link: { table: "links", fields: { detail: (v) => str(v, 600), date_label: (v) => str(v, 40), evidence: (v) => pick(v, EVIDENCE, true), source_url: (v) => url(v) } },
+  offering: { table: "offerings", fields: { status: (v) => pick(v, OFFER_STATUS, true), summary: (v) => (noPrice(v), str(v, 600)), source_url: (v) => url(v), page_url: (v) => url(v) } },
+  publication: { table: "publications", fields: { status: (v) => pick(v, PUB_STATUS, true), date: (v) => pubDate(v), tldr: (v) => (noPrice(v), str(v, 800)), why: (v) => (noPrice(v), str(v, 400)), url: (v) => url(v) } },
+}
+
+export async function PATCH(req) {
+  if (!(await isOwner(req))) return bad("Only the site owner can edit.", 403)
+  if (!process.env.OWNER_DATABASE_URL) return bad("owner database not configured", 503)
+  let body
+  try {
+    body = await req.json()
+  } catch {
+    return bad("expected JSON")
+  }
+  const spec = EDITABLE[body.type]
+  if (!spec) return bad("unknown type")
+  const id = String(body.id ?? "")
+  if (!id || id.length > 80) return bad("missing id")
+  const set = {}
+  try {
+    for (const [k, v] of Object.entries(body.set || {})) {
+      if (!spec.fields[k]) throw new Error(`invalid field ${k}`)
+      set[k] = spec.fields[k](v)
+    }
+    if (body.type === "org" && body.add_source) {
+      const u = url(body.add_source)
+      if (!u) throw new Error("invalid source")
+      set.add_source = u
+    }
+  } catch (e) {
+    return bad(String(e?.message || e))
+  }
+  if (!Object.keys(set).length) return bad("nothing to change")
+  const s = ownerDb()
+  try {
+    const { add_source, ...cols } = set
+    const key = id
+    let row
+    if (Object.keys(cols).length) [row] = await s`update ${s(spec.table)} set ${s({ ...cols, updated_at: new Date() })} where id = ${key} returning *`
+    if (add_source) [row] = await s`update orgs set sources = array_append(sources, ${add_source}), updated_at = now() where id = ${key} and not (${add_source} = any(sources)) returning *`
+    if (!row) [row] = await s`select * from ${s(spec.table)} where id = ${key}`
+    return row ? json(row) : bad("not found", 404)
+  } catch (e) {
+    console.error(e)
+    return bad("could not update", 502)
   }
 }
 

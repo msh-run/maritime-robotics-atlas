@@ -92,7 +92,7 @@ export function Landing({ atlas, go, live, dark, setDark, onAi, onPersp }: {
       <main className="mx-auto max-w-[1240px] px-4 md:px-8">
         {/* Screen one: what it is and the way in */}
         <section className="flex flex-col justify-center py-10 md:min-h-[calc(100dvh-3.5rem)] md:py-16">
-          <p className="mono-xs text-text-3">Free · Sourced · Open under MIT</p>
+          <p className="mono-xs text-text-3">Free · Sourced · Updated weekly · MIT</p>
           <h1 className="mt-5 max-w-[18ch] text-[clamp(40px,6.4vw,92px)] font-semibold leading-[0.98] tracking-[-0.045em]">
             A systems view of robotics in North American <span className="text-clay">shipbuilding.</span>
           </h1>

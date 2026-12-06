@@ -37,6 +37,16 @@ Guide: https://www.greendeck.io/maritime-robotics-atlas/developers
 - `supabase/001_schema.sql`, `002_offerings.sql` and `003_publications.sql` hold the schema. RLS is on for every table.
 - Every org and connection carries a public source URL. Connections are labeled `reported`, `announced` or `assessment`. Assessment items are analysis, not reported fact.
 
+## Weekly refresh
+
+The atlas is a living document. Every Monday a scheduled Perplexity task researches the past week and publishes sourced changes:
+
+1. `node scripts/weekly/refresh.mjs snapshot` diffs the live atlas against last week and lists entries whose status can move (proposed bills, open solicitations, announced programs).
+2. The task checks those against their official sources and looks for new organizations, connections, listings and documents.
+3. `node scripts/weekly/refresh.mjs apply changes.json` adds new entries and edits statuses, dates, summaries or source links. Every change needs a public source, duplicates are skipped, and a run is capped at 15 adds and 15 edits.
+
+Adds use the public add path and are marked as curated rather than visitor-submitted. Edits use `PATCH /api/atlas`, which needs the owner key and can change only the columns granted in `supabase/005_owner_update.sql`; ids, names and roles never change. Nothing is deleted automatically.
+
 ## Local development
 
 ```
