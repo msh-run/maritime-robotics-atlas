@@ -1,7 +1,8 @@
 import { useMemo, useRef, useState } from "react"
-import { Search, SlidersHorizontal, X } from "lucide-react"
+import { LayoutGrid, Map as MapIcon, Search, SlidersHorizontal, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { MapView, REGIONS, type MapHandle } from "./MapView"
+import { HeatMap, type HeatGroup, type HeatSize } from "./HeatMap"
 import { LensCard, MechLine, OrgDrawer, OrgIcon, Swatch } from "./Shared"
 import { KIND, MECHS, ROLES, subOrgs, type Atlas, type Index, type Mech, type Perspective, type Role } from "@/lib/atlas"
 
@@ -22,6 +23,14 @@ export function MapPage({ atlas, ix, dark, persp, focus, sel, setSel }: {
   const only = scope === "sub" ? sub : null
   const [path, setPath] = useState<string[] | null>(null)
   const [pane, setPane] = useState(false) // mobile filter pane
+  // the heat map (dollars, by role) is the default; #map/view=map opens the geographic map directly
+  const [view, setViewRaw] = useState<"geo" | "heat">(() => (location.hash.includes("view=map") ? "geo" : "heat"))
+  const [hSize, setHSize] = useState<HeatSize>("usd")
+  const [hGroup, setHGroup] = useState<HeatGroup>("role")
+  const setView = (v: "geo" | "heat") => {
+    setViewRaw(v)
+    history.replaceState(null, "", v === "geo" ? "#map/view=map" : "#map")
+  }
   const mobile = () => window.matchMedia("(max-width: 767px)").matches
 
   const list = useMemo(() => {
@@ -51,7 +60,7 @@ export function MapPage({ atlas, ix, dark, persp, focus, sel, setSel }: {
     setPath(null)
     setPane(false)
     const o = ix.org[id]
-    if (o) map.current?.flyToOrg(o, mobile())
+    if (o && view === "geo") map.current?.flyToOrg(o, mobile())
   }
   const pathSet = useMemo(() => (path ? new Set(path) : null), [path])
 
@@ -147,7 +156,24 @@ export function MapPage({ atlas, ix, dark, persp, focus, sel, setSel }: {
   return (
     <div className="relative flex-1 min-h-0 flex">
       <aside aria-label="Map filters" className="hidden md:block w-[320px] flex-none border-r border-border bg-card overflow-y-auto">{panel}</aside>
-      <div className="relative flex-1 min-w-0">
+      <div className="relative flex-1 min-w-0 flex flex-col">
+        <div className="flex-none flex flex-wrap items-center gap-2 md:gap-3 px-2 md:px-3 py-1.5 min-h-12 border-b border-border bg-card">
+          <button
+            type="button"
+            onClick={() => setPane(true)}
+            className="md:hidden flex-none press inline-flex items-center gap-1.5 h-9 px-2.5 border border-border text-[13px] font-medium"
+          >
+            <SlidersHorizontal className="size-4" aria-hidden /> Filters
+          </button>
+          <Toggle label="View" value={view} onChange={setView} options={[["geo", "Map", <MapIcon key="m" className="size-3.5" aria-hidden />], ["heat", "Heat map", <LayoutGrid key="h" className="size-3.5" aria-hidden />]]} />
+          {view === "heat" && (
+            <>
+              <Toggle label="Tile size" value={hSize} onChange={setHSize} options={[["links", "Links"], ["usd", "Dollars"]]} prefix="Size" />
+              <Toggle label="Group by" value={hGroup} onChange={setHGroup} options={[["role", "Role"], ["segment", "Segment"]]} prefix="Group" />
+            </>
+          )}
+        </div>
+        <div className="relative flex-1 min-h-0">
         <MapView
           ref={map}
           ix={ix}
@@ -161,14 +187,12 @@ export function MapPage({ atlas, ix, dark, persp, focus, sel, setSel }: {
           onSelect={pick}
           onBackground={() => (setSel(null), setPath(null))}
         />
-        <button
-          type="button"
-          onClick={() => setPane(true)}
-          className="md:hidden absolute left-3 top-3 z-10 press inline-flex items-center gap-2 h-10 px-3 bg-card border border-border text-[13px] font-medium"
-        >
-          <SlidersHorizontal className="size-4" aria-hidden /> Filters & list
-        </button>
-        <div className="hidden md:flex absolute left-3 bottom-8 z-10 bg-card/95 border border-border px-3 py-2 gap-4 text-[13px] text-text-2">
+        {view === "heat" && (
+          <div className="absolute inset-0 z-[5]">
+            <HeatMap ix={ix} dark={dark} roles={roles} mechs={mechs} only={only} q={q} focus={focus} sel={sel} size={hSize} group={hGroup} onSelect={pick} />
+          </div>
+        )}
+        <div className={cn("hidden absolute left-3 bottom-8 z-10 bg-card/95 border border-border px-3 py-2 gap-4 text-[13px] text-text-2", view === "geo" && "md:flex")}>
           {MECHS.map((m) => <span key={m.k} className="flex items-center gap-1.5"><MechLine m={m.k} />{m.label}</span>)}
         </div>
         {sel && (
@@ -181,6 +205,7 @@ export function MapPage({ atlas, ix, dark, persp, focus, sel, setSel }: {
             }
           }} pathOn={!!path} />
         )}
+        </div>
       </div>
       {pane && (
         <div className="md:hidden fixed inset-0 z-40 flex">
@@ -194,6 +219,22 @@ export function MapPage({ atlas, ix, dark, persp, focus, sel, setSel }: {
           <button type="button" aria-label="Close filters" className="flex-1 bg-black/50" onClick={() => setPane(false)} />
         </div>
       )}
+    </div>
+  )
+}
+
+function Toggle<T extends string>({ label, value, onChange, options, prefix }: {
+  label: string; value: T; onChange: (v: T) => void; options: [T, string, React.ReactNode?][]; prefix?: string
+}) {
+  return (
+    <div role="radiogroup" aria-label={label} className="flex-none flex items-center border border-border">
+      {prefix && <span className="hidden lg:block mono-xs text-text-3 px-2">{prefix}</span>}
+      {options.map(([v, text, icon]) => (
+        <button key={v} type="button" role="radio" aria-checked={value === v} onClick={() => onChange(v)}
+          className={cn("press inline-flex items-center gap-1.5 h-9 px-2.5 text-[13px] whitespace-nowrap", value === v ? "bg-clay-bg text-foreground font-medium" : "text-text-2 hover:text-foreground")}>
+          {icon}{text}
+        </button>
+      ))}
     </div>
   )
 }
