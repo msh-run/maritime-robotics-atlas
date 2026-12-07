@@ -187,6 +187,9 @@ export function Landing({ atlas, go, live, dark, setDark, onAi, onPersp }: {
             <button type="button" onClick={() => go("thesis")} className="press h-12 text-[15px] text-text-2 underline decoration-border underline-offset-4 hover:text-foreground hover:decoration-clay">
               Read the thesis
             </button>
+            <button type="button" onClick={() => go("analytics")} className="press inline-flex items-center justify-center h-12 px-6 border border-border hover:border-clay text-[15px] font-medium">
+              Visual Analytics
+            </button>
             <ViewAtlas go={go} />
           </div>
         </section>

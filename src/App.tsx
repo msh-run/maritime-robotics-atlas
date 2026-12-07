@@ -14,15 +14,17 @@ import { Directory } from "@/components/Directory"
 import { Marketplace } from "@/components/Marketplace"
 import { Library } from "@/components/Library"
 import { Thesis } from "@/components/Thesis"
+import { Analytics } from "@/components/Analytics"
 import { Landing } from "@/components/Landing"
 import { OWNER_KEY, SEED, checkOwner, index, lens, loadAtlas, ownerKey, type Atlas } from "@/lib/atlas"
 
-type Tab = "home" | "thesis" | "map" | "network" | "problems" | "directory" | "marketplace" | "library"
+type Tab = "home" | "thesis" | "map" | "network" | "problems" | "analytics" | "directory" | "marketplace" | "library"
 const TABS: { v: Tab; label: string }[] = [
   { v: "thesis", label: "Thesis" },
   { v: "map", label: "System map" },
   { v: "network", label: "Network" },
   { v: "problems", label: "Problems" },
+  { v: "analytics", label: "Visual Analytics" },
   { v: "directory", label: "Directory" },
   { v: "marketplace", label: "Marketplace" },
   { v: "library", label: "Library" },
@@ -167,6 +169,7 @@ export default function App() {
         {tab === "map" && <MapPage key={mapKey} atlas={atlas} ix={ix} dark={dark} persp={p} focus={focus} sel={sel} setSel={setSel} />}
         {tab === "network" && <Network atlas={atlas} ix={ix} persp={p} focus={focus} sel={sel} setSel={setSel} sub={sub} nav={nav} />}
         {tab === "problems" && <Problems atlas={atlas} ix={ix} persp={p} focusId={sub} sel={sel} setSel={setSel} />}
+        {tab === "analytics" && <Analytics atlas={atlas} ix={ix} go={go} sel={sel} setSel={setSel} />}
         {tab === "directory" && <Directory nav={nav} sub={sub} atlas={atlas} ix={ix} live={live} owner={owner} sel={sel} setSel={setSel} onChange={change} />}
         {tab === "marketplace" && <Marketplace nav={nav} sub={sub} atlas={atlas} ix={ix} live={live} owner={owner} sel={sel} setSel={setSel} onChange={change} />}
         {tab === "library" && <Library nav={nav} atlas={atlas} live={live} owner={owner} persp={persp} setPersp={setPersp} sub={sub} onChange={change} />}
