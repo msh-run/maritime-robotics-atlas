@@ -2,7 +2,6 @@ import { ArrowRight, Bot, Mail, Moon, Sun } from "lucide-react"
 import { MotionConfig, motion } from "motion/react"
 import type { ReactNode } from "react"
 import { CONTACT, REPO } from "@/lib/contact"
-import { Count } from "./Count"
 import type { Atlas } from "@/lib/atlas"
 
 /* The front door for people arriving from a shared link: who it's for, how to use it, how to add to it,
@@ -77,15 +76,6 @@ export function Landing({ atlas, go, live, dark, setDark, onAi, onPersp }: {
   onAi: () => void
   onPersp: (id: string) => void
 }) {
-  const figures = [
-    { v: atlas.orgs.length, l: "organizations", to: "directory" },
-    { v: atlas.links.length, l: "connections", to: "network" },
-    { v: atlas.problems.length, l: "problems", to: "problems" },
-    { v: atlas.perspectives.length, l: "perspectives", to: "map" },
-    { v: atlas.offerings.length, l: "listings", to: "marketplace" },
-    { v: atlas.publications.length, l: "documents", to: "library" },
-  ]
-
   return (
     <MotionConfig reducedMotion="user">
     <div className="h-dvh overflow-y-auto bg-background text-foreground">
@@ -135,23 +125,6 @@ export function Landing({ atlas, go, live, dark, setDark, onAi, onPersp }: {
               <Bot className="size-4 text-clay" aria-hidden />
               <span className="underline decoration-border underline-offset-4 hover:decoration-clay">Ask it from Claude, ChatGPT or Perplexity</span>
             </button>
-          </Enter>
-          {/* what is inside; each figure opens the section that holds it */}
-          <Enter i={4}>
-            <ul aria-label="What is in the atlas" className="mt-10 grid grid-cols-3 gap-px border border-border bg-border md:mt-14 lg:grid-cols-6">
-              {figures.map((f) => (
-                <li key={f.l} className="bg-background">
-                  <button type="button" onClick={() => go(f.to)} aria-label={`${f.v} ${f.l}. Open`}
-                    className="press group flex h-full w-full flex-col px-3 py-3 text-left hover:bg-clay-bg md:px-4 md:py-4">
-                    <span className="text-[24px] md:text-[34px] font-semibold leading-none tracking-[-0.03em] tnum"><Count v={f.v} /></span>
-                    <span className="mt-1.5 flex items-center justify-between gap-1 text-[12px] leading-tight text-text-3 group-hover:text-foreground md:mt-2 md:text-[13px]">
-                      {f.l}
-                      <ArrowRight className="size-3.5 flex-none text-clay opacity-0 transition-[opacity,transform] duration-200 ease-out group-hover:translate-x-0.5 group-hover:opacity-100 group-focus-visible:opacity-100 max-md:hidden" aria-hidden />
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
           </Enter>
         </section>
 
