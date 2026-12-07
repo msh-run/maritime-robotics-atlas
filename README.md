@@ -4,7 +4,7 @@ A systems view of robotics in North American maritime production: who builds shi
 
 ## What's inside
 
-- **Thesis**: a 12-slide, vendor-neutral deck on how a robotics company enters and scales in maritime production.
+- **Thesis**: a 12-slide, vendor-neutral deck on how a robotics company enters and scales in maritime production. Linked from the home page (`#thesis`), not from the navigation bar.
 - **System map**: 80 organizations on a map, with a Program toggle for the submarine industrial base, with connections drawn as arcs colored by mechanism: money, contracts, work and oversight. Selecting an org shows its sourced connections and its shortest path to the Navy.
 - **Network**: a force graph with a Flow layout (capital → robotics → suppliers → shipyards → government) and a Web layout. **Map stakeholders** lets a visitor pick organizations (search, or click a circle and choose Add), optionally add their direct connections, and highlight that subset. The selection lives in the address (`#network/pick=gecko,navsea&near=1`) so it can be shared. From there:
   - **Open in Archify** opens `api/archify?ids=…&near=1`, an interactive [Archify](https://github.com/tt-a1i/archify) diagram drawn from atlas data only, with orgs on a ring grouped by role, guided views per mechanism (money, contracts, work, oversight), and a sources card. Rendered on the server by the vendored Archify CLI in `vendor/archify` (Apache-2.0); no AI model is involved.

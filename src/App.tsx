@@ -19,8 +19,8 @@ import { Landing } from "@/components/Landing"
 import { OWNER_KEY, SEED, checkOwner, index, lens, loadAtlas, ownerKey, type Atlas } from "@/lib/atlas"
 
 type Tab = "home" | "thesis" | "map" | "network" | "problems" | "analytics" | "directory" | "marketplace" | "library"
+// the thesis is a page without a nav entry: it is reached from the home page
 const TABS: { v: Tab; label: string }[] = [
-  { v: "thesis", label: "Thesis" },
   { v: "map", label: "System map" },
   { v: "network", label: "Network" },
   { v: "problems", label: "Problems" },
@@ -34,7 +34,7 @@ let navSeq = 0
 function readHash(): { tab: Tab; sub: string | null; n: number } {
   const [t, sub] = window.location.hash.replace(/^#\/?/, "").split("/")
   // the bare address (or #home) is the landing page; any named section opens straight into the atlas
-  const tab = TABS.some((x) => x.v === t) ? (t as Tab) : t && t !== "home" ? "thesis" : "home"
+  const tab = t === "thesis" || TABS.some((x) => x.v === t) ? (t as Tab) : t && t !== "home" ? "map" : "home"
   // n changes on every visit, so following the same link again still opens its target
   return { tab, sub: sub ? decodeURIComponent(sub) : null, n: ++navSeq }
 }
