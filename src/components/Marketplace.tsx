@@ -1,6 +1,6 @@
 import { Count } from "./Count"
 import { useEffect, useMemo, useRef, useState } from "react"
-import { ArrowRight, Plus, Search, Store, Trash2, X } from "lucide-react"
+import { ArrowRight, Check, ChevronDown, Plus, Search, Store, Trash2, X } from "lucide-react"
 import { AnimatePresence, MotionConfig, motion } from "motion/react"
 import { BlurFade } from "@/components/ui/blur-fade"
 import { cn } from "@/lib/utils"
@@ -30,10 +30,13 @@ export function Marketplace({ nav, sub, atlas, ix, live, owner, sel, setSel, onC
       onChange((a) => ({ ...a, offerings: a.offerings.filter((o) => o.id !== x.id) }))
     } catch (e) { setErr((e as Error).message) }
   }
-  const [role, setRole] = useState<Role | "all">("all")
+  // empty selection means no filter: every role, any organization
+  const [roles, setRoles] = useState<Role[]>([])
   const [kind, setKind] = useState<OfferingKind | "all">("product")
   const storeBox = useRef<HTMLDivElement>(null)
-  const [store, setStore] = useState<string | null>(null)
+  const [stores, setStores] = useState<string[]>([])
+  // the storefront panel shows when exactly one organization is picked
+  const store = stores.length === 1 ? stores[0] : null
   const [q, setQ] = useState("")
   // links from search and the Contribute menu: #marketplace/add, /org=<id>
   useEffect(() => {
@@ -44,24 +47,24 @@ export function Marketplace({ nav, sub, atlas, ix, live, owner, sel, setSel, onC
         formBox.current?.scrollIntoView({ block: "center", behavior: "smooth" })
         formBox.current?.querySelector<HTMLElement>("input, select")?.focus({ preventScroll: true })
       }, 50)
-    } else if (sub?.startsWith("org=")) (setRole("all"), setKind("all"), setQ(""), setStore(sub.slice(4)))
+    } else if (sub?.startsWith("org=")) (setRoles([]), setKind("all"), setQ(""), setStores([sub.slice(4)]))
   }, [sub, nav])
 
   const all = useMemo(() => (atlas.offerings ?? []).filter((x) => ix.org[x.org_id]), [atlas.offerings, ix])
-  const inRole = useMemo(() => all.filter((x) => role === "all" || ix.org[x.org_id].role === role), [all, role, ix])
+  const inRole = useMemo(() => all.filter((x) => !roles.length || roles.includes(ix.org[x.org_id].role)), [all, roles, ix])
   // everything that matches the role, the storefront and the search, before the type filter, so each type tile shows its own count
   const pool = useMemo(() => {
     const s = q.trim().toLowerCase()
     return inRole
-      .filter((x) => !store || x.org_id === store)
+      .filter((x) => !stores.length || stores.includes(x.org_id))
       .filter((x) => {
         if (!s) return true
         const o = ix.org[x.org_id]
         return `${x.title} ${x.summary ?? ""} ${x.for_whom ?? ""} ${o.name} ${o.short ?? ""}`.toLowerCase().includes(s)
       })
-  }, [inRole, store, q, ix])
+  }, [inRole, stores, q, ix])
 
-  const roleCount = (r: Role | "all") => (r === "all" ? all.length : all.filter((x) => ix.org[x.org_id].role === r).length)
+  const roleCount = (r: Role) => all.filter((x) => ix.org[x.org_id].role === r).length
   const kindCount = (k: OfferingKind) => pool.filter((x) => x.kind === k).length
   const kindMax = Math.max(1, ...OFFER_KINDS.map((k) => kindCount(k.k)))
   const sellers = useMemo(() => {
@@ -71,10 +74,14 @@ export function Marketplace({ nav, sub, atlas, ix, live, owner, sel, setSel, onC
   }, [inRole, ix])
   const sections = OFFER_KINDS.filter((k) => kind === "all" || k.k === kind).map((k) => ({ k, items: pool.filter((x) => x.kind === k.k) })).filter((s) => s.items.length)
   const storeOrg = store ? ix.org[store] : null
-  const pickRole = (r: Role | "all") => (setRole(r), setStore(null))
-  const pickStore = (id: string | null) => {
-    setStore(id)
-    if (!id) return
+  // organizations outside the chosen roles drop out of the selection, so the two filters never contradict
+  const pickRoles = (r: Role[]) => {
+    setRoles(r)
+    if (r.length) setStores((v) => v.filter((id) => r.includes(ix.org[id]?.role)))
+  }
+  const clear = () => (setQ(""), setRoles([]), setStores([]))
+  const pickStore = (id: string) => {
+    setStores([id])
     setKind("all")
     requestAnimationFrame(() => storeBox.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }))
   }
@@ -104,7 +111,7 @@ export function Marketplace({ nav, sub, atlas, ix, live, owner, sel, setSel, onC
           <div ref={formBox}>
           {form && live && (
             <OfferForm atlas={atlas} defaultOrg={store} onErr={setErr} onCancel={() => setForm(false)}
-              onDone={(o) => (onChange((a) => ({ ...a, offerings: [...a.offerings, o] })), setForm(false), setStore(o.org_id), setKind("all"), setRole("all"), setOk(`“${o.title}” is now listed.`))} />
+              onDone={(o) => (onChange((a) => ({ ...a, offerings: [...a.offerings, o] })), setForm(false), setStores([o.org_id]), setKind("all"), setRoles([]), setOk(`“${o.title}” is now listed.`))} />
           )}
           </div>
 
@@ -129,18 +136,14 @@ export function Marketplace({ nav, sub, atlas, ix, live, owner, sel, setSel, onC
 
           <div className="mt-6 flex flex-wrap items-center gap-2 justify-between">
             <div className="flex flex-wrap gap-2 w-full md:w-auto">
-              <select value={role} onChange={(e) => pickRole(e.target.value as Role | "all")} aria-label="Filter by role" className={cn(field, "md:w-[230px]")}>
-                <option value="all">All roles ({roleCount("all")})</option>
-                {ROLES.map((r) => <option key={r.k} value={r.k}>{r.plural} ({roleCount(r.k)})</option>)}
-              </select>
-              <select value={store ?? ""} onChange={(e) => pickStore(e.target.value || null)} aria-label="Pick an organization to see its storefront" className={cn(field, "md:w-[260px]")}>
-                <option value="">Any organization</option>
-                {sellers.map(({ o, c }) => <option key={o.id} value={o.id}>{o.short || o.name} ({c})</option>)}
-              </select>
+              <MultiSelect label="Filter by role" all={`All roles (${all.length})`} noun="roles" value={roles} onChange={(v) => pickRoles(v as Role[])} className="md:w-[230px]"
+                options={ROLES.map((r) => ({ v: r.k, label: r.plural, n: roleCount(r.k) }))} />
+              <MultiSelect label="Filter by organization" all="Any organization" noun="organizations" value={stores} onChange={setStores} className="md:w-[260px]"
+                options={sellers.map(({ o, c }) => ({ v: o.id, label: o.short || o.name, n: c }))} />
             </div>
             <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
-              {(role !== "all" || store || q.trim()) && (
-                <button type="button" onClick={() => (setQ(""), setRole("all"), setStore(null))} className="press glink text-[13px] text-text-2 hover:text-clay">Clear</button>
+              {(roles.length > 0 || stores.length > 0 || q.trim()) && (
+                <button type="button" onClick={clear} className="press glink text-[13px] text-text-2 hover:text-clay">Clear</button>
               )}
               <label className="relative flex-1 md:w-[300px]">
                 <span className="sr-only">Search listings</span>
@@ -151,7 +154,7 @@ export function Marketplace({ nav, sub, atlas, ix, live, owner, sel, setSel, onC
           </div>
 
           {/* the five largest storefronts for the chosen role; the dropdown above reaches the rest */}
-          {!store && (
+          {!stores.length && (
             <ul aria-label="Largest storefronts" className="mt-3 flex flex-wrap gap-2">
               {sellers.slice(0, 5).map(({ o, c }) => (
                 <li key={o.id}>
@@ -177,7 +180,7 @@ export function Marketplace({ nav, sub, atlas, ix, live, owner, sel, setSel, onC
                 <button type="button" onClick={() => setSel(storeOrg.id)} className="press inline-flex items-center gap-2 h-9 px-3 bg-clay text-on-clay hover:bg-clay-strong text-[13px] font-medium">
                   Connections <ArrowRight className="size-4" aria-hidden />
                 </button>
-                <button type="button" onClick={() => setStore(null)} aria-label="Close storefront" className="press grid place-items-center size-9 border border-border text-text-3 hover:text-foreground"><X className="size-4" /></button>
+                <button type="button" onClick={() => setStores([])} aria-label="Close storefront" className="press grid place-items-center size-9 border border-border text-text-3 hover:text-foreground"><X className="size-4" /></button>
               </div>
             </div>
             )}
@@ -191,7 +194,7 @@ export function Marketplace({ nav, sub, atlas, ix, live, owner, sel, setSel, onC
               <p className="text-text-2">No {kind === "all" ? "listings" : OFFER_KIND[kind].label.toLowerCase()} match.</p>
               <div className="mt-4 flex flex-wrap justify-center gap-2">
                 {kind !== "all" && pool.length > 0 && <button type="button" onClick={() => setKind("all")} className="press h-9 px-3 border border-border text-[13px] hover:border-clay">Show {pool.length} in other types</button>}
-                <button type="button" onClick={() => (setQ(""), setRole("all"), setStore(null))} className="press h-9 px-3 border border-border text-[13px] hover:border-text-3">Clear filters</button>
+                <button type="button" onClick={clear} className="press h-9 px-3 border border-border text-[13px] hover:border-text-3">Clear filters</button>
               </div>
             </div>
           )}
@@ -220,6 +223,57 @@ export function Marketplace({ nav, sub, atlas, ix, live, owner, sel, setSel, onC
 }
 
 /** One listing type: a heading with its count, the first cards, and the rest one click away. */
+/** A dropdown that takes several choices. Nothing ticked means no filter. */
+function MultiSelect({ label, all, noun, options, value, onChange, className }: {
+  label: string; all: string; noun: string; options: { v: string; label: string; n: number }[]; value: string[]; onChange: (v: string[]) => void; className?: string
+}) {
+  const [open, setOpen] = useState(false)
+  const box = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!open) return
+    const out = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false) }
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); box.current?.querySelector("button")?.focus() } }
+    document.addEventListener("pointerdown", out)
+    document.addEventListener("keydown", esc)
+    return () => { document.removeEventListener("pointerdown", out); document.removeEventListener("keydown", esc) }
+  }, [open])
+  const picked = options.filter((o) => value.includes(o.v))
+  const text = !picked.length ? all : picked.length === 1 ? `${picked[0].label} (${picked[0].n})` : `${picked.length} ${noun}`
+  return (
+    <div ref={box} className={cn("relative w-full", className)}>
+      <button type="button" aria-haspopup="true" aria-expanded={open} aria-label={`${label}: ${text}`} onClick={() => setOpen(!open)}
+        className={cn(field, "flex items-center justify-between gap-2 text-left", picked.length > 0 && "border-clay")}>
+        <span className="truncate">{text}</span>
+        <ChevronDown className={cn("size-4 flex-none text-text-3 transition-transform duration-150", open && "rotate-180")} aria-hidden />
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.div role="group" aria-label={label} initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.14, ease: [0.23, 1, 0.32, 1] }}
+            className="absolute z-30 left-0 top-full mt-1 w-full min-w-[240px] max-h-[320px] overflow-y-auto overscroll-contain border border-border bg-card shadow-lg">
+            <div className="sticky top-0 flex items-center justify-between gap-2 px-3 h-9 bg-card border-b border-border">
+              <span className="mono-xs text-text-3 tnum">{picked.length ? `${picked.length} picked` : "Pick any number"}</span>
+              {picked.length > 0 && <button type="button" onClick={() => onChange([])} className="press mono-xs text-clay hover:text-foreground">Clear</button>}
+            </div>
+            {options.map((o) => {
+              const on = value.includes(o.v)
+              return (
+                <label key={o.v} className={cn("flex items-center gap-2.5 px-3 min-h-10 md:min-h-9 text-[15px] md:text-[13px] cursor-pointer hover:bg-secondary", !o.n && "text-text-3")}>
+                  <input type="checkbox" checked={on} onChange={() => onChange(on ? value.filter((v) => v !== o.v) : [...value, o.v])} className="peer sr-only" />
+                  <span className={cn("grid place-items-center size-4 flex-none border peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-clay", on ? "bg-clay border-clay text-on-clay" : "border-text-3")} aria-hidden>
+                    {on && <Check className="size-3" strokeWidth={3} />}
+                  </span>
+                  <span className="flex-1 truncate">{o.label}</span>
+                  <span className="mono-xs text-text-3 tnum">{o.n}</span>
+                </label>
+              )
+            })}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
+
 function Section({ title, items, cap, onAll, render }: { title: string; items: Offering[]; cap: number; onAll?: () => void; render: (x: Offering) => React.ReactNode }) {
   const [all, setAll] = useState(false)
   const rest = items.slice(cap)
