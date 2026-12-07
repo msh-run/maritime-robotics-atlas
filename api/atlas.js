@@ -161,7 +161,10 @@ export async function POST(req) {
         returning id, source, target, kind, label, detail, amount_usd::float8 as amount_usd, date_label, evidence, source_url, added_on_site`
       return json(row, 201)
     }
+    // listings and documents added with the owner key are saved through atlas_owner, which may only add curated rows
+    const add = site || !process.env.OWNER_DATABASE_URL ? s : ownerDb()
     if (body.type === "offering") {
+      const s = add
       const org_id = str(body.org_id, 40, true)
       if (!ID.test(org_id)) throw new Error("invalid organization")
       const title = str(body.title, 160, true)
@@ -179,6 +182,7 @@ export async function POST(req) {
       return json(row, 201)
     }
     if (body.type === "publication") {
+      const s = add
       const title = str(body.title, 300, true)
       const tldr = str(body.tldr, 800)
       const why = str(body.why, 400)
