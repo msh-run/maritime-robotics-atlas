@@ -24,10 +24,10 @@ const TABS: { v: Tab; label: string }[] = [
   { v: "map", label: "System map" },
   { v: "network", label: "Network" },
   { v: "problems", label: "Problems" },
-  { v: "analytics", label: "Visual Analytics" },
   { v: "directory", label: "Directory" },
   { v: "marketplace", label: "Marketplace" },
   { v: "library", label: "Library" },
+  { v: "analytics", label: "Visual Analytics" },
 ]
 
 let navSeq = 0
