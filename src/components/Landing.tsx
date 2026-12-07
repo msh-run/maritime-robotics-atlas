@@ -106,7 +106,7 @@ export function Landing({ atlas, go, live, dark, setDark, onAi, onPersp }: {
 
       <main className="mx-auto max-w-[1240px] px-4 md:px-8">
         {/* Screen one: what it is and the way in */}
-        <section className="flex flex-col justify-center py-10 md:min-h-[calc(100dvh-3.5rem)] md:py-16">
+        <section className="flex flex-col py-10 md:pt-20 md:pb-14">
           <Enter i={0}><p className="mono-xs text-text-3">Free · Sourced · Updated weekly · MIT</p></Enter>
           <Enter i={1}>
             <h1 className="mt-5 max-w-[18ch] text-[clamp(40px,6.4vw,92px)] font-semibold leading-[0.98] tracking-[-0.045em]">
@@ -129,7 +129,7 @@ export function Landing({ atlas, go, live, dark, setDark, onAi, onPersp }: {
         </section>
 
         {/* Screen two: pick a seat. The six questions are the fastest way into the atlas. */}
-        <section aria-label="Who it's for" className="pt-4 pb-12 md:py-20">
+        <section aria-label="Who it's for" className="pt-4 pb-12 md:pt-0 md:pb-20">
           <Rise>
             <Head n="01" title="Who it's for" />
             <p className="mt-3 max-w-[60ch] text-text-2">Anyone entering or working in maritime production. Choose a seat to open the map from that view.</p>
