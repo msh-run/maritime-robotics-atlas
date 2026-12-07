@@ -23,13 +23,13 @@ export function MapPage({ atlas, ix, dark, persp, focus, sel, setSel }: {
   const only = scope === "sub" ? sub : null
   const [path, setPath] = useState<string[] | null>(null)
   const [pane, setPane] = useState(false) // mobile filter pane
-  // geography or heat map; #map/view=heat opens the heat map directly
-  const [view, setViewRaw] = useState<"geo" | "heat">(() => (location.hash.includes("view=heat") ? "heat" : "geo"))
-  const [hSize, setHSize] = useState<HeatSize>("links")
+  // the heat map (dollars, by role) is the default; #map/view=map opens the geographic map directly
+  const [view, setViewRaw] = useState<"geo" | "heat">(() => (location.hash.includes("view=map") ? "geo" : "heat"))
+  const [hSize, setHSize] = useState<HeatSize>("usd")
   const [hGroup, setHGroup] = useState<HeatGroup>("role")
   const setView = (v: "geo" | "heat") => {
     setViewRaw(v)
-    history.replaceState(null, "", v === "heat" ? "#map/view=heat" : "#map")
+    history.replaceState(null, "", v === "geo" ? "#map/view=map" : "#map")
   }
   const mobile = () => window.matchMedia("(max-width: 767px)").matches
 
