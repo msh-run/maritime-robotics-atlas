@@ -16,6 +16,7 @@ import { Library } from "@/components/Library"
 import { Thesis } from "@/components/Thesis"
 import { Analytics } from "@/components/Analytics"
 import { Landing } from "@/components/Landing"
+import { trackSection } from "@/lib/analytics"
 import { OWNER_KEY, SEED, checkOwner, index, lens, loadAtlas, ownerKey, type Atlas } from "@/lib/atlas"
 
 type Tab = "home" | "thesis" | "map" | "network" | "problems" | "analytics" | "directory" | "marketplace" | "library"
@@ -107,6 +108,7 @@ export default function App() {
     const id = sub?.startsWith("persp=") ? sub.slice(6) : null
     if (id && atlas.perspectives.some((x) => x.id === id)) setPersp(id)
   }, [sub, nav, atlas])
+  useEffect(() => trackSection(tab), [tab])
   const withLens = tab === "map" || tab === "network" || tab === "problems"
 
   return (

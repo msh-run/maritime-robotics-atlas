@@ -66,6 +66,8 @@ npm run dev                                       # Vite proxies /api to :3001
 
 Vercel project `maritime-robotics-atlas`. Pushes to `main` deploy to production automatically; other branches get preview deployments. Env vars: `DATABASE_URL`, `OWNER_KEY`, `OWNER_DATABASE_URL` (production only).
 
+Visits are counted with Vercel Web Analytics in the `greendeck.io` project, which serves the atlas under `/maritime-robotics-atlas/`. `src/lib/analytics.ts` reports each section as its own page (`/maritime-robotics-atlas/directory` and so on), and only on the greendeck.io address.
+
 ## License
 
 MIT, covering the code and the compiled atlas data (summaries, connections, listings and library entries). See `LICENSE`. The source documents the atlas links to belong to their publishers and are not covered. The `.claude/skills` folder holds third-party design skills under their own licenses: Emil Kowalski's skills (MIT, `.claude/skills/LICENSE-emilkowalski-skills`) and Impeccable by Paul Bakaus (Apache 2.0, `.claude/skills/impeccable/LICENSE` and `NOTICE.md`). `src/components/ui/number-ticker.tsx` and `blur-fade.tsx` are adapted from Magic UI (MIT).
