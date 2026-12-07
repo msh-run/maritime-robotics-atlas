@@ -34,12 +34,12 @@ function useCompact() {
   return c
 }
 
-function Dot({ role, title }: { role: Role; title?: string }) {
+export function Dot({ role, title }: { role: Role; title?: string }) {
   return <i title={title} className="inline-block flex-none size-[9px] rounded-full" style={{ background: roleColor(role) }} />
 }
 
 /** Height-open region shared by rows and disclosures. */
-function Open({ open, children }: { open: boolean; children: React.ReactNode }) {
+export function Open({ open, children }: { open: boolean; children: React.ReactNode }) {
   return (
     <AnimatePresence initial={false}>
       {open && (
@@ -52,7 +52,7 @@ function Open({ open, children }: { open: boolean; children: React.ReactNode }) 
   )
 }
 
-function Chevron({ open }: { open: boolean }) {
+export function Chevron({ open }: { open: boolean }) {
   return <ChevronDown aria-hidden className={`flex-none size-4 text-text-3 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
 }
 
