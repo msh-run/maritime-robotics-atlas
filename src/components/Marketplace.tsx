@@ -1,13 +1,15 @@
 import { Count } from "./Count"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { ArrowRight, Plus, Search, Store, Trash2, X } from "lucide-react"
+import { AnimatePresence, MotionConfig, motion } from "motion/react"
+import { BlurFade } from "@/components/ui/blur-fade"
 import { cn } from "@/lib/utils"
+import { Chevron, More, Notes, Open } from "./Analytics"
 import { FormFoot, Saved } from "./Directory"
-import { Ext, OrgDrawer, OrgIcon, StatusTag, Swatch } from "./Shared"
+import { Ext, OrgDrawer, OrgIcon, StatusTag } from "./Shared"
 import { OFFER_KINDS, OFFER_KIND, OFFER_STATUSES, ROLES, ROLE, addOffering, delOffering, type Atlas, type Index, type Offering, type OfferingKind, type Role } from "@/lib/atlas"
 
 const field = "w-full h-10 px-3 bg-background border border-border text-[16px] md:text-[13px] placeholder:text-text-3 focus:outline-none focus:border-clay"
-const chip = "press inline-flex items-center gap-2 h-9 px-3 border text-[13px] whitespace-nowrap"
 
 /**
  * A browsable catalog of what each organization offers, funds, sets or buys.
@@ -29,7 +31,8 @@ export function Marketplace({ nav, sub, atlas, ix, live, owner, sel, setSel, onC
     } catch (e) { setErr((e as Error).message) }
   }
   const [role, setRole] = useState<Role | "all">("all")
-  const [kind, setKind] = useState<OfferingKind | "all">("all")
+  const [kind, setKind] = useState<OfferingKind | "all">("product")
+  const storeBox = useRef<HTMLDivElement>(null)
   const [store, setStore] = useState<string | null>(null)
   const [q, setQ] = useState("")
   // links from search and the Contribute menu: #marketplace/add, /org=<id>
@@ -46,45 +49,55 @@ export function Marketplace({ nav, sub, atlas, ix, live, owner, sel, setSel, onC
 
   const all = useMemo(() => (atlas.offerings ?? []).filter((x) => ix.org[x.org_id]), [atlas.offerings, ix])
   const inRole = useMemo(() => all.filter((x) => role === "all" || ix.org[x.org_id].role === role), [all, role, ix])
-  const shown = useMemo(() => {
+  // everything that matches the role, the storefront and the search, before the type filter, so each type tile shows its own count
+  const pool = useMemo(() => {
     const s = q.trim().toLowerCase()
     return inRole
       .filter((x) => !store || x.org_id === store)
-      .filter((x) => kind === "all" || x.kind === kind)
       .filter((x) => {
         if (!s) return true
         const o = ix.org[x.org_id]
         return `${x.title} ${x.summary ?? ""} ${x.for_whom ?? ""} ${o.name} ${o.short ?? ""}`.toLowerCase().includes(s)
       })
-  }, [inRole, store, kind, q, ix])
+  }, [inRole, store, q, ix])
 
   const roleCount = (r: Role | "all") => (r === "all" ? all.length : all.filter((x) => ix.org[x.org_id].role === r).length)
-  const kindCount = (k: OfferingKind) => inRole.filter((x) => (!store || x.org_id === store) && x.kind === k).length
+  const kindCount = (k: OfferingKind) => pool.filter((x) => x.kind === k).length
+  const kindMax = Math.max(1, ...OFFER_KINDS.map((k) => kindCount(k.k)))
   const sellers = useMemo(() => {
     const n: Record<string, number> = {}
     for (const x of inRole) n[x.org_id] = (n[x.org_id] ?? 0) + 1
     return Object.entries(n).sort((a, b) => b[1] - a[1] || ix.org[a[0]].name.localeCompare(ix.org[b[0]].name)).map(([id, c]) => ({ o: ix.org[id], c }))
   }, [inRole, ix])
-  const sections = OFFER_KINDS.map((k) => ({ k, items: shown.filter((x) => x.kind === k.k) })).filter((s) => s.items.length)
+  const sections = OFFER_KINDS.filter((k) => kind === "all" || k.k === kind).map((k) => ({ k, items: pool.filter((x) => x.kind === k.k) })).filter((s) => s.items.length)
   const storeOrg = store ? ix.org[store] : null
-  const pickRole = (r: Role | "all") => (setRole(r), setStore(null), setKind("all"))
+  const pickRole = (r: Role | "all") => (setRole(r), setStore(null))
+  const pickStore = (id: string | null) => {
+    setStore(id)
+    if (!id) return
+    setKind("all")
+    requestAnimationFrame(() => storeBox.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }))
+  }
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="relative flex-1 min-h-0">
       <div className="h-full overflow-y-auto">
-        <div className="max-w-[1200px] mx-auto px-4 md:px-6 py-8">
+        <div className="max-w-[1200px] mx-auto px-4 md:px-6 py-8 md:py-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h1 className="text-[32px] leading-tight font-semibold tracking-tight text-balance">What's in play across the maritime industrial base</h1>
-              <p className="mt-2 max-w-[60ch] text-text-2 text-[16px] text-pretty">
-                <Count v={all.length} /> listings from <Count v={new Set(all.map((x) => x.org_id)).size} /> organizations: products, software, services, shipyard capacity, programs, policy and capital.
-                Each listing links to its public source. No prices are listed.
-              </p>
+              <p className="mono text-text-3">Maritime Robotics Atlas marketplace: what organizations offer, fund or buy. No prices. Pick a type.</p>
+              <h1 className="mt-3 text-[32px] md:text-[40px] leading-[1.05] font-semibold tracking-tight text-balance">
+                <Count v={all.length} /> listings from <Count v={new Set(all.map((x) => x.org_id)).size} /> organizations
+              </h1>
             </div>
-            <button type="button" disabled={!live} onClick={() => (setForm(!form), setErr(null), setOk(null))} title={live ? undefined : "Offline copy: adding is unavailable"}
-              className="press inline-flex items-center gap-2 h-10 px-4 bg-clay text-on-clay hover:bg-clay-strong text-[13px] font-medium disabled:opacity-40">
-              <Plus className="size-4" aria-hidden /> Add a listing
-            </button>
+            <div className="flex flex-wrap items-center gap-3">
+              {!live && <span className="mono-xs text-text-3">Offline copy: adding is unavailable.</span>}
+              <button type="button" disabled={!live} onClick={() => (setForm(!form), setErr(null), setOk(null))}
+                className="press inline-flex items-center gap-2 h-10 px-4 bg-clay text-on-clay hover:bg-clay-strong text-[13px] font-medium disabled:opacity-40">
+                <Plus className="size-4" aria-hidden /> Add a listing
+              </button>
+            </div>
           </div>
           {err && <p role="alert" className="mt-4 text-[13px] text-bad bg-bad-bg px-3 py-2">{err}</p>}
           {ok && <Saved msg={ok} onClose={() => setOk(null)} />}
@@ -95,45 +108,65 @@ export function Marketplace({ nav, sub, atlas, ix, live, owner, sel, setSel, onC
           )}
           </div>
 
-          {/* role storefront tabs */}
-          <div role="tablist" aria-label="Filter by role" className="mt-6 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
-            {([{ k: "all" as const, plural: "All roles" }, ...ROLES]).map((r) => {
-              const on = role === r.k
-              return (
-                <button key={r.k} type="button" role="tab" aria-selected={on} onClick={() => pickRole(r.k)}
-                  className={cn(chip, on ? "border-foreground bg-foreground text-background" : "border-border text-text-2 hover:text-foreground hover:border-text-3")}>
-                  {r.k !== "all" && <Swatch role={r.k} />}
-                  {r.plural}
-                  <span className={cn("tnum mono-xs", on ? "opacity-70" : "text-text-3")}>{roleCount(r.k)}</span>
-                </button>
-              )
-            })}
-          </div>
-          {role !== "all" && <p className="mt-2 text-[13px] text-text-3">{ROLE[role].blurb}</p>}
-
-          {/* featured storefronts */}
-          <section aria-label="Organizations" className="mt-6">
-            <div className="flex items-baseline justify-between">
-              <h2 className="mono-xs text-text-3">{role === "all" ? "Organizations" : ROLE[role].plural} · pick one to see its storefront</h2>
-              {store && <button type="button" onClick={() => setStore(null)} className="press mono-xs text-clay hover:underline">Show all</button>}
-            </div>
-            <div className="mt-2 -mx-2 flex gap-2 overflow-x-auto px-2 pt-1 pb-2 scroll-px-2 [scrollbar-width:thin]">
-              {sellers.map(({ o, c }) => {
-                const on = store === o.id
+          {/* the type filter doubles as the chart of what is on offer */}
+          <BlurFade duration={0.3} className="mt-7">
+            <div role="group" aria-label="Filter by listing type" className="grid grid-cols-2 md:grid-cols-4 gap-px bg-border border border-border">
+              {OFFER_KINDS.map((k) => {
+                const n = kindCount(k.k), on = kind === k.k
                 return (
-                  <button key={o.id} type="button" aria-pressed={on} onClick={() => setStore(on ? null : o.id)} title={o.name}
-                    className={cn("press flex-none w-[104px] h-[92px] flex flex-col items-center justify-center gap-1.5 border px-2 text-center",
-                      on ? "border-clay bg-clay-bg" : "border-border bg-card hover:border-text-3")}>
-                    <OrgIcon org={o} className="scale-[1.6] origin-center my-1" />
-                    <span className="text-[12px] leading-tight font-medium line-clamp-2">{o.short || o.name}</span>
-                    <span className="mono-xs text-text-3 tnum">{c} {c === 1 ? "listing" : "listings"}</span>
+                  <button key={k.k} type="button" aria-pressed={on} title={k.blurb} onClick={() => setKind(on ? "all" : k.k)}
+                    className={cn("press p-3 md:p-4 text-left bg-card hover:bg-secondary", on && "bg-clay-solid hover:bg-clay-solid", !on && (kind !== "all" || !n) && "text-text-3")}>
+                    <span className="block text-[13px] leading-tight truncate">{k.label}</span>
+                    <span className="mt-2 block text-[28px] leading-none font-semibold tracking-tight tnum">{n}</span>
+                    <span className="mt-2.5 block h-1 bg-border" aria-hidden>
+                      <span className="block h-full bg-clay transition-[width] duration-300 ease-(--ease-out)" style={{ width: `${(n / kindMax) * 100}%` }} />
+                    </span>
                   </button>
                 )
               })}
             </div>
-          </section>
+          </BlurFade>
 
-          {storeOrg && (
+          <div className="mt-6 flex flex-wrap items-center gap-2 justify-between">
+            <div className="flex flex-wrap gap-2 w-full md:w-auto">
+              <select value={role} onChange={(e) => pickRole(e.target.value as Role | "all")} aria-label="Filter by role" className={cn(field, "md:w-[230px]")}>
+                <option value="all">All roles ({roleCount("all")})</option>
+                {ROLES.map((r) => <option key={r.k} value={r.k}>{r.plural} ({roleCount(r.k)})</option>)}
+              </select>
+              <select value={store ?? ""} onChange={(e) => pickStore(e.target.value || null)} aria-label="Pick an organization to see its storefront" className={cn(field, "md:w-[260px]")}>
+                <option value="">Any organization</option>
+                {sellers.map(({ o, c }) => <option key={o.id} value={o.id}>{o.short || o.name} ({c})</option>)}
+              </select>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
+              {(role !== "all" || store || q.trim()) && (
+                <button type="button" onClick={() => (setQ(""), setRole("all"), setStore(null))} className="press glink text-[13px] text-text-2 hover:text-clay">Clear</button>
+              )}
+              <label className="relative flex-1 md:w-[300px]">
+                <span className="sr-only">Search listings</span>
+                <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-4 text-text-3" aria-hidden />
+                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search listings, organizations or buyers" className={cn(field, "pl-8")} />
+              </label>
+            </div>
+          </div>
+
+          {/* the five largest storefronts for the chosen role; the dropdown above reaches the rest */}
+          {!store && (
+            <ul aria-label="Largest storefronts" className="mt-3 flex flex-wrap gap-2">
+              {sellers.slice(0, 5).map(({ o, c }) => (
+                <li key={o.id}>
+                  <button type="button" onClick={() => pickStore(o.id)} title={`${o.name} storefront`}
+                    className="press inline-flex items-center gap-2 h-9 px-3 border border-border bg-card text-[13px] hover:border-text-3">
+                    <OrgIcon org={o} />{o.short || o.name}<span className="mono-xs text-text-3 tnum">{c} {c === 1 ? "listing" : "listings"}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <div ref={storeBox} className="scroll-mt-4">
+          <Open open={!!storeOrg}>
+            {storeOrg && (
             <div className="mt-4 border border-border bg-card p-4 flex flex-wrap items-start gap-4 justify-between">
               <div className="min-w-0 max-w-[80ch]">
                 <div className="mono-xs text-text-3 flex items-center gap-2"><Store className="size-3.5" aria-hidden /> Storefront · {ROLE[storeOrg.role].label}</div>
@@ -147,60 +180,63 @@ export function Marketplace({ nav, sub, atlas, ix, live, owner, sel, setSel, onC
                 <button type="button" onClick={() => setStore(null)} aria-label="Close storefront" className="press grid place-items-center size-9 border border-border text-text-3 hover:text-foreground"><X className="size-4" /></button>
               </div>
             </div>
-          )}
-
-          {/* type filter + search */}
-          <div className="mt-6 flex flex-wrap items-center gap-3 justify-between">
-            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter by listing type">
-              <button type="button" aria-pressed={kind === "all"} onClick={() => setKind("all")}
-                className={cn(chip, "h-8", kind === "all" ? "border-clay text-clay bg-clay-bg" : "border-border text-text-2 hover:text-foreground")}>All types</button>
-              {OFFER_KINDS.map((k) => {
-                const n = kindCount(k.k)
-                if (!n) return null
-                return (
-                  <button key={k.k} type="button" aria-pressed={kind === k.k} onClick={() => setKind(kind === k.k ? "all" : k.k)}
-                    className={cn(chip, "h-8", kind === k.k ? "border-clay text-clay bg-clay-bg" : "border-border text-text-2 hover:text-foreground")}>
-                    {k.label}<span className="mono-xs text-text-3 tnum">{n}</span>
-                  </button>
-                )
-              })}
-            </div>
-            <label className="relative w-full md:w-[280px]">
-              <span className="sr-only">Search listings</span>
-              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-4 text-text-3" aria-hidden />
-              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search listings, organizations or buyers" className={cn(field, "pl-8")} />
-            </label>
+            )}
+          </Open>
           </div>
 
+          <AnimatePresence mode="wait" initial={false}>
+          <motion.div key={kind} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}>
           {sections.length === 0 && (
-            <p className="mt-10 text-text-2">No listings match. <button type="button" onClick={() => (setQ(""), setKind("all"), setStore(null))} className="press text-clay hover:underline">Clear filters</button></p>
+            <div className="mt-6 border border-border px-4 py-10 text-center">
+              <p className="text-text-2">No {kind === "all" ? "listings" : OFFER_KIND[kind].label.toLowerCase()} match.</p>
+              <div className="mt-4 flex flex-wrap justify-center gap-2">
+                {kind !== "all" && pool.length > 0 && <button type="button" onClick={() => setKind("all")} className="press h-9 px-3 border border-border text-[13px] hover:border-clay">Show {pool.length} in other types</button>}
+                <button type="button" onClick={() => (setQ(""), setRole("all"), setStore(null))} className="press h-9 px-3 border border-border text-[13px] hover:border-text-3">Clear filters</button>
+              </div>
+            </div>
           )}
-
           {sections.map(({ k, items }) => (
-            <section key={k.k} className="mt-10" aria-labelledby={`mk-${k.k}`}>
-              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-2">
-                <div>
-                  <h2 id={`mk-${k.k}`} className="text-[22px] font-semibold tracking-tight">{k.label} <span className="text-text-3 font-normal tnum">{items.length}</span></h2>
-                  <p className="text-[13px] text-text-2">{k.blurb}</p>
-                </div>
-                {kind === "all" && items.length > 3 && sections.length > 1 && (
-                  <button type="button" onClick={() => setKind(k.k)} className="press mono-xs text-clay hover:underline inline-flex items-center gap-1">View only these <ArrowRight className="size-3.5" aria-hidden /></button>
-                )}
-              </div>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {items.map((x) => <Card key={x.id} x={x} ix={ix} onOrg={setSel} onRemove={live && owner ? () => remove(x) : undefined} onStore={(id) => (setStore(id), window.scrollTo?.(0, 0))} />)}
-              </div>
-            </section>
+            <Section key={k.k} title={k.label} items={items} cap={kind === "all" ? 3 : 9} onAll={kind === "all" && sections.length > 1 ? () => setKind(k.k) : undefined}
+              render={(x) => <Card key={x.id} x={x} ix={ix} onOrg={setSel} onRemove={live && owner ? () => remove(x) : undefined} onStore={pickStore} />} />
           ))}
+          </motion.div>
+          </AnimatePresence>
 
-          <p className="mt-12 text-[13px] text-text-3 max-w-[58ch]">
-            Listings describe what each organization publicly offers, funds, sets or buys, drawn from the cited sources. Statuses reflect those sources and may lag.
-            The catalog deliberately leaves out prices and contract values; see each source for terms.
-          </p>
+          <div className="mt-10 border-t border-border">
+            <More label="Method">
+              <Notes>
+                <li>Listings cover products, software, services, shipyard capacity, programs, policy and capital. Each listing links to its public source.</li>
+                <li>Listings describe what each organization publicly offers, funds, sets or buys, drawn from the cited sources. Statuses reflect those sources and may lag.</li>
+                <li>The catalog deliberately leaves out prices and contract values; see each source for terms.</li>
+              </Notes>
+            </More>
+          </div>
         </div>
       </div>
       {sel && <OrgDrawer atlas={atlas} ix={ix} id={sel} onSelect={setSel} onClose={() => setSel(null)} />}
     </div>
+    </MotionConfig>
+  )
+}
+
+/** One listing type: a heading with its count, the first cards, and the rest one click away. */
+function Section({ title, items, cap, onAll, render }: { title: string; items: Offering[]; cap: number; onAll?: () => void; render: (x: Offering) => React.ReactNode }) {
+  const [all, setAll] = useState(false)
+  const rest = items.slice(cap)
+  const grid = "grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
+  return (
+    <section className="mt-8" aria-label={title}>
+      <h2 className="flex items-baseline justify-between gap-3 border-b border-border pb-2 text-[22px] font-semibold tracking-tight">
+        {title}<span className="text-text-3 font-normal tnum">{items.length}</span>
+      </h2>
+      <div className={cn(grid, "mt-4")}>{items.slice(0, cap).map(render)}</div>
+      {!onAll && <Open open={all}><div className={cn(grid, "pt-3")}>{rest.map(render)}</div></Open>}
+      {rest.length > 0 && (
+        <button type="button" aria-expanded={onAll ? undefined : all} onClick={onAll ?? (() => setAll(!all))} className="press mono mt-4 inline-flex items-center gap-1.5 text-text-2 hover:text-foreground">
+          {onAll ? <>Show all {items.length}<ArrowRight className="size-3.5" aria-hidden /></> : <>{all ? `Show first ${cap}` : `Show ${rest.length} more`}<Chevron open={all} /></>}
+        </button>
+      )}
+    </section>
   )
 }
 

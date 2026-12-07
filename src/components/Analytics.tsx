@@ -57,7 +57,7 @@ export function Chevron({ open }: { open: boolean }) {
 }
 
 /** Reference detail kept one click away: method notes and full lists. */
-function More({ label, children }: { label: string; children: React.ReactNode }) {
+export function More({ label, children }: { label: string; children: React.ReactNode }) {
   const [open, setOpen] = useState(false)
   return (
     <div className="border-b border-border">
@@ -69,7 +69,7 @@ function More({ label, children }: { label: string; children: React.ReactNode })
   )
 }
 
-function Notes({ children }: { children: React.ReactNode }) {
+export function Notes({ children }: { children: React.ReactNode }) {
   return <ul className="pl-5 list-disc space-y-1.5 text-[14px] text-text-2 max-w-[80ch]">{children}</ul>
 }
 
