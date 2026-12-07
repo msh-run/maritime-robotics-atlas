@@ -276,7 +276,13 @@ export function Library({ nav, atlas, live, owner, persp, setPersp, sub, onChang
 
               {/* year strip */}
               {years.length > 1 && (
-                <div className="mt-4" aria-label="Documents by year">
+                <div className="mt-4" role="group" aria-label="Documents by year">
+                  <div className="flex items-baseline justify-between gap-3 mb-2">
+                    <span className="mono-xs text-text-3">Documents by year{yr ? `: ${yr}` : ""}</span>
+                    {yr
+                      ? <button type="button" onClick={() => setYr(null)} className="press mono-xs text-clay hover:text-foreground">Clear year</button>
+                      : <span className="mono-xs text-text-3">Pick a year to filter</span>}
+                  </div>
                   <div className="flex items-end gap-1 h-16 sm:h-20">
                     {years.map(({ y, n }) => {
                       const on = yr === y
@@ -293,7 +299,7 @@ export function Library({ nav, atlas, live, owner, persp, setPersp, sub, onChang
                     })}
                   </div>
                   <div className="flex gap-1 mt-1">
-                    {years.map(({ y }) => <span key={y} className={cn("flex-1 min-w-[22px] text-center mono-xs tnum", yr === y ? "text-clay" : "text-text-3")}>{String(y).slice(2)}</span>)}
+                    {years.map(({ y }) => <span key={y} className={cn("flex-1 min-w-[22px] text-center mono-xs tnum", yr === y ? "text-clay" : "text-text-3")}>{years.length > 10 ? `\u2019${String(y).slice(2)}` : y}</span>)}
                   </div>
                 </div>
               )}
