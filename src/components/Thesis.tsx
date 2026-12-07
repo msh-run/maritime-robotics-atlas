@@ -1,6 +1,7 @@
 import { Count } from "./Count"
 import { useEffect, useRef, useState, type ReactNode } from "react"
-import { ArrowDown, ArrowRight, ArrowUp, ChevronDown, ChevronUp, Maximize2, Minimize2 } from "lucide-react"
+import { ArrowDown, ArrowRight, ArrowUp, ChevronDown, ChevronUp, CornerLeftUp, Maximize2, Minimize2 } from "lucide-react"
+import { AnimatePresence, MotionConfig, motion } from "motion/react"
 import { cn } from "@/lib/utils"
 
 /* A vendor-neutral thesis for any robotics company entering North American maritime production.
@@ -29,6 +30,19 @@ function Src({ href, children }: { href: string; children: ReactNode }) {
   )
 }
 
+const EASE = [0.23, 1, 0.32, 1] as const
+
+/** Fades a piece of a slide up once, the first time it scrolls into view. `i` staggers siblings in reading order. */
+function Rise({ i = 0, tag = "div", className, children }: { i?: number; tag?: "div" | "li"; className?: string; children: ReactNode }) {
+  const M = tag === "li" ? motion.li : motion.div
+  return (
+    <M className={className} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.42, delay: 0.08 + i * 0.06, ease: EASE }}>
+      {children}
+    </M>
+  )
+}
+
 function Slide({ n, eyebrow, title, children, className }: { n: number; eyebrow: string; title?: ReactNode; children?: ReactNode; className?: string }) {
   return (
     <section
@@ -46,7 +60,10 @@ function Slide({ n, eyebrow, title, children, className }: { n: number; eyebrow:
         <span className="h-px w-8 bg-border" />
         <span>{eyebrow}</span>
       </div>}
-      {title && <h2 className="max-w-[22ch] text-[clamp(34px,4.6vw,68px)] leading-[1.02]">{title}</h2>}
+      {title && (
+        <motion.h2 className="max-w-[22ch] text-[clamp(34px,4.6vw,68px)] leading-[1.02] text-balance" initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.42, ease: EASE }}>{title}</motion.h2>
+      )}
       {children && <div className="mt-8 flex min-h-0 flex-1 flex-col min-[861px]:mt-12">{children}</div>}
     </section>
   )
@@ -104,15 +121,15 @@ function Gap() {
   return (
     <Slide n={2} eyebrow="The gap" title="The money is flowing. The ships are still late.">
       <div className="mt-auto grid gap-px border bg-border min-[861px]:grid-cols-3">
-        {stats.map((x) => (
-          <div key={x.v} className="flex flex-col gap-3 bg-background p-5 min-[861px]:p-7">
+        {stats.map((x, i) => (
+          <Rise i={i} key={x.v} className="flex flex-col gap-3 bg-background p-5 min-[861px]:p-7">
             <div className="text-[clamp(48px,6vw,88px)] leading-none font-semibold tracking-[-0.04em] tnum"><Count v={x.v} /></div>
             <div className="text-xl leading-snug">{x.l}</div>
             <div className="text-text-2">{x.s}</div>
             <div className="mt-auto pt-3">
               <Src href={x.href}>{x.src}</Src>
             </div>
-          </div>
+          </Rise>
         ))}
       </div>
     </Slide>
@@ -128,17 +145,29 @@ function Loop() {
   ]
   return (
     <Slide n={3} eyebrow="The system" title="Four groups, one loop. Proof from the yard is what restarts it.">
-      <div className="grid flex-1 content-center items-stretch gap-2 min-[861px]:grid-cols-[1fr_32px_1fr_32px_1fr_32px_1fr]">
-        {s.map((f, i) => (
-          <div key={f.k} className="contents">
-            {i > 0 && <Arrow />}
-            <Box tone={f.tone} className="flex flex-col gap-2">
-              <div className="mono text-text-3">{String(i + 1).padStart(2, "0")}</div>
-              <div className="text-xl font-semibold tracking-[-0.02em]">{f.k}</div>
-              <div className="text-text-2">{f.d}</div>
-            </Box>
+      <div className="flex flex-1 flex-col justify-center">
+        <div className="grid items-stretch gap-2 min-[861px]:grid-cols-[1fr_32px_1fr_32px_1fr_32px_1fr]">
+          {s.map((f, i) => (
+            <div key={f.k} className="contents">
+              {i > 0 && <Arrow />}
+              <Rise i={i} className="grid">
+                <Box tone={f.tone} className="flex flex-col gap-2">
+                  <div className="mono text-text-3">{String(i + 1).padStart(2, "0")}</div>
+                  <div className="text-xl font-semibold tracking-[-0.02em]">{f.k}</div>
+                  <div className="text-text-2">{f.d}</div>
+                </Box>
+              </Rise>
+            </div>
+          ))}
+        </div>
+        {/* the return path that makes the row a loop: from the Navy back to capital */}
+        <Rise i={4}>
+          <div className="relative mx-[calc((100%-96px)/8)] mt-2 h-9 border-x border-b border-clay max-[860px]:hidden" aria-hidden>
+            <ArrowUp className="absolute top-0 left-0 size-4 -translate-x-1/2 -translate-y-1/2 text-clay" />
+            <span className="mono-xs absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 bg-background px-3 whitespace-nowrap text-clay">Proof from the yard restarts the loop</span>
           </div>
-        ))}
+          <div className="mono-xs mt-3 flex items-center gap-2 text-clay min-[861px]:hidden"><CornerLeftUp className="size-4" aria-hidden />Proof from the yard restarts the loop</div>
+        </Rise>
       </div>
       <p className="mt-8 max-w-[65ch] text-[13px] text-text-3">
         Program money (MIB, ManTech, ShipOS) and outcome contracts flow back to whoever can show results. The System Map and Network tabs trace each link.
@@ -160,11 +189,13 @@ function ThesisSlide() {
         {flow.map((f, i) => (
           <div key={f.k} className="contents">
             {i > 0 && <Arrow />}
-            <Box tone={i === flow.length - 1 ? "clay" : undefined} className="flex flex-col gap-2">
-              <div className="mono text-text-3">{String(i + 1).padStart(2, "0")}</div>
-              <div className="text-xl font-semibold tracking-[-0.02em]">{f.k}</div>
-              <div className="text-text-2">{f.d}</div>
-            </Box>
+            <Rise i={i} className="grid">
+              <Box tone={i === flow.length - 1 ? "clay" : undefined} className="flex flex-col gap-2">
+                <div className="mono text-text-3">{String(i + 1).padStart(2, "0")}</div>
+                <div className="text-xl font-semibold tracking-[-0.02em]">{f.k}</div>
+                <div className="text-text-2">{f.d}</div>
+              </Box>
+            </Rise>
           </div>
         ))}
       </div>
@@ -183,20 +214,24 @@ function Convictions() {
   return (
     <Slide n={5} eyebrow="Four convictions" title="What the evidence says about how robotics wins here.">
       <div className="mt-auto grid gap-px border bg-border min-[861px]:grid-cols-2">
-        {c.map((x) => (
-          <div key={x.k} className="grid grid-cols-[48px_minmax(0,1fr)] gap-4 bg-background p-5 min-[861px]:p-7">
+        {c.map((x, i) => (
+          <Rise i={i} key={x.k} className="grid grid-cols-[48px_minmax(0,1fr)] gap-4 bg-background p-5 min-[861px]:p-7">
             <div className="grid size-12 place-items-center border border-clay text-xl font-semibold text-clay">{x.k}</div>
             <div className="grid content-start gap-2">
               <div className="text-xl font-semibold tracking-[-0.02em]">{x.t}</div>
               <p className="text-text-2">{x.q}</p>
               <Src href={x.href}>{x.who}</Src>
             </div>
-          </div>
+          </Rise>
         ))}
       </div>
     </Slide>
   )
 }
+
+/* numbered cards: a column each on wide screens, a compact numbered row each on phones */
+const ROW = "grid grid-cols-[32px_minmax(0,1fr)] gap-x-2 bg-background p-4 min-[861px]:flex min-[861px]:flex-col min-[861px]:gap-3 min-[861px]:p-5"
+const ROW_BODY = "flex flex-col items-start gap-1.5 min-[861px]:contents"
 
 function EntryPoints() {
   const e = [
@@ -210,13 +245,15 @@ function EntryPoints() {
     <Slide n={6} eyebrow="Five entry points" title="Pick the door that matches the product and the cash runway.">
       <div className="mt-auto grid gap-px border bg-border min-[861px]:grid-cols-5">
         {e.map((x, i) => (
-          <div key={x.k} className={cn("flex flex-col gap-3 bg-background p-4 min-[861px]:min-h-[260px] min-[861px]:p-5", i === 2 && "bg-clay-solid")}>
-            <div className="mono text-text-3">{String(i + 1).padStart(2, "0")}</div>
-            <div className="text-xl font-semibold tracking-[-0.02em]">{x.k}</div>
-            <div className="text-text-2">{x.d}</div>
-            <div className="mono-xs mt-auto text-clay">{x.fit}</div>
-            <Src href={x.href}>Source</Src>
-          </div>
+          <Rise i={i} key={x.k} className={cn(ROW, "min-[861px]:min-h-[260px]", i === 2 && "bg-clay-solid")}>
+            <div className="mono pt-1 text-text-3 min-[861px]:pt-0">{String(i + 1).padStart(2, "0")}</div>
+            <div className={ROW_BODY}>
+              <div className="text-xl font-semibold tracking-[-0.02em]">{x.k}</div>
+              <div className="text-text-2">{x.d}</div>
+              <div className="mono-xs text-clay min-[861px]:mt-auto">{x.fit}</div>
+              <Src href={x.href}>Source</Src>
+            </div>
+          </Rise>
         ))}
       </div>
     </Slide>
@@ -260,8 +297,8 @@ function Tracks() {
   return (
     <Slide n={7} eyebrow="Two scorecards" title="One for the vendor, one for the customer. Both move every quarter.">
       <div className="mt-auto grid gap-4 min-[861px]:grid-cols-2">
-        {col("Gets easier", "Vendor · cost and effort per deployment", VENDOR)}
-        {col("Measurable value", "Customer · output and quality", CUSTOMER, "clay")}
+        <Rise className="grid">{col("Gets easier", "Vendor · cost and effort per deployment", VENDOR)}</Rise>
+        <Rise i={1} className="grid">{col("Measurable value", "Customer · output and quality", CUSTOMER, "clay")}</Rise>
       </div>
     </Slide>
   )
@@ -275,15 +312,17 @@ function Compounding() {
         <div className="grid h-[min(46vh,380px)] grid-cols-5 items-end gap-3 border-b min-[861px]:gap-6" role="img" aria-label="Illustrative bars falling from the first deployment to the fifth">
           {d.map((v, i) => (
             <div key={i} className="flex h-full flex-col justify-end gap-2">
-              <div className={cn("w-full", i === d.length - 1 ? "bg-clay" : "bg-foreground/85")} style={{ height: `${v}%` }} />
+              <motion.div className={cn("w-full origin-bottom", i === d.length - 1 ? "bg-clay" : "bg-foreground/85")} style={{ height: `${v}%` }}
+                initial={{ scaleY: 0 }} whileInView={{ scaleY: 1 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.5, delay: 0.1 + i * 0.09, ease: EASE }} />
             </div>
           ))}
         </div>
         <div className="mt-3 grid grid-cols-5 gap-3 min-[861px]:gap-6">
           {d.map((_, i) => (
-            <div key={i} className="mono-xs truncate text-text-3">Deployment {i + 1}</div>
+            <div key={i} className="mono-xs text-text-3 max-[860px]:text-center"><span className="max-[860px]:hidden">Deployment </span>{i + 1}</div>
           ))}
         </div>
+        <div className="mono-xs mt-1 text-center text-text-3 min-[861px]:hidden">Deployment number</div>
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t pt-4">
           <p className="mono text-watch">Illustrative shape, not measured data</p>
           <p className="text-text-2">Reuse is the lever: fixtures, programs, acceptance packs, training.</p>
@@ -307,12 +346,14 @@ function Journey() {
     <Slide n={9} eyebrow="The buyer's journey" title="Six stages. Each has a gate the customer signs off.">
       <ol className="mt-auto grid gap-px border bg-border min-[861px]:grid-cols-6">
         {STAGES.map((s, i) => (
-          <li key={s.k} className={cn("flex flex-col gap-3 bg-background p-4 min-[861px]:min-h-[260px] min-[861px]:p-5", i === 3 && "bg-clay-solid")}>
-            <div className="mono text-text-3">{String(i + 1).padStart(2, "0")}</div>
-            <div className="h-[3px] w-full" style={{ background: `color-mix(in srgb, var(--clay) ${25 + i * 15}%, var(--line))` }} />
-            <div className="text-xl font-semibold tracking-[-0.02em]">{s.k}</div>
-            <div className="text-text-2">{s.d}</div>
-          </li>
+          <Rise tag="li" i={i} key={s.k} className={cn(ROW, "min-[861px]:min-h-[260px]", i === 3 && "bg-clay-solid")}>
+            <div className="mono pt-1 text-text-3 min-[861px]:pt-0">{String(i + 1).padStart(2, "0")}</div>
+            <div className={ROW_BODY}>
+              <div className="h-[3px] w-full max-[860px]:order-last max-[860px]:mt-1.5" style={{ background: `color-mix(in srgb, var(--clay) ${25 + i * 15}%, var(--line))` }} />
+              <div className="text-xl font-semibold tracking-[-0.02em]">{s.k}</div>
+              <div className="text-text-2">{s.d}</div>
+            </div>
+          </Rise>
         ))}
       </ol>
       <p className="mt-6 max-w-[65ch] text-[13px] text-text-3">Qualify is the long pole in naval production: welding, NDT and quality records all need sign-off.</p>
@@ -334,11 +375,11 @@ function FirstDeployment() {
       <div className="mt-auto grid gap-6">
         <ol className="grid gap-px border bg-border min-[861px]:grid-cols-5">
           {steps.map((x, i) => (
-            <li key={x.k} className={cn("relative flex flex-col gap-3 bg-background p-4 min-[861px]:min-h-[220px] min-[861px]:p-5", i === steps.length - 1 && "bg-clay-solid")}>
+            <Rise tag="li" i={i} key={x.k} className={cn("relative flex flex-col gap-1.5 bg-background p-4 min-[861px]:min-h-[220px] min-[861px]:gap-3 min-[861px]:p-5", i === steps.length - 1 && "bg-clay-solid")}>
               <span className="mono text-text-3">{x.w}</span>
               <div className="text-xl font-semibold tracking-[-0.02em]">{x.k}</div>
               <div className="text-text-2">{x.d}</div>
-            </li>
+            </Rise>
           ))}
         </ol>
         <div className="grid gap-3 min-[861px]:grid-cols-[auto_repeat(3,minmax(0,1fr))] min-[861px]:items-center min-[861px]:gap-6">
@@ -368,14 +409,14 @@ function FirstNinety() {
           <div className="h-[3px] bg-clay" />
         </div>
         <div className="grid gap-4 min-[861px]:grid-cols-3">
-          {p.map((x) => (
-            <div key={x.k} className="flex flex-col gap-3">
+          {p.map((x, i) => (
+            <Rise i={i} key={x.k} className="flex flex-col gap-3">
               <div className="mono text-text-3">{x.d}</div>
               <div className="text-[clamp(26px,2.6vw,36px)] leading-tight font-semibold tracking-[-0.03em]">{x.k}</div>
               <ul className="grid gap-2.5">
                 {x.e.map((e) => <li key={e} className="border-t pt-2.5 text-text-2">{e}</li>)}
               </ul>
-            </div>
+            </Rise>
           ))}
         </div>
       </div>
@@ -397,10 +438,10 @@ function Close({ go }: { go: (h: string) => void }) {
         </h2>
         <ol className="mt-10 grid max-w-[880px] gap-px border bg-border">
           {q.map((x, i) => (
-            <li key={x} className="grid grid-cols-[40px_minmax(0,1fr)] gap-3 bg-background p-4 min-[861px]:p-5">
+            <Rise tag="li" i={i} key={x} className="grid grid-cols-[40px_minmax(0,1fr)] gap-3 bg-background p-4 min-[861px]:p-5">
               <span className="mono text-clay">{String(i + 1).padStart(2, "0")}</span>
               <span className="text-xl leading-snug">{x}</span>
-            </li>
+            </Rise>
           ))}
         </ol>
       </div>
@@ -418,12 +459,28 @@ function Close({ go }: { go: (h: string) => void }) {
 
 /* ---------- deck shell ---------- */
 
-const COUNT = 12
+const SLIDES = ["Cover", "The gap", "The system", "The thesis", "Four convictions", "Five entry points", "Two scorecards", "The compounding curve", "The buyer's journey", "A first deployment", "The first 90 days", "Open questions"]
+const COUNT = SLIDES.length
 
-export function Thesis({ go }: { go: (h: string) => void }) {
+export function Thesis({ go, sub, nav }: { go: (h: string) => void; sub?: string | null; nav?: number }) {
   const deck = useRef<HTMLDivElement>(null)
   const [at, setAt] = useState(1)
   const [presenting, setPresenting] = useState(false)
+  const [menu, setMenu] = useState(false)
+  const menuBox = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!menu) return
+    const out = (e: PointerEvent) => { if (!menuBox.current?.contains(e.target as Node)) setMenu(false) }
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setMenu(false) }
+    document.addEventListener("pointerdown", out)
+    document.addEventListener("keydown", esc)
+    return () => { document.removeEventListener("pointerdown", out); document.removeEventListener("keydown", esc) }
+  }, [menu])
+  // a link to one slide: #thesis/5
+  useEffect(() => {
+    const n = Number(sub)
+    if (Number.isInteger(n) && n >= 1 && n <= COUNT) deck.current?.querySelector<HTMLElement>(`[data-slide="${n}"]`)?.scrollIntoView({ block: "start" })
+  }, [sub, nav])
   const canFull = typeof document !== "undefined" && !!document.documentElement.requestFullscreen
 
   useEffect(() => {
@@ -450,6 +507,7 @@ export function Thesis({ go }: { go: (h: string) => void }) {
   }, [])
 
   const to = (n: number) => {
+    setMenu(false)
     const k = Math.max(1, Math.min(COUNT, n))
     deck.current?.querySelector<HTMLElement>(`[data-slide="${k}"]`)?.scrollIntoView({ behavior: "smooth", block: "start" })
   }
@@ -473,6 +531,7 @@ export function Thesis({ go }: { go: (h: string) => void }) {
   }
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="relative h-full">
       <div
         ref={deck}
@@ -496,13 +555,32 @@ export function Thesis({ go }: { go: (h: string) => void }) {
 
         {/* controls ride inside the deck so they stay visible full screen */}
         <div className="pointer-events-none sticky bottom-0 z-10 flex justify-end p-3 pb-[calc(12px+env(safe-area-inset-bottom))] min-[861px]:p-5">
-          <div className="pointer-events-auto flex items-center border bg-background">
+          <div ref={menuBox} className="pointer-events-auto relative flex items-center border bg-background">
+            {/* how far through the deck */}
+            <span className="absolute inset-x-0 -top-px h-[2px] origin-left bg-clay transition-transform duration-300 ease-(--ease-out)" style={{ transform: `scaleX(${at / COUNT})` }} aria-hidden />
+            <AnimatePresence>
+              {menu && (
+                <motion.ol aria-label="Slides" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.16, ease: EASE }}
+                  className="absolute right-0 bottom-full mb-2 max-h-[min(70vh,520px)] w-[260px] overflow-y-auto overscroll-contain border bg-background shadow-lg">
+                  {SLIDES.map((t, i) => (
+                    <li key={t}>
+                      <button type="button" onClick={() => to(i + 1)} aria-current={at === i + 1 ? "true" : undefined}
+                        className={cn("press flex min-h-10 w-full items-center gap-3 px-3 text-left text-[14px] hover:bg-secondary", at === i + 1 ? "bg-clay-solid" : "text-text-2")}>
+                        <span className={cn("mono-xs tnum", at === i + 1 ? "text-clay" : "text-text-3")}>{String(i + 1).padStart(2, "0")}</span>{t}
+                      </button>
+                    </li>
+                  ))}
+                </motion.ol>
+              )}
+            </AnimatePresence>
             <button type="button" onClick={() => to(at - 1)} disabled={at === 1} aria-label="Previous slide" className="press grid size-10 place-items-center text-text-2 hover:text-foreground disabled:opacity-30">
               <ChevronUp className="size-4" />
             </button>
-            <span className="mono min-w-[72px] border-x px-3 text-center tnum" aria-live="polite">
-              {String(at).padStart(2, "0")} / {COUNT}
-            </span>
+            <button type="button" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-haspopup="true" aria-label={`Slide ${at} of ${COUNT}: ${SLIDES[at - 1]}. Open the slide list`}
+              className="press mono inline-flex h-10 items-center gap-2 border-x px-3 tnum hover:bg-secondary">
+              <span aria-live="polite">{String(at).padStart(2, "0")} / {COUNT}</span>
+              <span className="max-w-[18ch] truncate text-text-3 max-[860px]:hidden">{SLIDES[at - 1]}</span>
+            </button>
             <button type="button" onClick={() => to(at + 1)} disabled={at === COUNT} aria-label="Next slide" className="press grid size-10 place-items-center text-text-2 hover:text-foreground disabled:opacity-30">
               <ChevronDown className="size-4" />
             </button>
@@ -516,5 +594,6 @@ export function Thesis({ go }: { go: (h: string) => void }) {
         </div>
       </div>
     </div>
+    </MotionConfig>
   )
 }

@@ -165,7 +165,7 @@ export default function App() {
       {withLens && <PerspectiveBar atlas={atlas} value={persp} onChange={setPersp} />}
       <main className="flex-1 min-h-0 flex flex-col">
         <BlurFade key={tab} duration={0.24} offset={4} blur="4px" direction="up" className="flex-1 min-h-0 flex flex-col">
-        {tab === "thesis" && <Thesis go={go} />}
+        {tab === "thesis" && <Thesis go={go} sub={sub} nav={nav} />}
         {tab === "map" && <MapPage key={mapKey} atlas={atlas} ix={ix} dark={dark} persp={p} focus={focus} sel={sel} setSel={setSel} />}
         {tab === "network" && <Network atlas={atlas} ix={ix} persp={p} focus={focus} sel={sel} setSel={setSel} sub={sub} nav={nav} />}
         {tab === "problems" && <Problems atlas={atlas} ix={ix} persp={p} focusId={sub} sel={sel} setSel={setSel} />}
