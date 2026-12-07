@@ -1,7 +1,10 @@
 import { Count } from "./Count"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { ArrowRight, Bookmark, BookmarkCheck, Check, Copy, LayoutGrid, List, Plus, Search, SlidersHorizontal, Trash2, X } from "lucide-react"
+import { AnimatePresence, MotionConfig, motion } from "motion/react"
+import { BlurFade } from "@/components/ui/blur-fade"
 import { cn } from "@/lib/utils"
+import { Chevron, More, Notes, Open } from "./Analytics"
 import { FormFoot, Saved } from "./Directory"
 import { Ext } from "./Shared"
 import {
@@ -128,6 +131,9 @@ export function Library({ nav, atlas, live, owner, persp, setPersp, sub, onChang
     return out
   }, [base, goals, all, types, jur, q]) // eslint-disable-line react-hooks/exhaustive-deps
   const maxY = Math.max(1, ...years.map((x) => x.n))
+  const objCount = (k: string) => base.filter((d) => d.objectives.includes(k) && match(d, "obj")).length
+  const objMax = Math.max(1, ...objs.map((o) => objCount(o.k)))
+  const listKey = [goals.join(), all, [...types].join(), jur, yr, q, sort, onlyList, view].join("|")
 
   const toggle = (id: string) => setMine((m) => (m.includes(id) ? m.filter((x) => x !== id) : [...m, id]))
   const clear = () => (setGoals([]), setTypes(new Set()), setJur(null), setYr(null), setQ(""))
@@ -180,22 +186,21 @@ export function Library({ nav, atlas, live, owner, persp, setPersp, sub, onChang
   )
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="relative flex-1 min-h-0">
       <div className="h-full overflow-y-auto">
-        <div className="max-w-[1280px] mx-auto px-4 md:px-6 py-8">
+        <div className="max-w-[1280px] mx-auto px-4 md:px-6 py-8 md:py-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h1 className="text-[32px] leading-tight font-semibold tracking-tight text-balance">The documents that set the rules</h1>
-              <p className="mt-2 max-w-[60ch] text-text-2 text-[16px] text-pretty">
-                <Count v={docs.length} /> executive actions, laws, directives, strategies, standards, oversight reports and funding guides for maritime production in North America.
-                Pick what you are trying to do, and each document says why it matters to you.
-              </p>
+              <p className="mono text-text-3">Maritime Robotics Atlas library: documents that set the rules. Pick what you want to do.</p>
+              <h1 className="mt-3 text-[32px] md:text-[40px] leading-[1.05] font-semibold tracking-tight text-balance"><Count v={docs.length} /> documents that set the rules</h1>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              {!live && <span className="mono-xs text-text-3 mr-1">Offline copy: adding is unavailable.</span>}
               <button type="button" onClick={() => setShowList(true)} className="press inline-flex items-center gap-2 h-10 px-3 border border-border text-[13px] hover:border-text-3">
                 <BookmarkCheck className="size-4 text-clay" aria-hidden /> Reading list <span className="mono-xs tnum text-text-3">{mine.length}</span>
               </button>
-              <button type="button" disabled={!live} onClick={() => (setForm(!form), setErr(null), setOk(null))} title={live ? undefined : "Offline copy: adding is unavailable"}
+              <button type="button" disabled={!live} onClick={() => (setForm(!form), setErr(null), setOk(null))}
                 className="press inline-flex items-center gap-2 h-10 px-4 bg-clay text-on-clay hover:bg-clay-strong text-[13px] font-medium disabled:opacity-40">
                 <Plus className="size-4" aria-hidden /> Add a document
               </button>
@@ -233,23 +238,25 @@ export function Library({ nav, atlas, live, owner, persp, setPersp, sub, onChang
                 {goals.length > 0 && <button type="button" onClick={() => setGoals([])} className="press mono-xs text-clay hover:underline">Clear objectives</button>}
               </div>
             </div>
-            <div className="mt-2 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2" role="group" aria-label="Filter by objective">
-              {objs.map((o) => {
-                const on = goals.includes(o.k)
-                const n = base.filter((d) => d.objectives.includes(o.k) && match(d, "obj")).length
-                return (
-                  <button key={o.k} type="button" aria-pressed={on} onClick={() => toggleGoal(o.k)} title={o.q}
-                    className={cn("press text-left border px-3 py-2.5 flex flex-col gap-0.5 min-h-[64px]",
-                      on ? "border-clay bg-clay-bg" : "border-border bg-card hover:border-text-3")}>
-                    <span className="flex items-baseline justify-between gap-2">
-                      <span className={cn("text-[14px] font-medium", on ? "text-foreground" : "text-text-2")}>{o.label}</span>
-                      <span className="mono-xs text-text-3 tnum">{n}</span>
-                    </span>
-                    <span className="hidden sm:block text-[12px] leading-snug text-text-3 line-clamp-2">{o.q}</span>
-                  </button>
-                )
-              })}
-            </div>
+            {/* the objective filter doubles as the chart of what the library covers */}
+            <BlurFade duration={0.3} className="mt-2">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-border border border-border" role="group" aria-label="Filter by objective">
+                {objs.map((o) => {
+                  const on = goals.includes(o.k)
+                  const n = objCount(o.k)
+                  return (
+                    <button key={o.k} type="button" aria-pressed={on} onClick={() => toggleGoal(o.k)} title={o.q}
+                      className={cn("press p-3 md:p-4 text-left bg-card hover:bg-secondary", on && "bg-clay-solid hover:bg-clay-solid", !on && (goals.length > 0 || !n) && "text-text-3")}>
+                      <span className="block text-[13px] leading-tight truncate">{o.label}</span>
+                      <span className="mt-2 block text-[28px] leading-none font-semibold tracking-tight tnum">{n}</span>
+                      <span className="mt-2.5 block h-1 bg-border" aria-hidden>
+                        <span className="block h-full bg-clay transition-[width] duration-300 ease-(--ease-out)" style={{ width: `${(n / objMax) * 100}%` }} />
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
+            </BlurFade>
           </section>
 
           <div className="mt-8 grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[260px_minmax(0,1fr)] gap-8">
@@ -257,7 +264,7 @@ export function Library({ nav, atlas, live, owner, persp, setPersp, sub, onChang
             <div className="min-w-0">
               {/* objective question */}
               {obj ? (
-                <div className="border-l-2 border-clay pl-3">
+                <div>
                   <div className="mono-xs text-text-3">I want to {OBJECTIVE[obj].label[0].toLowerCase() + OBJECTIVE[obj].label.slice(1)}</div>
                   <p className="text-[18px] font-semibold text-balance">{OBJECTIVE[obj].q}</p>
                 </div>
@@ -270,15 +277,17 @@ export function Library({ nav, atlas, live, owner, persp, setPersp, sub, onChang
               {/* year strip */}
               {years.length > 1 && (
                 <div className="mt-4" aria-label="Documents by year">
-                  <div className="flex items-end gap-1 h-10 sm:h-14">
+                  <div className="flex items-end gap-1 h-16 sm:h-20">
                     {years.map(({ y, n }) => {
                       const on = yr === y
                       return (
                         <button key={y} type="button" disabled={!n} onClick={() => setYr(on ? null : y)} aria-pressed={on}
                           aria-label={`${y}: ${n} documents`} title={`${y}: ${n}`}
                           className="press group flex-1 min-w-[22px] h-full flex flex-col justify-end items-stretch disabled:cursor-default">
-                          <span className={cn("block transition-colors", on ? "bg-clay" : yr ? "bg-border" : "bg-clay/55 group-hover:bg-clay")}
-                            style={{ height: n ? `${Math.max(8, (n / maxY) * 100)}%` : "2px" }} />
+                          <span className={cn("block text-center font-mono text-[11px] leading-none pb-1 tnum", on ? "text-clay" : "text-text-3 group-hover:text-foreground")}>{n || ""}</span>
+                          <motion.span initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
+                            className={cn("block origin-bottom transition-colors", on ? "bg-clay" : yr ? "bg-border" : "bg-clay/55 group-hover:bg-clay")}
+                            style={{ height: n ? `${Math.max(8, (n / maxY) * 78)}%` : "2px" }} />
                         </button>
                       )
                     })}
@@ -323,29 +332,52 @@ export function Library({ nav, atlas, live, owner, persp, setPersp, sub, onChang
                   </div>
                 </div>
               </div>
-              {filtersOpen && <div className="lg:hidden mt-4 border border-border bg-card p-4">{filters}</div>}
+              <Open open={filtersOpen}><div className="lg:hidden mt-4 border border-border bg-card p-4">{filters}</div></Open>
 
               {shown.length === 0 ? (
                 <p className="mt-10 text-text-2">No documents match. <button type="button" onClick={() => (clear(), setOnlyList(false))} className="press text-clay hover:underline">Clear filters</button></p>
               ) : (
-                <div className={cn("mt-5", view === "grid" ? "grid gap-3 grid-cols-[minmax(0,1fr)] md:grid-cols-2" : "flex flex-col border-t border-border")}>
-                  {shown.map((d) => (
-                    <Doc key={d.id} d={d} stack={view === "stack"} saved={mine.includes(d.id)} onSave={() => toggle(d.id)} goals={goals}
-                      problem={problem} onObj={toggleGoal} onRemove={live && owner ? () => remove(d) : undefined} />
-                  ))}
-                </div>
+                <DocList key={listKey} items={shown} stack={view === "stack"} render={(d) => (
+                  <Doc key={d.id} d={d} stack={view === "stack"} saved={mine.includes(d.id)} onSave={() => toggle(d.id)} goals={goals}
+                    problem={problem} onObj={toggleGoal} onRemove={live && owner ? () => remove(d) : undefined} />
+                )} />
               )}
 
-              <p className="mt-12 text-[13px] text-text-3 max-w-[58ch]">
-                Summaries are plain-language readings of public documents, not legal advice; check each source for exact text and current status.
-                Dollar figures are left out on purpose. Library structure inspired by <Ext href="https://github.com/operatic-ai/corl-explorer">corl-explorer</Ext>.
-              </p>
+              <div className="mt-10 border-t border-border">
+                <More label="Method">
+                  <Notes>
+                    <li>The library holds executive actions, laws, directives, strategies, standards, oversight reports and funding guides for maritime production in North America.</li>
+                    <li>Pick what you are trying to do, and each document says why it matters to you.</li>
+                    <li>Summaries are plain-language readings of public documents, not legal advice; check each source for exact text and current status.</li>
+                    <li>Dollar figures are left out on purpose. Library structure inspired by <Ext href="https://github.com/operatic-ai/corl-explorer">corl-explorer</Ext>.</li>
+                  </Notes>
+                </More>
+              </div>
             </div>
           </div>
         </div>
       </div>
-      {showList && <ReadingList docs={docs} ids={mine} setIds={setMine} onClose={() => setShowList(false)} />}
+      <AnimatePresence>{showList && <ReadingList docs={docs} ids={mine} setIds={setMine} onClose={() => setShowList(false)} />}</AnimatePresence>
     </div>
+    </MotionConfig>
+  )
+}
+
+/** The first ten documents, with the rest one click away. Remounts when the filters change, so it always starts short. */
+function DocList({ items, stack, render }: { items: Publication[]; stack: boolean; render: (d: Publication) => React.ReactNode }) {
+  const [all, setAll] = useState(false)
+  const rest = items.slice(10)
+  const box = stack ? "flex flex-col" : "grid gap-3 grid-cols-[minmax(0,1fr)] md:grid-cols-2"
+  return (
+    <>
+      <div className={cn("mt-5", box, stack && "border-t border-border")}>{items.slice(0, 10).map(render)}</div>
+      <Open open={all}><div className={cn(box, !stack && "pt-3")}>{rest.map(render)}</div></Open>
+      {rest.length > 0 && (
+        <button type="button" aria-expanded={all} onClick={() => setAll(!all)} className="press mono mt-4 inline-flex items-center gap-1.5 text-text-2 hover:text-foreground">
+          {all ? "Show first 10" : `Show ${rest.length} more`}<Chevron open={all} />
+        </button>
+      )}
+    </>
   )
 }
 
@@ -377,7 +409,7 @@ function Doc({ d, stack, saved, onSave, goals, problem, onObj, onRemove }: {
       </div>
       <div className={cn(stack && "md:grid md:grid-cols-[1fr_1fr] md:gap-6")}>
         {d.tldr && <p className="mt-2.5 text-[13px] text-text-2 text-pretty"><span className="mono-xs text-text-3 mr-1.5">TL;DR</span>{d.tldr}</p>}
-        {d.why && <p className="mt-2.5 text-[13px] text-pretty border-l-2 border-clay pl-2.5"><span className="mono-xs text-text-3 block">Why it matters</span>{d.why}</p>}
+        {d.why && <p className="mt-2.5 text-[13px] text-pretty bg-clay-bg px-2.5 py-2"><span className="mono-xs text-text-3 block">Why it matters</span>{d.why}</p>}
       </div>
       <div className="mt-auto pt-3 flex flex-wrap items-center gap-1.5">
         {d.objectives.map((o) => OBJECTIVE[o] && (
@@ -407,8 +439,9 @@ function ReadingList({ docs, ids, setIds, onClose }: { docs: Publication[]; ids:
     try { await navigator.clipboard.writeText(link); setCopied(true); setTimeout(() => setCopied(false), 1600) } catch { /* clipboard blocked */ }
   }
   return (
-    <div className="absolute inset-0 z-30 flex justify-end bg-black/30" onClick={onClose}>
-      <aside role="dialog" aria-label="Reading list" onClick={(e) => e.stopPropagation()} className="h-full w-full max-w-[420px] bg-background border-l border-border flex flex-col">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} className="absolute inset-0 z-30 flex justify-end bg-black/30" onClick={onClose}>
+      <motion.aside initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
+        role="dialog" aria-label="Reading list" onClick={(e) => e.stopPropagation()} className="h-full w-full max-w-[420px] bg-background border-l border-border flex flex-col">
         <div className="flex items-center justify-between px-5 h-14 border-b border-border">
           <h2 className="font-semibold">Reading list <span className="text-text-3 font-normal tnum">{items.length}</span></h2>
           <button type="button" onClick={onClose} aria-label="Close reading list" className="press grid place-items-center size-9 text-text-3 hover:text-foreground"><X className="size-5" /></button>
@@ -440,8 +473,8 @@ function ReadingList({ docs, ids, setIds, onClose }: { docs: Publication[]; ids:
             <button type="button" onClick={() => confirm("Clear your reading list?") && setIds(() => [])} className="press w-full h-9 text-[13px] text-text-2 hover:text-bad">Clear list</button>
           </div>
         )}
-      </aside>
-    </div>
+      </motion.aside>
+    </motion.div>
   )
 }
 
