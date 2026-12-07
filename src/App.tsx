@@ -16,6 +16,7 @@ import { Library } from "@/components/Library"
 import { Thesis } from "@/components/Thesis"
 import { Analytics } from "@/components/Analytics"
 import { Landing } from "@/components/Landing"
+import { WeeklyCard } from "@/components/WeeklyCard"
 import { trackSection } from "@/lib/analytics"
 import { OWNER_KEY, SEED, checkOwner, index, lens, loadAtlas, ownerKey, type Atlas } from "@/lib/atlas"
 
@@ -181,6 +182,7 @@ export default function App() {
       {ownerOpen && <OwnerDialog onClose={() => setOwnerOpen(false)} onOk={() => (setOwner(true), setOwnerOpen(false))} />}
     </div>
     )}
+    <WeeklyCard go={go} />
     {ai && <AiDialog onClose={() => setAi(false)} />}
     </MotionConfig>
   )

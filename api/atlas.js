@@ -106,9 +106,14 @@ async function all() {
   return { orgs, links, problems, problem_orgs, perspectives, offerings, publications }
 }
 
-export async function GET() {
+export async function GET(req) {
   if (!process.env.DATABASE_URL) return bad("database not configured", 503)
   try {
+    // ?weekly=1 returns the latest weekly refresh for the "New this week" card
+    if (req && new URL(req.url).searchParams.get("weekly")) {
+      const [row] = await db()`select week::text as week, published_at, items from weekly_updates order by week desc limit 1`
+      return json(row || null)
+    }
     return json(await all())
   } catch (e) {
     console.error(e)
@@ -125,6 +130,7 @@ export async function POST(req) {
     return bad("expected JSON")
   }
   if (body.type === "owner_check") return (await isOwner(req)) ? json({ owner: true }) : bad("That owner key is not right.", 403)
+  if (body.type === "weekly_update") return weeklyUpdate(req, body)
   const s = db()
   // entries added with the owner key (the weekly refresh) are curated, not visitor submissions
   const site = !(await isOwner(req))
@@ -192,6 +198,42 @@ export async function POST(req) {
     const m = String(e?.message || e)
     if (/foreign key/.test(m)) return bad("unknown organization")
     if (/missing|invalid|too long|source|coordinates|amount|pick two|add a/.test(m)) return bad(m)
+    console.error(e)
+    return bad("could not save", 502)
+  }
+}
+
+// Owner-only: record what a weekly refresh published, for the "New this week" card.
+// A second run in the same week adds to that week's list instead of replacing it.
+const WEEKLY_TYPES = ["org", "connection", "listing", "doc"]
+async function weeklyUpdate(req, body) {
+  if (!(await isOwner(req))) return bad("Only the site owner can publish a weekly update.", 403)
+  if (!process.env.OWNER_DATABASE_URL) return bad("owner database not configured", 503)
+  let week, items
+  try {
+    week = str(body.week, 10, true)
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(week)) throw new Error("invalid week, use YYYY-MM-DD")
+    if (!Array.isArray(body.items) || body.items.length > 60) throw new Error("invalid items")
+    items = body.items.map((x) => {
+      const kind = pick(x.kind, ["new", "status"], true)
+      const it = { kind, type: pick(x.type, WEEKLY_TYPES, true), id: str(x.id, 80, true), title: str(x.title, 200, true), source_url: url(x.source_url) }
+      if (!it.source_url) throw new Error("add a source link")
+      noPrice(it.title)
+      const org = str(x.org, 40)
+      if (org) it.org = org
+      if (kind === "status") Object.assign(it, { from: str(x.from, 40), to: str(x.to, 40, true) })
+      return it
+    })
+  } catch (e) {
+    return bad(String(e?.message || e))
+  }
+  try {
+    const s = ownerDb()
+    const [row] = await s`insert into weekly_updates (week, items) values (${week}, ${s.json(items)})
+      on conflict (week) do update set items = weekly_updates.items || excluded.items, published_at = now()
+      returning week::text as week, published_at, jsonb_array_length(items) as count`
+    return json(row, 201)
+  } catch (e) {
     console.error(e)
     return bad("could not save", 502)
   }

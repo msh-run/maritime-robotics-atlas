@@ -12,6 +12,7 @@
      "add":  [{ "type": "org" | "link" | "offering" | "publication", ...same fields as the public add form }],
      "edit": [{ "type": "org" | "link" | "offering" | "publication", "id": "...", "set": { "status": "Enacted" }, "add_source": "https://...", "evidence_url": "https://...", "reason": "..." }]
    }
+   After a real run, the new entries and status changes are saved as that week's "New this week" card on the atlas.
    Every add needs its source link; every edit needs evidence_url. Links may name organizations by id, name or short name,
    including organizations added earlier in the same file. */
 import fs from "node:fs"
@@ -100,6 +101,7 @@ async function apply() {
   }
   const out = { at: new Date().toISOString(), dry_run: dry, added: [], edited: [], skipped: [], failed: [] }
   const resolve = (v) => orgByName.get(norm(v))
+  const newOrgs = new Map()
   const order = { org: 0, publication: 1, offering: 2, link: 3 }
   for (const a of [...adds].sort((x, y) => order[x.type] - order[y.type])) {
     const label = a.name || a.title || a.label
@@ -119,7 +121,7 @@ async function apply() {
       if (dry) { out.added.push({ type: a.type, label, dry_run: true }); if (a.type === "org") orgByName.set(norm(a.name), `(new) ${a.name}`); continue }
       const row = await call("POST", body, key)
       out.added.push({ type: a.type, id: row.id, label })
-      if (a.type === "org") for (const n of [row.name, row.short, row.id]) orgByName.set(norm(n), row.id)
+      if (a.type === "org") { for (const n of [row.name, row.short, row.id]) orgByName.set(norm(n), row.id); newOrgs.set(row.id, row.name) }
     } catch (e) {
       out.failed.push({ type: a.type, label, error: String(e.message || e) })
     }
@@ -136,7 +138,32 @@ async function apply() {
       out.failed.push({ type: e.type, id: e.id, error: String(err.message || err) })
     }
   }
-  if (!dry) fs.writeFileSync(path.join(DIR, "runs", `${out.at.slice(0, 10)}.json`), JSON.stringify(out, null, 1))
+  if (!dry) {
+    // the "New this week" card on the atlas: what was published and which statuses moved
+    const nameOf = (id) => data.orgs.find((o) => o.id === id)?.name || newOrgs.get(id) || id
+    const PAGE = { org: "org", link: "connection", offering: "listing", publication: "doc" }
+    const items = [
+      ...out.added.map((a) => {
+        const src = adds.find((x) => (x.name || x.title || x.label) === a.label && x.type === a.type) || {}
+        const it = { kind: "new", type: PAGE[a.type], id: String(a.id), source_url: a.type === "org" ? src.source : src.source_url || src.url }
+        if (a.type === "link") { it.title = `${nameOf(resolve(src.source))} and ${nameOf(resolve(src.target))}: ${a.label}`; it.org = resolve(src.source) }
+        else if (a.type === "offering") { it.title = `${nameOf(resolve(src.org_id || src.org))}: ${a.label}`; it.org = resolve(src.org_id || src.org) }
+        else it.title = a.label
+        return it
+      }),
+      ...out.edited.filter((e) => e.set?.status).map((e) => {
+        const t = { org: "orgs", link: "links", offering: "offerings", publication: "publications" }[e.type]
+        const row = (data[t] || []).find((r) => String(r.id) === String(e.id)) || {}
+        return { kind: "status", type: PAGE[e.type], id: String(e.id), title: row.title || row.name || row.label || e.id, org: row.org_id || undefined, from: row.status || null, to: e.set.status, source_url: e.evidence_url }
+      }),
+    ]
+    if (items.length) {
+      const d = new Date(out.at), monday = new Date(d.getTime() - ((d.getUTCDay() + 6) % 7) * 864e5)
+      try { out.weekly_update = await call("POST", { type: "weekly_update", week: monday.toISOString().slice(0, 10), items }, key) }
+      catch (err) { out.failed.push({ type: "weekly_update", error: String(err.message || err) }) }
+    }
+    fs.writeFileSync(path.join(DIR, "runs", `${out.at.slice(0, 10)}.json`), JSON.stringify(out, null, 1))
+  }
   console.log(JSON.stringify(out, null, 1))
 }
 
