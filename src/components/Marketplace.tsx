@@ -79,6 +79,24 @@ export function Marketplace({ nav, sub, atlas, ix, live, owner, sel, setSel, onC
     setRoles(r)
     if (r.length) setStores((v) => v.filter((id) => r.includes(ix.org[id]?.role)))
   }
+  const [allOrgs, setAllOrgs] = useState(false)
+  const toggleStore = (id: string) => {
+    setStores((v) => (v.includes(id) ? v.filter((x) => x !== id) : [...v, id]))
+    if (!stores.includes(id)) setKind("all")
+  }
+  // picked organizations outside the top five stay visible while the full list is closed
+  const hiddenPicked = sellers.slice(5).filter(({ o }) => stores.includes(o.id))
+  const orgChip = ({ o, c }: { o: Index["org"][string]; c: number }) => {
+    const on = stores.includes(o.id)
+    return (
+      <li key={o.id}>
+        <button type="button" aria-pressed={on} onClick={() => toggleStore(o.id)} title={`${o.name}: ${c} ${c === 1 ? "listing" : "listings"}`}
+          className={cn("press inline-flex items-center gap-2 h-9 px-3 border text-[13px]", on ? "border-clay bg-clay-solid" : "border-border bg-card hover:border-text-3")}>
+          <OrgIcon org={o} />{o.short || o.name}<span className="mono-xs text-text-3 tnum">{c}</span>
+        </button>
+      </li>
+    )
+  }
   const clear = () => (setQ(""), setRoles([]), setStores([]))
   const pickStore = (id: string) => {
     setStores([id])
@@ -153,19 +171,24 @@ export function Marketplace({ nav, sub, atlas, ix, live, owner, sel, setSel, onC
             </div>
           </div>
 
-          {/* the five largest storefronts for the chosen role; the dropdown above reaches the rest */}
-          {!stores.length && (
-            <ul aria-label="Largest storefronts" className="mt-3 flex flex-wrap gap-2">
-              {sellers.slice(0, 5).map(({ o, c }) => (
-                <li key={o.id}>
-                  <button type="button" onClick={() => pickStore(o.id)} title={`${o.name} storefront`}
-                    className="press inline-flex items-center gap-2 h-9 px-3 border border-border bg-card text-[13px] hover:border-text-3">
-                    <OrgIcon org={o} />{o.short || o.name}<span className="mono-xs text-text-3 tnum">{c} {c === 1 ? "listing" : "listings"}</span>
-                  </button>
-                </li>
-              ))}
+          {/* every organization with a listing, largest first: five up front, the rest one click away */}
+          <div className="mt-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <span className="mono-xs text-text-3">{sellers.length} organizations with listings, most first</span>
+              {sellers.length > 5 && (
+                <button type="button" aria-expanded={allOrgs} onClick={() => setAllOrgs(!allOrgs)} className="press mono-xs text-clay hover:text-foreground inline-flex items-center gap-1.5">
+                  {allOrgs ? "Show top 5" : `Show all ${sellers.length}`}<Chevron open={allOrgs} />
+                </button>
+              )}
+            </div>
+            <ul aria-label="Organizations with listings" className="mt-2 flex flex-wrap gap-2">
+              {sellers.slice(0, 5).map(orgChip)}
+              {!allOrgs && hiddenPicked.map(orgChip)}
             </ul>
-          )}
+            <Open open={allOrgs}>
+              <ul aria-label="More organizations with listings" className="pt-2 flex flex-wrap gap-2">{sellers.slice(5).map(orgChip)}</ul>
+            </Open>
+          </div>
 
           <div ref={storeBox} className="scroll-mt-4">
           <Open open={!!storeOrg}>
