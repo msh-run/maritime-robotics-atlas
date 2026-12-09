@@ -1,5 +1,5 @@
 import { useMemo } from "react"
-import { X, ArrowUpRight, ArrowRight } from "lucide-react"
+import { ArrowRight, ArrowUpRight, ChevronDown, ChevronUp, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import {
   KIND, MECH, MECHS, OFFER_KIND, ROLE, SEGMENT_LABEL, statusTone, STANCES, chain, host, logoUrl, safeUrl, usd,
@@ -139,9 +139,14 @@ function LinkRow({ l, me, ix, onSelect }: { l: Link; me: string; ix: Index; onSe
 }
 
 /** Detail drawer for one organization: who it is, how it connects, and its chain to the Navy. */
-export function OrgDrawer({ atlas, ix, id, onSelect, onClose, onPath, pathOn }: {
+/**
+ * `peek` applies to phones only: the sheet shows just its header and a "View details" row, so the view behind it
+ * (the network graph) stays visible. `onPeek` switches between that and the full sheet. Wider screens ignore both.
+ */
+export function OrgDrawer({ atlas, ix, id, onSelect, onClose, onPath, pathOn, peek, onPeek }: {
   atlas: Atlas; ix: Index; id: string; onSelect: (id: string) => void; onClose: () => void
   onPath?: (ids: string[] | null) => void; pathOn?: boolean
+  peek?: boolean; onPeek?: (peek: boolean) => void
 }) {
   const o: Org | undefined = ix.org[id]
   const links = useMemo(() => ix.byOrg[id] ?? [], [ix, id])
@@ -157,20 +162,34 @@ export function OrgDrawer({ atlas, ix, id, onSelect, onClose, onPath, pathOn }: 
   return (
     <aside
       aria-label={`${o.name} details`}
-      className="absolute z-20 inset-x-0 bottom-0 max-h-[72dvh] md:inset-y-0 md:left-auto md:right-0 md:max-h-none md:w-[420px] bg-card border-t md:border-t-0 md:border-l border-border flex flex-col shadow-[0_-8px_24px_rgba(0,0,0,.25)] md:shadow-none"
+      className="absolute z-20 inset-x-0 bottom-0 max-h-[min(72dvh,100%)] md:inset-y-0 md:left-auto md:right-0 md:max-h-none md:w-[420px] bg-card border-t md:border-t-0 md:border-l border-border flex flex-col shadow-[0_-8px_24px_rgba(0,0,0,.25)] md:shadow-none"
     >
       <div className="flex items-start justify-between gap-3 p-4 border-b border-border">
         <div className="min-w-0">
-          <div className="mono-xs text-text-3 flex items-center gap-2"><Swatch role={o.role} />{ROLE[o.role].label}{o.segment ? ` · ${SEGMENT_LABEL[o.segment] ?? o.segment}` : ""}</div>
-          <h2 className="mt-1.5 flex items-center gap-2.5 text-[22px] leading-tight font-semibold text-balance">
+          <div className={cn("mono-xs text-text-3 flex items-center gap-2 mb-1.5", peek && "max-md:hidden")}><Swatch role={o.role} />{ROLE[o.role].label}{o.segment ? ` · ${SEGMENT_LABEL[o.segment] ?? o.segment}` : ""}</div>
+          <h2 className="flex items-center gap-2.5 text-[22px] leading-tight font-semibold text-balance">
             {logoUrl(o.id) && <img src={logoUrl(o.id)!} alt="" className="size-8 flex-none rounded-full bg-white p-0.5 object-contain" style={{ border: `2px solid var(--r-${o.role})` }} />}
             {o.name}
           </h2>
-          {o.city && <div className="text-[13px] text-text-3 mt-0.5">{o.city}{o.country && o.country !== "US" ? `, ${o.country}` : ""}</div>}
+          {o.city && <div className={cn("text-[13px] text-text-3 mt-0.5", peek && "max-md:hidden")}>{o.city}{o.country && o.country !== "US" ? `, ${o.country}` : ""}</div>}
         </div>
         <button type="button" onClick={onClose} aria-label="Close details" className="press p-2 -m-1 text-text-3 hover:text-foreground"><X className="size-5" /></button>
       </div>
-      <div className="overflow-y-auto overscroll-contain p-4 space-y-6">
+      {onPeek && (
+        <button
+          type="button"
+          onClick={() => onPeek(!peek)}
+          aria-expanded={!peek}
+          className="press md:hidden flex min-h-11 items-center justify-between gap-3 border-b border-border px-4 text-[13px] text-text-2 hover:text-foreground"
+        >
+          <span>{links.length} {links.length === 1 ? "connection" : "connections"} highlighted</span>
+          <span className="mono-xs flex items-center gap-1.5 text-clay">
+            {peek ? "View details" : "Back to map"}
+            {peek ? <ChevronUp className="size-4" aria-hidden /> : <ChevronDown className="size-4" aria-hidden />}
+          </span>
+        </button>
+      )}
+      <div className={cn("overflow-y-auto overscroll-contain p-4 space-y-6", peek && "max-md:hidden")}>
         {o.summary && <p className="text-[16px] text-text-2 text-pretty">{o.summary}</p>}
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
           <Ext href={o.website}>Website</Ext>

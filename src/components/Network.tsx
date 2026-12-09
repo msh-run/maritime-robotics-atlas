@@ -48,6 +48,9 @@ export function Network({ atlas, ix, persp, focus, sel, setSel, sub, nav }: {
   const [size, setSize] = useState({ w: 900, h: 600 })
   const [mode, setMode] = useState<"flow" | "web">("flow")
   const [hover, setHover] = useState<string | null>(null)
+  // on a phone the details sheet opens as a short strip so the highlighted connections stay in view
+  const [peek, setPeek] = useState(true)
+  const pickNode = (id: string) => (setPeek(true), setSel(id))
   const [tf, setTf] = useState(d3.zoomIdentity)
   const [picked, setPicked] = useState<string[]>(() => readPick(sub ?? null).ids)
   const [near, setNear] = useState(() => readPick(sub ?? null).near)
@@ -163,11 +166,11 @@ export function Network({ atlas, ix, persp, focus, sel, setSel, sub, nav }: {
                   className="cursor-pointer"
                   onMouseEnter={() => setHover(n.id)}
                   onMouseLeave={() => setHover(null)}
-                  onClick={(e) => (e.stopPropagation(), setSel(n.id))}
+                  onClick={(e) => (e.stopPropagation(), pickNode(n.id))}
                   role="button"
                   tabIndex={0}
                   aria-label={o.name}
-                  onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setSel(n.id)}
+                  onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && pickNode(n.id)}
                 >
                   {logoUrl(n.id) ? (
                     <>
@@ -191,7 +194,7 @@ export function Network({ atlas, ix, persp, focus, sel, setSel, sub, nav }: {
           </g>
         </svg>
         <div className="absolute right-3 bottom-3 text-[13px] text-text-3 bg-card/90 border border-border px-2 py-1 pointer-events-none">Drag to pan · scroll or pinch to zoom</div>
-        {sel && <OrgDrawer atlas={atlas} ix={ix} id={sel} onSelect={setSel} onClose={() => setSel(null)} />}
+        {sel && <OrgDrawer atlas={atlas} ix={ix} id={sel} onSelect={setSel} onClose={() => setSel(null)} peek={peek} onPeek={setPeek} />}
       </div>
     </div>
   )
